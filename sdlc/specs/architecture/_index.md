@@ -13,6 +13,8 @@ Trending Diggest：一条内容流水线的产出存储 + 索引（抓取 → �
 
 | ADR | 决策摘要 | 状态 | 日期 |
 |-----|---------|------|------|
-| ADR-001 | 本仓只承接产出物（markdown/JSON），自动化脚本与凭据归私有 workspace 仓 | active | 2026-06-29 |
-| ADR-002 | 前端展示（trending.theuntold.io）不归本仓，归 theuntold 仓独立 SDLC 管理 | active | 2026-06-29 |
+| ADR-001 | 本仓承接产出物（markdown/JSON）；抓取/译读脚本与凭据仍归私有 workspace 仓 | active | 2026-06-29 |
+| ADR-002 | ~~前端展示不归本仓~~ | **superseded by ADR-004** | 2026-06-29 |
 | ADR-003 | 多源架构：source 为可扩展维度，claude-blog 为首个实现 | active | 2026-06-29 |
+| ADR-004 | 本仓升级为**聚合入口宿主**：自建 Jekyll 站渲染门户首页 + 同仓小源子站；对外域 `trending.theuntold.ai`（推翻 ADR-002）。详见 aggregation-portal Feature | active | 2026-07-07 |
+| ADR-005 | 单域多仓路径聚合经 **CF Worker 边缘反代**（github-trending 大站运行时挂入），不用 submodule、不跨仓拷贝；Worker 代码归 theuntold 仓 | active | 2026-07-07 |
