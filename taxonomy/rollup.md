@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-11-25）
+# 跨源主题聚类 — 同类与升温（2026-11-26）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,15 +6,15 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| dev-infra-and-tooling | ↑升温 | 9 | 2 | 81 | 78 | github+claude | canonical |
-| agent-skills-and-plugins | ↓退潮 | 5 | 6 | 55 | 54 | github+claude | canonical |
+| dev-infra-and-tooling | ↑升温 | 8 | 3 | 81 | 78 | github+claude | canonical |
+| agent-skills-and-plugins | →持稳 | 5 | 5 | 55 | 54 | github+claude | canonical |
 | coding-agents-and-harnesses | ↑升温 | 4 | 2 | 65 | 62 | github+claude+lilian | canonical |
 | agent-frameworks-and-platforms | ↓退潮 | 2 | 6 | 51 | 50 | github+claude+lilian | canonical |
-| networking-and-security | →持稳 | 2 | 2 | 39 | 36 | github+claude+lilian | canonical |
+| networking-and-security | ↑升温 | 2 | 1 | 39 | 36 | github+claude+lilian | canonical |
 | desktop-and-media-apps | →持稳 | 2 | 2 | 35 | 34 | github+claude | canonical |
 | inference-and-serving-runtime | →持稳 | 2 | 2 | 26 | 26 | github+claude+lilian | canonical |
-| productivity-and-business-apps | →持稳 | 2 | 2 | 14 | 14 | github+claude | canonical |
 | learning-and-curated-resources | ↓退潮 | 1 | 5 | 95 | 95 | github+claude+lilian | canonical |
+| productivity-and-business-apps | ↓退潮 | 1 | 3 | 14 | 14 | github+claude | canonical |
 | agent-deliverables-and-artifacts | ↑升温 | 1 | 0 | 12 | 12 | github+claude | canonical |
 | hardware-and-embedded | →持稳 | 1 | 1 | 6 | 6 | github | canonical |
 | ai-video-voice-creative | ↓退潮 | 0 | 2 | 21 | 21 | github+lilian | canonical |
@@ -394,24 +394,6 @@ _推理与服务赛道热度持稳，但重心在结构性分化：社区 repo �
 - `github-trends` [ashhart/TensorFold](https://github.com/ashhart/TensorFold) — 一个在自己电脑或自己服务器上运行大语言模型的引擎。下载一个可执行文件，它就能加载模型，并对外提供和 OpenAI、Anthropic 接口兼容的服务，现有的客户端和 Agent 工具改一个地址就能接上。
 - `github-trends` [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) — Intel 主导的开源推理工具包。把 PyTorch、ONNX 等框架训练好的模型转换并优化，让它在 CPU、集成显卡、NPU 这类没有独立高端显卡的设备上跑得更快。
 
-### productivity-and-business-apps（14）
-_这个赛道整体在退潮（近窗 2 / 前窗 3），但结构分化明显。社区侧的主旋律是"自托管替代 SaaS"，从 CRM/ERP、记账、知识库到社交排期，诉求集中在数据留在自己机器上、不按人头付费；新增量则来自"AI 盯梢型"个人工具，如盯盘、盯闲鱼、新闻雷达，把 agent 当作 24 小时代理人。官方博客则押注另一条路线：Asana、ABC Legal 和 Anthropic 内部 BDR 的案例都在讲企业内的人机协作团队，让员工指挥一队 agent 完成日常业务。两条线正在收敛：传统工具开始暴露 MCP/API 供 agent 直接调用，赛道重心正从"做一个更好的应用"转向"让 agent 替人操作应用"。_
-
-- `github-trends` [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) — 一套自己装在自己服务器上的公司后台管理系统。一个软件里同时装了客户管理（CRM）、人事（HRM）、招聘（ATS）、项目管理和进销存（ERP），还自带员工计时器和桌面端。定位是中小企业不想按人头买 SaaS、又想把数据留在自己机器上时的替代品。
-- `github-trends` [danny-avila/LibreChat](https://github.com/danny-avila/LibreChat) — 一个可自托管的多模型聊天前端。你自己部署一份，把 OpenAI、Anthropic、Google、Mistral、OpenRouter、Bedrock、本地模型的 key 都接进去，在同一个界面里随时切换模型、共用同一套对话历史和搜索。多用户、带鉴权，团队可以共用一个实例。
-- `github-trends` [ankitects/anki](https://github.com/ankitects/anki) — 间隔重复记忆卡片软件，2012 年建仓，语言学习和医学考试圈的事实标准。这是它第一次进入本 tracker。
-- `github-trends` [TNT-Likely/PanWatch](https://github.com/TNT-Likely/PanWatch) — "盯盘侠"，一个装在自己电脑或服务器上的 AI 盯盘助手。它盯着你持有或关注的 A 股、港股、美股，价格异动时提醒你，并调用多个 AI agent 协作给出分析意见，再把结果推到 Telegram、飞书、钉钉或微信。
-- `claude-blog` [Agents you can coach: how Asana builds human-agent teams with Claude](https://claude.com/blog/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude) — *This is the third post in our series on building human-agent teams. The *[first](https://claude.com/blog/building-effective-human-agent-teams)* shared what we’ve learned working with multiplayer AI at Anthropic. The *[second](https://claude.com/blog/turning-conversation-into-knowledge-how-slack-builds-human-agent-teams)* shared how Slack turns workplace conversation into the context agents need. 
-- `github-trends` [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) — 一个装在自己服务器上的健身记录 App。可以排每周训练计划、跟着引导做训练（自动休息计时、识别个人纪录、超级组、有氧），并直观显示哪些肌群练过、正在疲劳、或很久没练。
-- `claude-blog` [How ABC Legal turned every employee into a builder with Claude Managed Agents](https://claude.com/blog/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents) — When Brandon Fuller, CTO of ABC Legal, a U.S.-based legal document delivery company, rolled out [Claude Enterprise](https://claude.com/solutions/enterprise) to the company's 1,100 employees earlier this year, something clicked immediately. Teams across the company (service of process, eFiling, and appearance counsel operations, plus marketing, compliance, finance, and more) started building automa
-- `claude-blog` [How an Anthropic Japan BDR runs his day with a fleet of Claude agents](https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day) — As a business development representative on Anthropic's Japan team, my job is to show Japanese companies how Claude can simplify and automate their workflows, but until earlier this year, most of mine were still manual. I was spending a couple of hours each morning routing and qualifying leads, then writing emails in Japanese or English. In the time I had left, I was updating our CRM, often a day 
-- `github-trends` [strelov1/freehire](https://github.com/strelov1/freehire) — 一个专门给 IT 求职者用的职位搜索引擎，有现成的网站 freehire.me，也可以自己部署。它不从招聘中介或转载网站拿职位，而是直接去各公司自己的招聘页面抓取，把同一个职位的重复发布合并成一条，再让用户按地区、远程或坐班、职级、技能、薪资筛选。搜索之外，它还带简历生成、简历和职位匹配打分、投递进度看板、职位提醒，以及浏览器自动填表扩展。
-- `github-trends` [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app) — 一个可以自己部署的社交媒体排期工具，相当于开源版的 Buffer 或 Hootsuite。把要发到 X、LinkedIn、Instagram 等平台的内容排好时间，到点自动发；现在也可以让 AI Agent 通过 MCP、CLI 或 API 直接帮你写和发。
-- `github-trends` [Usagi-org/ai-goofish-monitor](https://github.com/Usagi-org/ai-goofish-monitor) — 一个替你盯闲鱼的机器人。你用一句话说想买什么，它 24 小时刷新闲鱼上新，让 AI 看图片、描述和卖家信用，判断是不是真个人闲置、价格是否合适，符合条件就推送到手机。
-- `github-trends` [Thysrael/Horizon](https://github.com/Thysrael/Horizon) — 一个自己部署的"AI 新闻雷达"。它每天从 Hacker News、Reddit、RSS、Telegram、GitHub 等来源抓内容，让 AI 给每条打分、去重，补上背景和评论区摘要，生成中英双语日报，发到网页、邮件、飞书、钉钉或 Slack。
-- `github-trends` [we-promise/sure](https://github.com/we-promise/sure) — 一个自己部署的个人记账和资产管理应用。你把银行账户、信用卡、券商持仓接进来，它汇总成净值曲线、收支分类和预算。README 写明它是已归档的 Maybe Finance 项目的社区 fork，由社区继续维护。
-- `github-trends` [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE) — 一个开源的知识库和协作工具，把文档、白板和数据表放在同一个工作区里，定位是 Notion 加 Miro 的替代品。数据默认存在本地，也可以自己部署服务端来同步。
-
 ### learning-and-curated-resources（95）
 _学习与资源整理赛道整体在退潮（近窗 2 / 前窗 4），传统的「awesome 清单 + 自学路线图」类 repo 热度已难再拉动增量。结构上正在变化：社区侧的新资源越来越偏向「能跑起来」的形态，比如可克隆上线的 Agent/RAG 示例、配套可运行代码的开源书，以及能通过 MCP 直接接入 Claude Code 或 Cursor 的知识库。这说明学习材料正从「给人读」转向「给人和 Agent 一起用」。官方博客侧没有在做资源汇编，而是用 field guide、黑客松获奖案例和 Cowork 真实用法来承担「教学」功能，与社区形成呼应：学习内容正在被吸收进实践案例和 Agent 工作流，独立的策展清单赛道会继续收窄。_
 
@@ -510,6 +492,24 @@ _学习与资源整理赛道整体在退潮（近窗 2 / 前窗 4），传统的
 - `github-trends` [MichaelCade/90DaysOfDevOps](https://github.com/MichaelCade/90DaysOfDevOps) — 作者 Michael Cade 从 2022 年起公开学习 DevOps 的 90 天笔记，后来扩成社区共建的学习路线，覆盖原则、流程、工具和用例，有 2022、2023、2024 三个年度版本。
 - `github-trends` [anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts) — Anthropic 官方的 Claude 示例项目合集。每个子目录是一个能直接跑起来的小应用，例如客服 Agent、财务数据分析助手、操作电脑的 computer use 演示、浏览器操作工具集，以及一组基于 Managed Agents 的 Slack、Linear、Sentry 集成示例。
 - `github-trends` [DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map) — 「江山时序」是一张在浏览器里打开的中国历史地图，界面做成宣纸风格。拖动时间轴，可以看到从战国（前 403 年）到现代的疆域变化，共 18 个时期、198 张疆域快照。点一座古城，能看到它历代叫什么名字、归哪一级政区管辖；地图上还能一步步回放张骞、玄奘、苏轼等人的行迹，并配上相关诗词。在线地址是 deanchen.me/jiangshan-map。
+
+### productivity-and-business-apps（14）
+_这个赛道整体在退潮（近窗 2 / 前窗 3），但结构分化明显。社区侧的主旋律是"自托管替代 SaaS"，从 CRM/ERP、记账、知识库到社交排期，诉求集中在数据留在自己机器上、不按人头付费；新增量则来自"AI 盯梢型"个人工具，如盯盘、盯闲鱼、新闻雷达，把 agent 当作 24 小时代理人。官方博客则押注另一条路线：Asana、ABC Legal 和 Anthropic 内部 BDR 的案例都在讲企业内的人机协作团队，让员工指挥一队 agent 完成日常业务。两条线正在收敛：传统工具开始暴露 MCP/API 供 agent 直接调用，赛道重心正从"做一个更好的应用"转向"让 agent 替人操作应用"。_
+
+- `github-trends` [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) — 一套自己装在自己服务器上的公司后台管理系统。一个软件里同时装了客户管理（CRM）、人事（HRM）、招聘（ATS）、项目管理和进销存（ERP），还自带员工计时器和桌面端。定位是中小企业不想按人头买 SaaS、又想把数据留在自己机器上时的替代品。
+- `github-trends` [danny-avila/LibreChat](https://github.com/danny-avila/LibreChat) — 一个可自托管的多模型聊天前端。你自己部署一份，把 OpenAI、Anthropic、Google、Mistral、OpenRouter、Bedrock、本地模型的 key 都接进去，在同一个界面里随时切换模型、共用同一套对话历史和搜索。多用户、带鉴权，团队可以共用一个实例。
+- `github-trends` [ankitects/anki](https://github.com/ankitects/anki) — 间隔重复记忆卡片软件，2012 年建仓，语言学习和医学考试圈的事实标准。这是它第一次进入本 tracker。
+- `github-trends` [TNT-Likely/PanWatch](https://github.com/TNT-Likely/PanWatch) — "盯盘侠"，一个装在自己电脑或服务器上的 AI 盯盘助手。它盯着你持有或关注的 A 股、港股、美股，价格异动时提醒你，并调用多个 AI agent 协作给出分析意见，再把结果推到 Telegram、飞书、钉钉或微信。
+- `claude-blog` [Agents you can coach: how Asana builds human-agent teams with Claude](https://claude.com/blog/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude) — *This is the third post in our series on building human-agent teams. The *[first](https://claude.com/blog/building-effective-human-agent-teams)* shared what we’ve learned working with multiplayer AI at Anthropic. The *[second](https://claude.com/blog/turning-conversation-into-knowledge-how-slack-builds-human-agent-teams)* shared how Slack turns workplace conversation into the context agents need. 
+- `github-trends` [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) — 一个装在自己服务器上的健身记录 App。可以排每周训练计划、跟着引导做训练（自动休息计时、识别个人纪录、超级组、有氧），并直观显示哪些肌群练过、正在疲劳、或很久没练。
+- `claude-blog` [How ABC Legal turned every employee into a builder with Claude Managed Agents](https://claude.com/blog/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents) — When Brandon Fuller, CTO of ABC Legal, a U.S.-based legal document delivery company, rolled out [Claude Enterprise](https://claude.com/solutions/enterprise) to the company's 1,100 employees earlier this year, something clicked immediately. Teams across the company (service of process, eFiling, and appearance counsel operations, plus marketing, compliance, finance, and more) started building automa
+- `claude-blog` [How an Anthropic Japan BDR runs his day with a fleet of Claude agents](https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day) — As a business development representative on Anthropic's Japan team, my job is to show Japanese companies how Claude can simplify and automate their workflows, but until earlier this year, most of mine were still manual. I was spending a couple of hours each morning routing and qualifying leads, then writing emails in Japanese or English. In the time I had left, I was updating our CRM, often a day 
+- `github-trends` [strelov1/freehire](https://github.com/strelov1/freehire) — 一个专门给 IT 求职者用的职位搜索引擎，有现成的网站 freehire.me，也可以自己部署。它不从招聘中介或转载网站拿职位，而是直接去各公司自己的招聘页面抓取，把同一个职位的重复发布合并成一条，再让用户按地区、远程或坐班、职级、技能、薪资筛选。搜索之外，它还带简历生成、简历和职位匹配打分、投递进度看板、职位提醒，以及浏览器自动填表扩展。
+- `github-trends` [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app) — 一个可以自己部署的社交媒体排期工具，相当于开源版的 Buffer 或 Hootsuite。把要发到 X、LinkedIn、Instagram 等平台的内容排好时间，到点自动发；现在也可以让 AI Agent 通过 MCP、CLI 或 API 直接帮你写和发。
+- `github-trends` [Usagi-org/ai-goofish-monitor](https://github.com/Usagi-org/ai-goofish-monitor) — 一个替你盯闲鱼的机器人。你用一句话说想买什么，它 24 小时刷新闲鱼上新，让 AI 看图片、描述和卖家信用，判断是不是真个人闲置、价格是否合适，符合条件就推送到手机。
+- `github-trends` [Thysrael/Horizon](https://github.com/Thysrael/Horizon) — 一个自己部署的"AI 新闻雷达"。它每天从 Hacker News、Reddit、RSS、Telegram、GitHub 等来源抓内容，让 AI 给每条打分、去重，补上背景和评论区摘要，生成中英双语日报，发到网页、邮件、飞书、钉钉或 Slack。
+- `github-trends` [we-promise/sure](https://github.com/we-promise/sure) — 一个自己部署的个人记账和资产管理应用。你把银行账户、信用卡、券商持仓接进来，它汇总成净值曲线、收支分类和预算。README 写明它是已归档的 Maybe Finance 项目的社区 fork，由社区继续维护。
+- `github-trends` [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE) — 一个开源的知识库和协作工具，把文档、白板和数据表放在同一个工作区里，定位是 Notion 加 Miro 的替代品。数据默认存在本地，也可以自己部署服务端来同步。
 
 ### agent-deliverables-and-artifacts（12）
 _<thinking_mode>
