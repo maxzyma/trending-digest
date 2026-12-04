@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-03）
+# 跨源主题聚类 — 同类与升温（2026-12-04）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,17 +6,17 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| dev-infra-and-tooling | ↑升温 | 6 | 4 | 81 | 78 | github+claude | canonical |
-| desktop-and-media-apps | ↓退潮 | 1 | 2 | 35 | 34 | github+claude | canonical |
-| inference-and-serving-runtime | ↓退潮 | 1 | 2 | 26 | 26 | github+claude+lilian | canonical |
-| productivity-and-business-apps | ↓退潮 | 1 | 2 | 14 | 14 | github+claude | canonical |
-| learning-and-curated-resources | ↓退潮 | 0 | 3 | 95 | 95 | github+claude+lilian | canonical |
-| coding-agents-and-harnesses | ↓退潮 | 0 | 6 | 65 | 62 | github+claude+lilian | canonical |
-| agent-skills-and-plugins | ↓退潮 | 0 | 8 | 55 | 54 | github+claude | canonical |
+| dev-infra-and-tooling | ↓退潮 | 2 | 8 | 81 | 78 | github+claude | canonical |
+| desktop-and-media-apps | →持稳 | 1 | 1 | 35 | 34 | github+claude | canonical |
+| productivity-and-business-apps | →持稳 | 1 | 1 | 14 | 14 | github+claude | canonical |
+| learning-and-curated-resources | ↓退潮 | 0 | 2 | 95 | 95 | github+claude+lilian | canonical |
+| coding-agents-and-harnesses | ↓退潮 | 0 | 5 | 65 | 62 | github+claude+lilian | canonical |
+| agent-skills-and-plugins | ↓退潮 | 0 | 7 | 55 | 54 | github+claude | canonical |
 | agent-frameworks-and-platforms | ↓退潮 | 0 | 4 | 51 | 50 | github+claude+lilian | canonical |
 | networking-and-security | ↓退潮 | 0 | 2 | 39 | 36 | github+claude+lilian | canonical |
+| inference-and-serving-runtime | ↓退潮 | 0 | 2 | 26 | 26 | github+claude+lilian | canonical |
 | ai-video-voice-creative | →持稳 | 0 | 0 | 21 | 21 | github+lilian | canonical |
-| data-and-analytics-infra | ↓退潮 | 0 | 1 | 18 | 18 | github+claude | canonical |
+| data-and-analytics-infra | →持稳 | 0 | 0 | 18 | 18 | github+claude | canonical |
 | agent-deliverables-and-artifacts | ↓退潮 | 0 | 1 | 12 | 12 | github+claude | canonical |
 | games-and-emulators | →持稳 | 0 | 0 | 11 | 11 | github | canonical |
 | hardware-and-embedded | ↓退潮 | 0 | 2 | 6 | 6 | github | canonical |
@@ -145,36 +145,6 @@ _这个赛道热度在退潮（近窗仅 1 条，前窗 2 条），社区侧的�
 - `github-trends` [JiaFeiMiao-K-Cat/DiscImageStudio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) — 用普通电脑刻录机，把一张图片"刻"在空白 CD、DVD 或单层 BD-R 的数据面上，刻完肉眼能看到图案。它做的是盘面艺术，不是抓轨或镜像转换。
 - `github-trends` [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) — 一个 Windows 上的视频播放和采集画面增强工具。你可以把本地视频、采集卡画面或 PS5 远程游玩画面接进来，它在 PC 显卡上实时做超分辨率（把低分辨率画面放大变清晰）、画质增强和补帧（在两帧之间插入生成帧，让画面看起来更流畅）。
 - `github-trends` [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) — 一个跨平台的桌面下载器，想用一个软件接住各种下载任务。普通的 HTTP 文件、磁力链接和 BT 种子、FTP、网页视频用的 M3U8 和 MPEG-DASH、eD2k，它都能下；还能解析 YouTube 和 Bilibili 的视频，并给 GitHub 和 HuggingFace 的下载走镜像加速。
-
-### inference-and-serving-runtime（26）
-_窗热度明显回落，社区注意力从造通用推理框架转向两极：一端是把超大 MoE 压到个人高配机器乃至手机上的"单机极限"路线（极低比特量化、专用内核、SSD 流式权重、只服务少数模型的定制引擎），另一端是协议翻译与号池/免费额度聚合类网关，大量 repo 实际在做"接入层套利"而非推理本身。官方侧的信号则走向托管与合规——Claude 博客押注的是在 Azure 等云平台内交付模型，Lil'Log 的推理优化综述仍停留在 2023 年的方法论，两者都未与社区的本地化热潮形成共振。整体看，推理底座在加速集中（Modular 被 Qualcomm 收购即一例），赛道的增量创新正在下沉为特定模型/硬件的定制优化与调用层的灰色聚合，通用 runtime 本身已进入退潮与整合期。_
-
-- `github-trends` [chenyme/grok2api](https://github.com/chenyme/grok2api) — 一个面向 Grok（Grok Web / Grok Build / Grok Console）的多账号 API 网关。它把逆向得到的 Grok 网页会话，用多个账号的 SSO Token 组成「号池」，再以 OpenAI/Anthropic 兼容的 API 形式统一对外暴露。
-- `github-trends` [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) — PrismML 官方发布的"把大模型塞进手机/笔记本"的本地推理 demo。它把 Qwen3.6-27B 这样的 27B 参数模型压到 1-bit（约 3.9GB，能在 iPhone 上跑）或 ternary/1.58-bit（约 5.9GB，能在笔记本跑），并附带在 Mac(Metal)/Linux/Windows(CUDA/Vulkan/ROCm)/CPU 上的下载与运行脚本。仓库语言标成 Shell，只是因为它本质是围绕 llama.cpp/MLX 的 setup/下载脚本包装器。
-- `github-trends` [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) — 一个灵活的异构 LLM 推理/微调优化框架，让用户在本地机器上体验对超大模型的高效推理，主打"单机跑得动 236B/671B 级模型 + 超长上下文"。
-- `github-trends` [MoonshotAI/FlashKDA](https://github.com/MoonshotAI/FlashKDA) — 月之暗面把自家 Kimi Linear / K3 模型里那一步核心注意力计算（KDA，Kimi Delta Attention）手写成了 CUDA 内核并开源。打个比方：同一套数学运算，原来用通用零件拼装，现在换成为它专门打造的一台发动机——结果一模一样，但跑得更快。
-- `github-trends` [maderix/ANE](https://github.com/maderix/ANE) — 一个研究性质的 hack：把苹果芯片里那块专门做 AI 推理的协处理器（Neural Engine，ANE）改造成能**训练**模型。作者逆向了苹果从未公开的私有接口（`_ANEClient` / `_ANECompiler`）和 MIL 中间格式，绕开 CoreML，直接把含反向传播的计算图塞进 ANE 里跑。
-- `github-trends` [antirez/ds4](https://github.com/antirez/ds4) — Redis 作者 Salvatore Sanfilippo（antirez）用纯 C 手写的本地大模型推理引擎。它有一个反直觉的设计选择：**只跑 DeepSeek V4 Flash/PRO 和 GLM 5.2 这几个模型，不做通用工具**。目标场景是让 128GB 的 MacBook、DGX Spark、Strix Halo 这类个人高配机器直接在本地跑 284B 参数的 MoE 模型，内存不够时用 SSD 流式加载权重。
-- `claude-blog` [Claude in Microsoft Foundry is now generally available](https://claude.com/blog/claude-in-microsoft-foundry) — Starting today, Claude models are generally available in Microsoft Foundry, hosted on Azure. Claude runs in your Azure environment with the authentication, billing, and governance controls your teams already use. You can choose where inference is processed, including a US data zone for teams with data residency requirements. Anthropic operates the inference and is the data processor.
-- `lilian-weng` [Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/) — [Updated on 2023-01-24: add a small section on [Distillation](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#distillation).]
-- `github-trends` [huggingface/transformers](https://github.com/huggingface/transformers) — 机器学习领域使用最广的模型库——用统一的接口加载和运行几乎所有主流的预训练模型（文本、图像、音频、多模态），几行代码就能跑推理或微调。
-- `github-trends` [NVIDIA-NeMo/Switchyard](https://github.com/NVIDIA-NeMo/Switchyard) — 一个放在 coding agent 和推理端点之间的流量代理（同时也是 Rust 库）。让 Claude Code / Codex / OpenClaw 这类客户端**一行不改**，就把请求转发给 vLLM、NIM、Ollama 或任意 OpenAI 兼容端点，并在 OpenAI Chat / OpenAI Responses / Anthropic Messages 三种协议间自动翻译。
-- `github-trends` [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) — 一个终端工具，回答"我这台电脑到底能跑哪些大模型"。运行一条命令，它检测你的内存、CPU、GPU（含多卡和 Apple Silicon 统一内存），然后把几百个模型按质量、速度、适配度、上下文长度四个维度打分，列出哪些能跑得好、哪些勉强能跑、哪些跑不动，并给出建议的量化档位。默认是交互式 TUI，也有传统 CLI 模式供脚本调用。
-- `github-trends` [modular/modular](https://github.com/modular/modular) — 一套想替掉 CUDA 的 AI 计算底座，由两部分组成：Mojo 是一门语法像 Python、性能对标 C++/Rust 的新语言，专门用来写 GPU kernel 和高性能算子；MAX 是基于它的推理平台，让同一份 kernel 代码在 NVIDIA、AMD 等不同厂商的加速卡上都能跑。公司 2026-07-29 已被 Qualcomm 完成收购。
-- `github-trends` [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) — 一个自己架设的"AI 订阅中转站"。你和朋友各自买了 Claude、Codex、Gemini 的月度订阅，平时只有自己能用、额度还经常闲置；Sub2API 把这些订阅账号统一收进一个网关，对外发放普通的 API Key，谁需要就用 Key 调用，后台自动挑账号、算用量、限并发。对使用者来说，感受就是"一个 Key 打通所有订阅，成本按人头分摊"。
-- `github-trends` [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) — 一个自己在本机跑的 LLM 网关。它把 34 家厂商的**免费额度** key（Groq、Cerebras、SambaNova、Google、Mistral 等，共 635 个免费模型端点）聚合到一个 OpenAI 兼容的 `/v1` 地址后面，一家配额耗尽就自动切下一家。对上层应用来说，看到的只是一个普通的 OpenAI 接口。
-- `github-trends` [Osmantic/ODS](https://github.com/Osmantic/ODS) — 一套把你手头的电脑变成"家用 AI 服务器"的一键安装栈。装完之后这台机器同时提供大模型推理、聊天界面、语音、agent、工作流编排、RAG 和图像生成——底下把 Ollama、Open WebUI、n8n、ComfyUI 这些各自独立的开源组件拼装并接好，你不用一个个配。
-- `github-trends` [workweave/router](https://github.com/workweave/router) — 一个夹在你的编码 agent 和大模型之间的"调度员"。你把 Claude Code 或 Cursor 的 API 地址换成它，它会看每一条 prompt 有多难，然后把简单的发给便宜模型、把难的发给贵模型，整个决策在 50 毫秒内完成。官方说这样能省 40–70% 的推理成本，而你除了改一行配置什么都不用动。
-- `github-trends` [superlinked/sie](https://github.com/superlinked/sie) — 一台自己部署的"模型服务器"，专门伺候 agent 会用到的那些小模型——文本向量化（embedding）、结果重排（rerank）、图片文字识别（OCR）、从文档里抽结构化字段。你原本要为这几件事分别接 Cohere、TEI、OpenAI 的 API 或各起一个服务，现在它们跑在同一个集群里。
-- `github-trends` [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) — 一个装在你自己电脑上的"模型供应商"。你现在用的编码 agent（Claude Code、Codex、OpenCode、Cline、Hermes 等）默认要连 Anthropic 或 OpenAI 的云端模型，Magnitude 在本机起一个推理服务，让这些 agent 改连本机——不花 token 费、不联网也能用、代码和提示词不出机器。
-- `github-trends` [JustVugg/colibri](https://github.com/JustVugg/colibri) — 一个让普通电脑跑得动超大模型的推理引擎。现在最强的开源模型多是 MoE（混合专家）结构——模型有几百 B 参数，但每次生成只会用到其中一小部分「专家」。colibri 利用这一点：把全部专家权重留在固态硬盘上，用到哪个读哪个，于是显存装不下的模型也能加载起来。纯 C 实现，零依赖。
-- `github-trends` [tile-ai/tilelang](https://github.com/tile-ai/tilelang) — 一门专门用来写"算子"的编程语言。算子是 AI 模型里最底层的计算单元（矩阵乘法、注意力计算等），决定模型在显卡上跑多快。传统上要用 CUDA 手写，门槛很高；TileLang 让工程师用接近 Python 的写法描述计算，再由编译器生成针对 NVIDIA、AMD、华为昇腾等硬件优化过的代码。
-- `github-trends` [microsoft/BitNet](https://github.com/microsoft/BitNet) — 微软研究院开源的推理程序 bitnet.cpp，专门运行"1.58 位"大模型。普通模型的每个参数用 16 位数字存储，这类模型每个参数只取 -1、0、1 三个值，体积和内存占用小得多，可以在普通电脑的 CPU 上运行，不需要显卡。
-- `github-trends` [lightseekorg/tokenspeed](https://github.com/lightseekorg/tokenspeed) — 一个把大模型部署成在线服务的推理引擎，和 vLLM、SGLang、TensorRT-LLM 是同一类软件。公司在自己的 GPU 集群上跑开源大模型时，用它接收请求、排队调度、管理显存里的对话缓存，再把生成结果流式返回。项目口号是"性能做到 TensorRT-LLM 的水平，易用性做到 vLLM 的水平"，背后是非营利组织 LightSeek Foundation。
-- `github-trends` [FlashML-org/FreeToken](https://github.com/FlashML-org/FreeToken) — 一个在普通游戏显卡上跑超大 AI 模型的推理引擎。它针对 MoE（混合专家）模型，把放不进显存的部分放到内存里调度，让 8GB、12GB 显卡也能跑几十 GB 甚至上百 GB 的模型。
-- `github-trends` [FareedKhan-dev/kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) — 用纯 C 语言写的 Kimi K3 推理程序，能在一台只有 8GB 内存、没有显卡的电脑上跑完整的 2.78 万亿参数模型。Kimi K3 是月之暗面 2026-07 发布、07-27 开放权重的大模型。
-- `github-trends` [ashhart/TensorFold](https://github.com/ashhart/TensorFold) — 一个在自己电脑或自己服务器上运行大语言模型的引擎。下载一个可执行文件，它就能加载模型，并对外提供和 OpenAI、Anthropic 接口兼容的服务，现有的客户端和 Agent 工具改一个地址就能接上。
-- `github-trends` [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) — Intel 主导的开源推理工具包。把 PyTorch、ONNX 等框架训练好的模型转换并优化，让它在 CPU、集成显卡、NPU 这类没有独立高端显卡的设备上跑得更快。
 
 ### productivity-and-business-apps（14）
 _该赛道整体在退潮（近窗仅 1 条、前窗 3 条），社区与官方两条线正在分叉。GitHub 侧以"自托管替代 SaaS"为主轴，从 ERP/CRM、知识库、记账到社交排期，AI 多作为附加层接入；新冒头的是闲鱼、盯盘、新闻雷达这类"AI 替你 24 小时盯着"的个人监控机器人，并开始通过 MCP/API 让 Agent 直接操作工具。Claude 官方博客则集中讲企业内部的人机协作团队和"人人都是 builder"的 Agent 编排，叙事重心已从"更好用的生产力软件"转向"由 Agent 承接的工作流"。Lil'Log 在这一赛道没有信号。传统效率应用的热度可能会继续被 Agent 赛道分流，剩下的增量主要来自自托管加 AI 盯梢型的小工具。_
@@ -510,6 +480,36 @@ _社区侧以代理客户端、自建 VPN、蓝牙 mesh 聊天、越狱工具为
 - `github-trends` [beenuar/AiSOC](https://github.com/beenuar/AiSOC) — 一套可以自己部署的"AI 安全值班室"。它把各类安全告警汇总归并，让 AI 代理先做研判、对照 MITRE ATT&CK 攻击框架调查，把每一步提示和工具调用记进可回放的"决策账本"；隔离主机、封禁账号这类处置动作必须由人批准。
 - `github-trends` [openai/codex-security](https://github.com/openai/codex-security) — OpenAI 官方的代码安全扫描工具。在仓库里运行 `cs scan .`，Codex 会通读代码找漏洞，验证每个候选漏洞是否成立，生成补丁并复核修复。除了命令行，它还提供 TypeScript SDK 和 GitHub Action。
 - `github-trends` [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) — 一套装进 Claude Code 的漏洞挖掘工具包，面向漏洞赏金猎人和外部红队人员。装上后，Claude Code 多了 82 个技能和 15 个斜杠命令（如 `/recon` 做资产侦察、`/hunt` 找漏洞），还附带从公开披露报告里整理出的 681 种漏洞模式，覆盖 24 类常见漏洞，以及 M365/Entra、Okta、vCenter 等企业身份和基础设施的攻击路径。
+
+### inference-and-serving-runtime（26）
+_窗热度明显回落，社区注意力从造通用推理框架转向两极：一端是把超大 MoE 压到个人高配机器乃至手机上的"单机极限"路线（极低比特量化、专用内核、SSD 流式权重、只服务少数模型的定制引擎），另一端是协议翻译与号池/免费额度聚合类网关，大量 repo 实际在做"接入层套利"而非推理本身。官方侧的信号则走向托管与合规——Claude 博客押注的是在 Azure 等云平台内交付模型，Lil'Log 的推理优化综述仍停留在 2023 年的方法论，两者都未与社区的本地化热潮形成共振。整体看，推理底座在加速集中（Modular 被 Qualcomm 收购即一例），赛道的增量创新正在下沉为特定模型/硬件的定制优化与调用层的灰色聚合，通用 runtime 本身已进入退潮与整合期。_
+
+- `github-trends` [chenyme/grok2api](https://github.com/chenyme/grok2api) — 一个面向 Grok（Grok Web / Grok Build / Grok Console）的多账号 API 网关。它把逆向得到的 Grok 网页会话，用多个账号的 SSO Token 组成「号池」，再以 OpenAI/Anthropic 兼容的 API 形式统一对外暴露。
+- `github-trends` [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) — PrismML 官方发布的"把大模型塞进手机/笔记本"的本地推理 demo。它把 Qwen3.6-27B 这样的 27B 参数模型压到 1-bit（约 3.9GB，能在 iPhone 上跑）或 ternary/1.58-bit（约 5.9GB，能在笔记本跑），并附带在 Mac(Metal)/Linux/Windows(CUDA/Vulkan/ROCm)/CPU 上的下载与运行脚本。仓库语言标成 Shell，只是因为它本质是围绕 llama.cpp/MLX 的 setup/下载脚本包装器。
+- `github-trends` [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) — 一个灵活的异构 LLM 推理/微调优化框架，让用户在本地机器上体验对超大模型的高效推理，主打"单机跑得动 236B/671B 级模型 + 超长上下文"。
+- `github-trends` [MoonshotAI/FlashKDA](https://github.com/MoonshotAI/FlashKDA) — 月之暗面把自家 Kimi Linear / K3 模型里那一步核心注意力计算（KDA，Kimi Delta Attention）手写成了 CUDA 内核并开源。打个比方：同一套数学运算，原来用通用零件拼装，现在换成为它专门打造的一台发动机——结果一模一样，但跑得更快。
+- `github-trends` [maderix/ANE](https://github.com/maderix/ANE) — 一个研究性质的 hack：把苹果芯片里那块专门做 AI 推理的协处理器（Neural Engine，ANE）改造成能**训练**模型。作者逆向了苹果从未公开的私有接口（`_ANEClient` / `_ANECompiler`）和 MIL 中间格式，绕开 CoreML，直接把含反向传播的计算图塞进 ANE 里跑。
+- `github-trends` [antirez/ds4](https://github.com/antirez/ds4) — Redis 作者 Salvatore Sanfilippo（antirez）用纯 C 手写的本地大模型推理引擎。它有一个反直觉的设计选择：**只跑 DeepSeek V4 Flash/PRO 和 GLM 5.2 这几个模型，不做通用工具**。目标场景是让 128GB 的 MacBook、DGX Spark、Strix Halo 这类个人高配机器直接在本地跑 284B 参数的 MoE 模型，内存不够时用 SSD 流式加载权重。
+- `claude-blog` [Claude in Microsoft Foundry is now generally available](https://claude.com/blog/claude-in-microsoft-foundry) — Starting today, Claude models are generally available in Microsoft Foundry, hosted on Azure. Claude runs in your Azure environment with the authentication, billing, and governance controls your teams already use. You can choose where inference is processed, including a US data zone for teams with data residency requirements. Anthropic operates the inference and is the data processor.
+- `lilian-weng` [Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/) — [Updated on 2023-01-24: add a small section on [Distillation](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#distillation).]
+- `github-trends` [huggingface/transformers](https://github.com/huggingface/transformers) — 机器学习领域使用最广的模型库——用统一的接口加载和运行几乎所有主流的预训练模型（文本、图像、音频、多模态），几行代码就能跑推理或微调。
+- `github-trends` [NVIDIA-NeMo/Switchyard](https://github.com/NVIDIA-NeMo/Switchyard) — 一个放在 coding agent 和推理端点之间的流量代理（同时也是 Rust 库）。让 Claude Code / Codex / OpenClaw 这类客户端**一行不改**，就把请求转发给 vLLM、NIM、Ollama 或任意 OpenAI 兼容端点，并在 OpenAI Chat / OpenAI Responses / Anthropic Messages 三种协议间自动翻译。
+- `github-trends` [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) — 一个终端工具，回答"我这台电脑到底能跑哪些大模型"。运行一条命令，它检测你的内存、CPU、GPU（含多卡和 Apple Silicon 统一内存），然后把几百个模型按质量、速度、适配度、上下文长度四个维度打分，列出哪些能跑得好、哪些勉强能跑、哪些跑不动，并给出建议的量化档位。默认是交互式 TUI，也有传统 CLI 模式供脚本调用。
+- `github-trends` [modular/modular](https://github.com/modular/modular) — 一套想替掉 CUDA 的 AI 计算底座，由两部分组成：Mojo 是一门语法像 Python、性能对标 C++/Rust 的新语言，专门用来写 GPU kernel 和高性能算子；MAX 是基于它的推理平台，让同一份 kernel 代码在 NVIDIA、AMD 等不同厂商的加速卡上都能跑。公司 2026-07-29 已被 Qualcomm 完成收购。
+- `github-trends` [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) — 一个自己架设的"AI 订阅中转站"。你和朋友各自买了 Claude、Codex、Gemini 的月度订阅，平时只有自己能用、额度还经常闲置；Sub2API 把这些订阅账号统一收进一个网关，对外发放普通的 API Key，谁需要就用 Key 调用，后台自动挑账号、算用量、限并发。对使用者来说，感受就是"一个 Key 打通所有订阅，成本按人头分摊"。
+- `github-trends` [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) — 一个自己在本机跑的 LLM 网关。它把 34 家厂商的**免费额度** key（Groq、Cerebras、SambaNova、Google、Mistral 等，共 635 个免费模型端点）聚合到一个 OpenAI 兼容的 `/v1` 地址后面，一家配额耗尽就自动切下一家。对上层应用来说，看到的只是一个普通的 OpenAI 接口。
+- `github-trends` [Osmantic/ODS](https://github.com/Osmantic/ODS) — 一套把你手头的电脑变成"家用 AI 服务器"的一键安装栈。装完之后这台机器同时提供大模型推理、聊天界面、语音、agent、工作流编排、RAG 和图像生成——底下把 Ollama、Open WebUI、n8n、ComfyUI 这些各自独立的开源组件拼装并接好，你不用一个个配。
+- `github-trends` [workweave/router](https://github.com/workweave/router) — 一个夹在你的编码 agent 和大模型之间的"调度员"。你把 Claude Code 或 Cursor 的 API 地址换成它，它会看每一条 prompt 有多难，然后把简单的发给便宜模型、把难的发给贵模型，整个决策在 50 毫秒内完成。官方说这样能省 40–70% 的推理成本，而你除了改一行配置什么都不用动。
+- `github-trends` [superlinked/sie](https://github.com/superlinked/sie) — 一台自己部署的"模型服务器"，专门伺候 agent 会用到的那些小模型——文本向量化（embedding）、结果重排（rerank）、图片文字识别（OCR）、从文档里抽结构化字段。你原本要为这几件事分别接 Cohere、TEI、OpenAI 的 API 或各起一个服务，现在它们跑在同一个集群里。
+- `github-trends` [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) — 一个装在你自己电脑上的"模型供应商"。你现在用的编码 agent（Claude Code、Codex、OpenCode、Cline、Hermes 等）默认要连 Anthropic 或 OpenAI 的云端模型，Magnitude 在本机起一个推理服务，让这些 agent 改连本机——不花 token 费、不联网也能用、代码和提示词不出机器。
+- `github-trends` [JustVugg/colibri](https://github.com/JustVugg/colibri) — 一个让普通电脑跑得动超大模型的推理引擎。现在最强的开源模型多是 MoE（混合专家）结构——模型有几百 B 参数，但每次生成只会用到其中一小部分「专家」。colibri 利用这一点：把全部专家权重留在固态硬盘上，用到哪个读哪个，于是显存装不下的模型也能加载起来。纯 C 实现，零依赖。
+- `github-trends` [tile-ai/tilelang](https://github.com/tile-ai/tilelang) — 一门专门用来写"算子"的编程语言。算子是 AI 模型里最底层的计算单元（矩阵乘法、注意力计算等），决定模型在显卡上跑多快。传统上要用 CUDA 手写，门槛很高；TileLang 让工程师用接近 Python 的写法描述计算，再由编译器生成针对 NVIDIA、AMD、华为昇腾等硬件优化过的代码。
+- `github-trends` [microsoft/BitNet](https://github.com/microsoft/BitNet) — 微软研究院开源的推理程序 bitnet.cpp，专门运行"1.58 位"大模型。普通模型的每个参数用 16 位数字存储，这类模型每个参数只取 -1、0、1 三个值，体积和内存占用小得多，可以在普通电脑的 CPU 上运行，不需要显卡。
+- `github-trends` [lightseekorg/tokenspeed](https://github.com/lightseekorg/tokenspeed) — 一个把大模型部署成在线服务的推理引擎，和 vLLM、SGLang、TensorRT-LLM 是同一类软件。公司在自己的 GPU 集群上跑开源大模型时，用它接收请求、排队调度、管理显存里的对话缓存，再把生成结果流式返回。项目口号是"性能做到 TensorRT-LLM 的水平，易用性做到 vLLM 的水平"，背后是非营利组织 LightSeek Foundation。
+- `github-trends` [FlashML-org/FreeToken](https://github.com/FlashML-org/FreeToken) — 一个在普通游戏显卡上跑超大 AI 模型的推理引擎。它针对 MoE（混合专家）模型，把放不进显存的部分放到内存里调度，让 8GB、12GB 显卡也能跑几十 GB 甚至上百 GB 的模型。
+- `github-trends` [FareedKhan-dev/kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) — 用纯 C 语言写的 Kimi K3 推理程序，能在一台只有 8GB 内存、没有显卡的电脑上跑完整的 2.78 万亿参数模型。Kimi K3 是月之暗面 2026-07 发布、07-27 开放权重的大模型。
+- `github-trends` [ashhart/TensorFold](https://github.com/ashhart/TensorFold) — 一个在自己电脑或自己服务器上运行大语言模型的引擎。下载一个可执行文件，它就能加载模型，并对外提供和 OpenAI、Anthropic 接口兼容的服务，现有的客户端和 Agent 工具改一个地址就能接上。
+- `github-trends` [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) — Intel 主导的开源推理工具包。把 PyTorch、ONNX 等框架训练好的模型转换并优化，让它在 CPU、集成显卡、NPU 这类没有独立高端显卡的设备上跑得更快。
 
 ### ai-video-voice-creative（21）
 _这一赛道的热度几乎全部来自 GitHub 社区，Claude 官方博客没有涉足，Lil'Log 也只有一篇较早的视频扩散综述作为研究底座。官方与研究侧没有形成新的跨源共振，近窗新增已降到零，整体处于退潮。存量项目的结构却很清晰：剪辑、配音、听写、TTS、图生 3D 都在向「本地运行、数据不出机、无订阅」的开源替代收敛，方向是对标 CapCut、ElevenLabs 这类商业工具，并沉淀为 ComfyUI 式的可编排工作流和 MCP/CLI 接入。接下来的看点不在新模型爆发，而在这些本地化工具链能否从单点替代长成可被 Agent 调用的创作流水线。_
