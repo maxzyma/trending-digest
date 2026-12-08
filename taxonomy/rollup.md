@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-07）
+# 跨源主题聚类 — 同类与升温（2026-12-08）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,27 +6,27 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| agent-skills-and-plugins | ↓退潮 | 2 | 6 | 57 | 56 | github+claude | canonical |
-| agent-frameworks-and-platforms | ↓退潮 | 2 | 4 | 53 | 52 | github+claude+lilian | canonical |
+| agent-skills-and-plugins | ↓退潮 | 3 | 6 | 58 | 57 | github+claude | canonical |
+| agent-frameworks-and-platforms | →持稳 | 3 | 3 | 54 | 53 | github+claude+lilian | canonical |
+| learning-and-curated-resources | ↑升温 | 2 | 1 | 97 | 97 | github+claude+lilian | canonical |
 | inference-and-serving-runtime | →持稳 | 2 | 2 | 28 | 28 | github+claude+lilian | canonical |
-| learning-and-curated-resources | ↓退潮 | 1 | 2 | 96 | 96 | github+claude+lilian | canonical |
 | dev-infra-and-tooling | ↓退潮 | 1 | 9 | 82 | 79 | github+claude | canonical |
 | networking-and-security | ↓退潮 | 1 | 2 | 40 | 37 | github+claude+lilian | canonical |
+| desktop-and-media-apps | ↓退潮 | 1 | 2 | 36 | 35 | github+claude | canonical |
 | productivity-and-business-apps | ↓退潮 | 1 | 2 | 15 | 15 | github+claude | canonical |
 | coding-agents-and-harnesses | ↓退潮 | 0 | 4 | 65 | 62 | github+claude+lilian | canonical |
-| desktop-and-media-apps | ↓退潮 | 0 | 2 | 35 | 34 | github+claude | canonical |
 | ai-video-voice-creative | →持稳 | 0 | 0 | 21 | 21 | github+lilian | canonical |
 | data-and-analytics-infra | →持稳 | 0 | 0 | 18 | 18 | github+claude | canonical |
 | agent-deliverables-and-artifacts | ↓退潮 | 0 | 1 | 12 | 12 | github+claude | canonical |
 | games-and-emulators | →持稳 | 0 | 0 | 11 | 11 | github | canonical |
 | hardware-and-embedded | ↓退潮 | 0 | 1 | 6 | 6 | github | canonical |
-| model-and-weights-releases | ↓退潮 | 0 | 1 | 1 | 1 | claude | candidate |
+| model-and-weights-releases | →持稳 | 0 | 0 | 1 | 1 | claude | candidate |
 | rag-and-memory | ↓退潮 | 0 | 1 | 1 | 1 | github | candidate |
-| robotics-and-simulation | ↓退潮 | 0 | 1 | 1 | 1 | github | candidate |
+| robotics-and-simulation | →持稳 | 0 | 0 | 1 | 1 | github | candidate |
 
 ## 各主题项目清单
 
-### agent-skills-and-plugins（56）
+### agent-skills-and-plugins（57）
 _Agent 技能与插件赛道的新项目热度明显回落（近窗 2 个，前窗 6 个），社区的爆发式上新告一段落，开始向少数实用方向收敛：一类是对抗 AI 生成 UI 千篇一律的设计约束 skill，另一类是用本地代码知识图谱压缩上下文 token 的检索导航工具。与此同时，官方在底层和分发两端同步收口：MCP 新版规范转向无状态核心并加固授权，Claude 自带的连接器也从工作工具扩展到 Instacart、TurboTax 等日常应用。这意味着通用连接能力正被官方平台吸收，社区的价值空间转向 SKILL.md 这类跨 agent 通用格式下的垂直技能包（安全逆向、个人上下文、地域本地化）和本地优先基础设施。赛道整体从“百花齐放”进入标准化整合期。_
 
 - `github-trends` [Nutlope/hallmark](https://github.com/Nutlope/hallmark) — 一个「反 AI-slop」的设计 skill，供 Claude Code、Cursor、Codex 使用。目标是让 AI 生成的网站摆脱千篇一律的 hero→3 特性→CTA→footer 同一节奏，追求「结构多样性」。作者 Hassan El Mghari（Nutlope）是高影响力 KOL。
@@ -85,8 +85,9 @@ _Agent 技能与插件赛道的新项目热度明显回落（近窗 2 个，前�
 - `github-trends` [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) — 给 Claude Code、Cursor、Codex 这类编程 Agent 用的本地视频剪辑工具箱。它把 FFmpeg 的常用操作做成 42 个工具，覆盖剪切、删静音、加字幕、裁成 9:16 竖屏、调响度和按平台导出。你用自然语言告诉 Agent 怎么剪，Agent 按"先探测素材、再编辑、最后自检"的流程调用这些工具，全程在本机运行，不需要云服务或 API key。
 - `github-trends` [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) — Figma 官方的 MCP 服务接入指南，同时打包了给编码 Agent 用的技能和插件配置。它讲两种接法：连 Figma 的远程服务 `mcp.figma.com/mcp`，或连 Figma 桌面版内置的本地服务。仓库的 `skills/` 目录有 18 个技能，覆盖设计转代码、Code Connect、生成组件库、FigJam、动效和 SwiftUI；另有 Claude Code、Cursor、Antigravity 和 Gemini 的插件配置。
 - `github-trends` [RinDig/icm-architect](https://github.com/RinDig/icm-architect) — 一个装进 AI 编程助手的技能包（Claude Code、Codex、Gemini CLI、Cursor 等能读 `SKILL.md` 的工具都能用）。你描述一件反复要做的工作，它帮你搭一套文件夹：编号目录代表步骤顺序，markdown 文件记录进度和状态，助手照着目录一步步做。它也能把已有的杂乱目录整理成这种结构。
+- `github-trends` [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) — 一个让 AI Agent 用你自己的浏览器登录状态去操作网站的工具。你在 Chrome 里装它的扩展，再在本机跑一个后台服务，Agent 就能执行 `opencli bilibili ...`、`opencli zhihu ...` 这类命令，读取或操作这些网站。它内置了 B 站、知乎、小红书、X、Reddit 等站点的适配器；没有适配器的网站可以用通用的浏览器模式，按页面结构点击和输入。
 
-### agent-frameworks-and-platforms（52）
+### agent-frameworks-and-platforms（53）
 _这一赛道的新增热度在回落（近窗 2 / 前窗 4），但这是结构迁移而非整体降温：“再造一个通用 agent 框架”的叙事基本让位，连 AutoGPT 都已从自主 agent 转型为编排与托管平台。社区与官方的关注点同时下沉到 agent 的**运行底座**。在社区一侧，持久状态与控制面（loopx、paperclip）、云端执行环境（cloudflare/computer）、权限审批与审计治理（microsoft/agent-governance-toolkit）成为新焦点。在官方一侧，Claude Managed Agents 接连补齐托管运行、记忆、自托管沙箱和 MCP 隧道，与社区的方向高度重合。另一条线索是 agent 被当作“组织成员”纳入协作与身份体系（block/buzz、paperclip、openwork），竞争重心从“怎么写 agent”转向“怎么长期、可控、多人协作地运营 agent”。官方托管方案正在吃掉通用基础设施层，社区项目的空间可能会进一步收窄到治理、垂直场景（如实时语音、法律评测）和跨工具复用这些差异化位置。_
 
 - `github-trends` [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) — 一个集成多个 IM 平台、多种 LLM、插件与 AI 能力的 AI Agent 助手与开发框架，自我定位为可自托管的对话机器人平台。
@@ -141,40 +142,9 @@ _这一赛道的新增热度在回落（近窗 2 / 前窗 4），但这是结构
 - `github-trends` [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) — 一份让 AI Agent 和网页、App 界面对话的公共约定，叫 Agent-User Interaction Protocol。Agent 在后台思考、调用工具、改数据时，界面需要实时知道"它说到哪了、在调什么工具、状态变成了什么"。AG-UI 把这些事件定成统一格式，再提供 TypeScript、Python 等 SDK，前端照着接一次，就能换用不同框架写的 Agent。
 - `github-trends` [andrewyng/openworker](https://github.com/andrewyng/openworker) — 装在电脑上的 AI 同事。你说要什么，它直接交成品：会议纪要整理成简报、按时间生成晨报、整理文件夹、审 PR、发 Slack 消息、改日历。发邮件、删文件这类有后果的动作，它先问你。模型可以用自己的 API key，也可以接 Ollama 在本地跑。项目还附带一个 Harness SDK（npm `@openworkerai/harness-sdk`），开发者可以拿它做自己的 Agent 应用。
 - `github-trends` [thesysdev/openui](https://github.com/thesysdev/openui) — 让大模型直接输出界面，而不只是文字。开发者先登记允许用哪些组件（图表、表单、表格等），框架据此生成提示词；模型用一种紧凑的描述语言 OpenUI Lang 流式吐出界面，前端边接收边渲染。支持 React、Vue、Svelte 和 Angular。
+- `claude-blog` [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) — *In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments. In this article, we share the process* *we run with customers to take a single agent from an idea to production. Our goal is to enable* *enterprises to run this process* *with their own technical and business teams.*
 
-### inference-and-serving-runtime（28）
-_法_
-
-- `github-trends` [chenyme/grok2api](https://github.com/chenyme/grok2api) — 一个面向 Grok（Grok Web / Grok Build / Grok Console）的多账号 API 网关。它把逆向得到的 Grok 网页会话，用多个账号的 SSO Token 组成「号池」，再以 OpenAI/Anthropic 兼容的 API 形式统一对外暴露。
-- `github-trends` [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) — PrismML 官方发布的"把大模型塞进手机/笔记本"的本地推理 demo。它把 Qwen3.6-27B 这样的 27B 参数模型压到 1-bit（约 3.9GB，能在 iPhone 上跑）或 ternary/1.58-bit（约 5.9GB，能在笔记本跑），并附带在 Mac(Metal)/Linux/Windows(CUDA/Vulkan/ROCm)/CPU 上的下载与运行脚本。仓库语言标成 Shell，只是因为它本质是围绕 llama.cpp/MLX 的 setup/下载脚本包装器。
-- `github-trends` [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) — 一个灵活的异构 LLM 推理/微调优化框架，让用户在本地机器上体验对超大模型的高效推理，主打"单机跑得动 236B/671B 级模型 + 超长上下文"。
-- `github-trends` [MoonshotAI/FlashKDA](https://github.com/MoonshotAI/FlashKDA) — 月之暗面把自家 Kimi Linear / K3 模型里那一步核心注意力计算（KDA，Kimi Delta Attention）手写成了 CUDA 内核并开源。打个比方：同一套数学运算，原来用通用零件拼装，现在换成为它专门打造的一台发动机——结果一模一样，但跑得更快。
-- `github-trends` [maderix/ANE](https://github.com/maderix/ANE) — 一个研究性质的 hack：把苹果芯片里那块专门做 AI 推理的协处理器（Neural Engine，ANE）改造成能**训练**模型。作者逆向了苹果从未公开的私有接口（`_ANEClient` / `_ANECompiler`）和 MIL 中间格式，绕开 CoreML，直接把含反向传播的计算图塞进 ANE 里跑。
-- `github-trends` [antirez/ds4](https://github.com/antirez/ds4) — Redis 作者 Salvatore Sanfilippo（antirez）用纯 C 手写的本地大模型推理引擎。它有一个反直觉的设计选择：**只跑 DeepSeek V4 Flash/PRO 和 GLM 5.2 这几个模型，不做通用工具**。目标场景是让 128GB 的 MacBook、DGX Spark、Strix Halo 这类个人高配机器直接在本地跑 284B 参数的 MoE 模型，内存不够时用 SSD 流式加载权重。
-- `claude-blog` [Claude in Microsoft Foundry is now generally available](https://claude.com/blog/claude-in-microsoft-foundry) — Starting today, Claude models are generally available in Microsoft Foundry, hosted on Azure. Claude runs in your Azure environment with the authentication, billing, and governance controls your teams already use. You can choose where inference is processed, including a US data zone for teams with data residency requirements. Anthropic operates the inference and is the data processor.
-- `lilian-weng` [Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/) — [Updated on 2023-01-24: add a small section on [Distillation](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#distillation).]
-- `github-trends` [huggingface/transformers](https://github.com/huggingface/transformers) — 机器学习领域使用最广的模型库——用统一的接口加载和运行几乎所有主流的预训练模型（文本、图像、音频、多模态），几行代码就能跑推理或微调。
-- `github-trends` [NVIDIA-NeMo/Switchyard](https://github.com/NVIDIA-NeMo/Switchyard) — 一个放在 coding agent 和推理端点之间的流量代理（同时也是 Rust 库）。让 Claude Code / Codex / OpenClaw 这类客户端**一行不改**，就把请求转发给 vLLM、NIM、Ollama 或任意 OpenAI 兼容端点，并在 OpenAI Chat / OpenAI Responses / Anthropic Messages 三种协议间自动翻译。
-- `github-trends` [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) — 一个终端工具，回答"我这台电脑到底能跑哪些大模型"。运行一条命令，它检测你的内存、CPU、GPU（含多卡和 Apple Silicon 统一内存），然后把几百个模型按质量、速度、适配度、上下文长度四个维度打分，列出哪些能跑得好、哪些勉强能跑、哪些跑不动，并给出建议的量化档位。默认是交互式 TUI，也有传统 CLI 模式供脚本调用。
-- `github-trends` [modular/modular](https://github.com/modular/modular) — 一套想替掉 CUDA 的 AI 计算底座，由两部分组成：Mojo 是一门语法像 Python、性能对标 C++/Rust 的新语言，专门用来写 GPU kernel 和高性能算子；MAX 是基于它的推理平台，让同一份 kernel 代码在 NVIDIA、AMD 等不同厂商的加速卡上都能跑。公司 2026-07-29 已被 Qualcomm 完成收购。
-- `github-trends` [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) — 一个自己架设的"AI 订阅中转站"。你和朋友各自买了 Claude、Codex、Gemini 的月度订阅，平时只有自己能用、额度还经常闲置；Sub2API 把这些订阅账号统一收进一个网关，对外发放普通的 API Key，谁需要就用 Key 调用，后台自动挑账号、算用量、限并发。对使用者来说，感受就是"一个 Key 打通所有订阅，成本按人头分摊"。
-- `github-trends` [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) — 一个自己在本机跑的 LLM 网关。它把 34 家厂商的**免费额度** key（Groq、Cerebras、SambaNova、Google、Mistral 等，共 635 个免费模型端点）聚合到一个 OpenAI 兼容的 `/v1` 地址后面，一家配额耗尽就自动切下一家。对上层应用来说，看到的只是一个普通的 OpenAI 接口。
-- `github-trends` [Osmantic/ODS](https://github.com/Osmantic/ODS) — 一套把你手头的电脑变成"家用 AI 服务器"的一键安装栈。装完之后这台机器同时提供大模型推理、聊天界面、语音、agent、工作流编排、RAG 和图像生成——底下把 Ollama、Open WebUI、n8n、ComfyUI 这些各自独立的开源组件拼装并接好，你不用一个个配。
-- `github-trends` [workweave/router](https://github.com/workweave/router) — 一个夹在你的编码 agent 和大模型之间的"调度员"。你把 Claude Code 或 Cursor 的 API 地址换成它，它会看每一条 prompt 有多难，然后把简单的发给便宜模型、把难的发给贵模型，整个决策在 50 毫秒内完成。官方说这样能省 40–70% 的推理成本，而你除了改一行配置什么都不用动。
-- `github-trends` [superlinked/sie](https://github.com/superlinked/sie) — 一台自己部署的"模型服务器"，专门伺候 agent 会用到的那些小模型——文本向量化（embedding）、结果重排（rerank）、图片文字识别（OCR）、从文档里抽结构化字段。你原本要为这几件事分别接 Cohere、TEI、OpenAI 的 API 或各起一个服务，现在它们跑在同一个集群里。
-- `github-trends` [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) — 一个装在你自己电脑上的"模型供应商"。你现在用的编码 agent（Claude Code、Codex、OpenCode、Cline、Hermes 等）默认要连 Anthropic 或 OpenAI 的云端模型，Magnitude 在本机起一个推理服务，让这些 agent 改连本机——不花 token 费、不联网也能用、代码和提示词不出机器。
-- `github-trends` [JustVugg/colibri](https://github.com/JustVugg/colibri) — 一个让普通电脑跑得动超大模型的推理引擎。现在最强的开源模型多是 MoE（混合专家）结构——模型有几百 B 参数，但每次生成只会用到其中一小部分「专家」。colibri 利用这一点：把全部专家权重留在固态硬盘上，用到哪个读哪个，于是显存装不下的模型也能加载起来。纯 C 实现，零依赖。
-- `github-trends` [tile-ai/tilelang](https://github.com/tile-ai/tilelang) — 一门专门用来写"算子"的编程语言。算子是 AI 模型里最底层的计算单元（矩阵乘法、注意力计算等），决定模型在显卡上跑多快。传统上要用 CUDA 手写，门槛很高；TileLang 让工程师用接近 Python 的写法描述计算，再由编译器生成针对 NVIDIA、AMD、华为昇腾等硬件优化过的代码。
-- `github-trends` [microsoft/BitNet](https://github.com/microsoft/BitNet) — 微软研究院开源的推理程序 bitnet.cpp，专门运行"1.58 位"大模型。普通模型的每个参数用 16 位数字存储，这类模型每个参数只取 -1、0、1 三个值，体积和内存占用小得多，可以在普通电脑的 CPU 上运行，不需要显卡。
-- `github-trends` [lightseekorg/tokenspeed](https://github.com/lightseekorg/tokenspeed) — 一个把大模型部署成在线服务的推理引擎，和 vLLM、SGLang、TensorRT-LLM 是同一类软件。公司在自己的 GPU 集群上跑开源大模型时，用它接收请求、排队调度、管理显存里的对话缓存，再把生成结果流式返回。项目口号是"性能做到 TensorRT-LLM 的水平，易用性做到 vLLM 的水平"，背后是非营利组织 LightSeek Foundation。
-- `github-trends` [FlashML-org/FreeToken](https://github.com/FlashML-org/FreeToken) — 一个在普通游戏显卡上跑超大 AI 模型的推理引擎。它针对 MoE（混合专家）模型，把放不进显存的部分放到内存里调度，让 8GB、12GB 显卡也能跑几十 GB 甚至上百 GB 的模型。
-- `github-trends` [FareedKhan-dev/kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) — 用纯 C 语言写的 Kimi K3 推理程序，能在一台只有 8GB 内存、没有显卡的电脑上跑完整的 2.78 万亿参数模型。Kimi K3 是月之暗面 2026-07 发布、07-27 开放权重的大模型。
-- `github-trends` [ashhart/TensorFold](https://github.com/ashhart/TensorFold) — 一个在自己电脑或自己服务器上运行大语言模型的引擎。下载一个可执行文件，它就能加载模型，并对外提供和 OpenAI、Anthropic 接口兼容的服务，现有的客户端和 Agent 工具改一个地址就能接上。
-- `github-trends` [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) — Intel 主导的开源推理工具包。把 PyTorch、ONNX 等框架训练好的模型转换并优化，让它在 CPU、集成显卡、NPU 这类没有独立高端显卡的设备上跑得更快。
-- `github-trends` [Niko1221/Strata](https://github.com/Niko1221/Strata) — 一键安装的本地大模型推理引擎，附带 Web 界面和终端工具，支持 Intel、AMD、Nvidia 和 Apple 硬件。它主打的场景是在一台普通游戏 PC 上跑 125B 参数级别的混合专家（MoE）模型：常用的专家放显存，全部专家放内存，剩下的计算交给 CPU。跑起来后，它对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。
-- `github-trends` [jesdga95/basalt](https://github.com/jesdga95/basalt) — 一个只为 NVIDIA 最新一代 Blackwell 显卡（RTX 50 系、DGX Spark）做的本地大模型推理引擎。模型打包成单个 `.basalt` 文件放在 Hugging Face，下载后一条命令启动，对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。README 写明它 fork 自 Strata，Strata 作者也是它的第二大贡献者。
-
-### learning-and-curated-resources（96）
+### learning-and-curated-resources（97）
 _学习与资源整理赛道整体在退潮，热度主要靠 GitHub 上 OSSU、csdiy 这类常青自学路线图和面试题库维持，缺少新的爆发点。结构上，资源正在从「链接导航清单」转向「可运行、可被 agent 调用」的形态：社区出现了配套代码的开源 Agent 教材、可直接克隆上线的 RAG/Agent 示例集，甚至把知识库封装成 MCP server 接入编码助手。官方博客这边不再输出系统性教程，而是以 field guide、内部团队用例和 hackathon 获奖作品来示范「怎么用」。两条线索都指向同一个方向：学习材料正在被实践案例和工具化知识源吸收。Lil'Log 在本窗口没有贡献信号，研究侧的系统性综述暂时缺位。_
 
 - `github-trends` [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) — 一个「能真正跑起来」的 AI Agent 与 RAG 应用合集——100+ 个可克隆、可定制、可上线的示例项目，覆盖多 agent、RAG、记忆、语音等常见形态。
@@ -273,6 +243,39 @@ _学习与资源整理赛道整体在退潮，热度主要靠 GitHub 上 OSSU、
 - `github-trends` [anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts) — Anthropic 官方的 Claude 示例项目合集。每个子目录是一个能直接跑起来的小应用，例如客服 Agent、财务数据分析助手、操作电脑的 computer use 演示、浏览器操作工具集，以及一组基于 Managed Agents 的 Slack、Linear、Sentry 集成示例。
 - `github-trends` [DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map) — 「江山时序」是一张在浏览器里打开的中国历史地图，界面做成宣纸风格。拖动时间轴，可以看到从战国（前 403 年）到现代的疆域变化，共 18 个时期、198 张疆域快照。点一座古城，能看到它历代叫什么名字、归哪一级政区管辖；地图上还能一步步回放张骞、玄奘、苏轼等人的行迹，并配上相关诗词。在线地址是 deanchen.me/jiangshan-map。
 - `github-trends` [Universidade-Livre/ciencia-da-computacao](https://github.com/Universidade-Livre/ciencia-da-computacao) — 一份巴西葡萄牙语的计算机科学本科自学课表，按学期排课，标注先修关系和推荐书目，课程大多链接到第三方免费视频播放列表。课程设置参照巴西南大河州联邦大学（UFRGS）的计算机专业指南，README 挂了 OSSU 徽章，可以看作 OSSU 的葡语本地化版本，两者没有 fork 关系。
+- `github-trends` [lukasz-madon/awesome-remote-job](https://github.com/lukasz-madon/awesome-remote-job) — 一份 2015 年开始维护的远程工作资源清单，收录招聘网站、招远程员工的公司、远程办公工具和相关文章。仓库里只有 README，没有代码；榜单快照把它标为 Rust，GitHub API 显示它没有任何代码文件。
+
+### inference-and-serving-runtime（28）
+_法_
+
+- `github-trends` [chenyme/grok2api](https://github.com/chenyme/grok2api) — 一个面向 Grok（Grok Web / Grok Build / Grok Console）的多账号 API 网关。它把逆向得到的 Grok 网页会话，用多个账号的 SSO Token 组成「号池」，再以 OpenAI/Anthropic 兼容的 API 形式统一对外暴露。
+- `github-trends` [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) — PrismML 官方发布的"把大模型塞进手机/笔记本"的本地推理 demo。它把 Qwen3.6-27B 这样的 27B 参数模型压到 1-bit（约 3.9GB，能在 iPhone 上跑）或 ternary/1.58-bit（约 5.9GB，能在笔记本跑），并附带在 Mac(Metal)/Linux/Windows(CUDA/Vulkan/ROCm)/CPU 上的下载与运行脚本。仓库语言标成 Shell，只是因为它本质是围绕 llama.cpp/MLX 的 setup/下载脚本包装器。
+- `github-trends` [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) — 一个灵活的异构 LLM 推理/微调优化框架，让用户在本地机器上体验对超大模型的高效推理，主打"单机跑得动 236B/671B 级模型 + 超长上下文"。
+- `github-trends` [MoonshotAI/FlashKDA](https://github.com/MoonshotAI/FlashKDA) — 月之暗面把自家 Kimi Linear / K3 模型里那一步核心注意力计算（KDA，Kimi Delta Attention）手写成了 CUDA 内核并开源。打个比方：同一套数学运算，原来用通用零件拼装，现在换成为它专门打造的一台发动机——结果一模一样，但跑得更快。
+- `github-trends` [maderix/ANE](https://github.com/maderix/ANE) — 一个研究性质的 hack：把苹果芯片里那块专门做 AI 推理的协处理器（Neural Engine，ANE）改造成能**训练**模型。作者逆向了苹果从未公开的私有接口（`_ANEClient` / `_ANECompiler`）和 MIL 中间格式，绕开 CoreML，直接把含反向传播的计算图塞进 ANE 里跑。
+- `github-trends` [antirez/ds4](https://github.com/antirez/ds4) — Redis 作者 Salvatore Sanfilippo（antirez）用纯 C 手写的本地大模型推理引擎。它有一个反直觉的设计选择：**只跑 DeepSeek V4 Flash/PRO 和 GLM 5.2 这几个模型，不做通用工具**。目标场景是让 128GB 的 MacBook、DGX Spark、Strix Halo 这类个人高配机器直接在本地跑 284B 参数的 MoE 模型，内存不够时用 SSD 流式加载权重。
+- `claude-blog` [Claude in Microsoft Foundry is now generally available](https://claude.com/blog/claude-in-microsoft-foundry) — Starting today, Claude models are generally available in Microsoft Foundry, hosted on Azure. Claude runs in your Azure environment with the authentication, billing, and governance controls your teams already use. You can choose where inference is processed, including a US data zone for teams with data residency requirements. Anthropic operates the inference and is the data processor.
+- `lilian-weng` [Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/) — [Updated on 2023-01-24: add a small section on [Distillation](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#distillation).]
+- `github-trends` [huggingface/transformers](https://github.com/huggingface/transformers) — 机器学习领域使用最广的模型库——用统一的接口加载和运行几乎所有主流的预训练模型（文本、图像、音频、多模态），几行代码就能跑推理或微调。
+- `github-trends` [NVIDIA-NeMo/Switchyard](https://github.com/NVIDIA-NeMo/Switchyard) — 一个放在 coding agent 和推理端点之间的流量代理（同时也是 Rust 库）。让 Claude Code / Codex / OpenClaw 这类客户端**一行不改**，就把请求转发给 vLLM、NIM、Ollama 或任意 OpenAI 兼容端点，并在 OpenAI Chat / OpenAI Responses / Anthropic Messages 三种协议间自动翻译。
+- `github-trends` [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) — 一个终端工具，回答"我这台电脑到底能跑哪些大模型"。运行一条命令，它检测你的内存、CPU、GPU（含多卡和 Apple Silicon 统一内存），然后把几百个模型按质量、速度、适配度、上下文长度四个维度打分，列出哪些能跑得好、哪些勉强能跑、哪些跑不动，并给出建议的量化档位。默认是交互式 TUI，也有传统 CLI 模式供脚本调用。
+- `github-trends` [modular/modular](https://github.com/modular/modular) — 一套想替掉 CUDA 的 AI 计算底座，由两部分组成：Mojo 是一门语法像 Python、性能对标 C++/Rust 的新语言，专门用来写 GPU kernel 和高性能算子；MAX 是基于它的推理平台，让同一份 kernel 代码在 NVIDIA、AMD 等不同厂商的加速卡上都能跑。公司 2026-07-29 已被 Qualcomm 完成收购。
+- `github-trends` [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) — 一个自己架设的"AI 订阅中转站"。你和朋友各自买了 Claude、Codex、Gemini 的月度订阅，平时只有自己能用、额度还经常闲置；Sub2API 把这些订阅账号统一收进一个网关，对外发放普通的 API Key，谁需要就用 Key 调用，后台自动挑账号、算用量、限并发。对使用者来说，感受就是"一个 Key 打通所有订阅，成本按人头分摊"。
+- `github-trends` [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) — 一个自己在本机跑的 LLM 网关。它把 34 家厂商的**免费额度** key（Groq、Cerebras、SambaNova、Google、Mistral 等，共 635 个免费模型端点）聚合到一个 OpenAI 兼容的 `/v1` 地址后面，一家配额耗尽就自动切下一家。对上层应用来说，看到的只是一个普通的 OpenAI 接口。
+- `github-trends` [Osmantic/ODS](https://github.com/Osmantic/ODS) — 一套把你手头的电脑变成"家用 AI 服务器"的一键安装栈。装完之后这台机器同时提供大模型推理、聊天界面、语音、agent、工作流编排、RAG 和图像生成——底下把 Ollama、Open WebUI、n8n、ComfyUI 这些各自独立的开源组件拼装并接好，你不用一个个配。
+- `github-trends` [workweave/router](https://github.com/workweave/router) — 一个夹在你的编码 agent 和大模型之间的"调度员"。你把 Claude Code 或 Cursor 的 API 地址换成它，它会看每一条 prompt 有多难，然后把简单的发给便宜模型、把难的发给贵模型，整个决策在 50 毫秒内完成。官方说这样能省 40–70% 的推理成本，而你除了改一行配置什么都不用动。
+- `github-trends` [superlinked/sie](https://github.com/superlinked/sie) — 一台自己部署的"模型服务器"，专门伺候 agent 会用到的那些小模型——文本向量化（embedding）、结果重排（rerank）、图片文字识别（OCR）、从文档里抽结构化字段。你原本要为这几件事分别接 Cohere、TEI、OpenAI 的 API 或各起一个服务，现在它们跑在同一个集群里。
+- `github-trends` [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) — 一个装在你自己电脑上的"模型供应商"。你现在用的编码 agent（Claude Code、Codex、OpenCode、Cline、Hermes 等）默认要连 Anthropic 或 OpenAI 的云端模型，Magnitude 在本机起一个推理服务，让这些 agent 改连本机——不花 token 费、不联网也能用、代码和提示词不出机器。
+- `github-trends` [JustVugg/colibri](https://github.com/JustVugg/colibri) — 一个让普通电脑跑得动超大模型的推理引擎。现在最强的开源模型多是 MoE（混合专家）结构——模型有几百 B 参数，但每次生成只会用到其中一小部分「专家」。colibri 利用这一点：把全部专家权重留在固态硬盘上，用到哪个读哪个，于是显存装不下的模型也能加载起来。纯 C 实现，零依赖。
+- `github-trends` [tile-ai/tilelang](https://github.com/tile-ai/tilelang) — 一门专门用来写"算子"的编程语言。算子是 AI 模型里最底层的计算单元（矩阵乘法、注意力计算等），决定模型在显卡上跑多快。传统上要用 CUDA 手写，门槛很高；TileLang 让工程师用接近 Python 的写法描述计算，再由编译器生成针对 NVIDIA、AMD、华为昇腾等硬件优化过的代码。
+- `github-trends` [microsoft/BitNet](https://github.com/microsoft/BitNet) — 微软研究院开源的推理程序 bitnet.cpp，专门运行"1.58 位"大模型。普通模型的每个参数用 16 位数字存储，这类模型每个参数只取 -1、0、1 三个值，体积和内存占用小得多，可以在普通电脑的 CPU 上运行，不需要显卡。
+- `github-trends` [lightseekorg/tokenspeed](https://github.com/lightseekorg/tokenspeed) — 一个把大模型部署成在线服务的推理引擎，和 vLLM、SGLang、TensorRT-LLM 是同一类软件。公司在自己的 GPU 集群上跑开源大模型时，用它接收请求、排队调度、管理显存里的对话缓存，再把生成结果流式返回。项目口号是"性能做到 TensorRT-LLM 的水平，易用性做到 vLLM 的水平"，背后是非营利组织 LightSeek Foundation。
+- `github-trends` [FlashML-org/FreeToken](https://github.com/FlashML-org/FreeToken) — 一个在普通游戏显卡上跑超大 AI 模型的推理引擎。它针对 MoE（混合专家）模型，把放不进显存的部分放到内存里调度，让 8GB、12GB 显卡也能跑几十 GB 甚至上百 GB 的模型。
+- `github-trends` [FareedKhan-dev/kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) — 用纯 C 语言写的 Kimi K3 推理程序，能在一台只有 8GB 内存、没有显卡的电脑上跑完整的 2.78 万亿参数模型。Kimi K3 是月之暗面 2026-07 发布、07-27 开放权重的大模型。
+- `github-trends` [ashhart/TensorFold](https://github.com/ashhart/TensorFold) — 一个在自己电脑或自己服务器上运行大语言模型的引擎。下载一个可执行文件，它就能加载模型，并对外提供和 OpenAI、Anthropic 接口兼容的服务，现有的客户端和 Agent 工具改一个地址就能接上。
+- `github-trends` [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino) — Intel 主导的开源推理工具包。把 PyTorch、ONNX 等框架训练好的模型转换并优化，让它在 CPU、集成显卡、NPU 这类没有独立高端显卡的设备上跑得更快。
+- `github-trends` [Niko1221/Strata](https://github.com/Niko1221/Strata) — 一键安装的本地大模型推理引擎，附带 Web 界面和终端工具，支持 Intel、AMD、Nvidia 和 Apple 硬件。它主打的场景是在一台普通游戏 PC 上跑 125B 参数级别的混合专家（MoE）模型：常用的专家放显存，全部专家放内存，剩下的计算交给 CPU。跑起来后，它对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。
+- `github-trends` [jesdga95/basalt](https://github.com/jesdga95/basalt) — 一个只为 NVIDIA 最新一代 Blackwell 显卡（RTX 50 系、DGX Spark）做的本地大模型推理引擎。模型打包成单个 `.basalt` 文件放在 Hugging Face，下载后一条命令启动，对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。README 写明它 fork 自 Strata，Strata 作者也是它的第二大贡献者。
 
 ### dev-infra-and-tooling（79）
 _开发基础设施与工具赛道明显退潮，近窗仅 1 条、前窗 9 条，热度大幅回落。成员全部来自 GitHub Trending，Claude 官方博客和 Lil'Log 均未涉及，说明这是社区侧的存量维护型关注，而不是研究或官方叙事推动的方向。结构上，Node/Deno/Angular/Jenkins 这类老牌地基项目只是周期性回榜，真正带新意的增量集中在"为 AI agent 工作流补齐人工环节"：终端内审查 AI 改动（tuicr）、堆叠式 PR（gh-stack）。这类工具可能是该赛道后续唯一的结构性增长点，其余以终端体验和自托管替代品为主，整体处于低位平稳。_
@@ -398,6 +401,47 @@ _networking-and-security 赛道整体热度在退潮，社区侧的代理客户�
 - `github-trends` [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) — 一套装进 Claude Code 的漏洞挖掘工具包，面向漏洞赏金猎人和外部红队人员。装上后，Claude Code 多了 82 个技能和 15 个斜杠命令（如 `/recon` 做资产侦察、`/hunt` 找漏洞），还附带从公开披露报告里整理出的 681 种漏洞模式，覆盖 24 类常见漏洞，以及 M365/Entra、Okta、vCenter 等企业身份和基础设施的攻击路径。
 - `github-trends` [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) — 开源的 AI 红队渗透 Agent。操作者先批准测试目标和交战规则（Rules of Engagement, RoE），之后它在 Kali Linux 沙箱里自动做侦察、漏洞利用和写报告，也能作为 MCP 服务接进 Claude Code 或 Codex。另有托管商业版 Decepticon Cloud。
 
+### desktop-and-media-apps（35）
+_Show trend fading (0 recent / 2 previous). Cross-source: mostly GitHub, one Claude blog about Desktop on clouds. Lil'Log absent. Themes: local-first/privacy, self-hosted, open alternatives to proprietary apps (AirDrop, Logi Options+, macOS), AI as embedded capability (Ollama, MCP). Official side: Claude Desktop consolidating into all-in-one app for enterprise via cloud. Trajectory: cooling, long-tail old projects resurfacing rather than new.
+
+桌面与媒体应用赛道近窗已无新增（0 vs 前窗 2），热度明显退潮，榜上多是 Motrix、manim、prettymaps 这类长尾老项目回流，而非新一轮集中爆发。社区侧的主线相当一致：本地优先、自托管、免账号免遥测，以开源方式替代 AirDrop、Logi Options+ 乃至 macOS 这类封闭体验，AI 则以本地 Ollama 或 MCP 接口的形式被"嵌入"为默认能力，而非产品卖点本身。官方侧走的是相反方向——Claude 博客押注把 chat、Cowork、Code 收拢进单一桌面应用，并通过三大云平台向企业分发，形成"社区去中心化、本地化 vs 官方一体化、云渠道化"的结构分野；研究博客在该赛道无信号，说明它更多是产品形态层面的演进，而非前沿技术驱动。_
+
+- `github-trends` [andrewrabert/jellium-desktop](https://github.com/andrewrabert/jellium-desktop) — Jellyfin（开源自托管媒体服务器）的一个非官方桌面客户端，用 Rust 编写。
+- `claude-blog` [The full Claude Desktop experience on AWS, Google Cloud, and Microsoft Foundry](https://claude.com/blog/the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry) — Organizations that use Claude Desktop through AWS, Google Cloud, and Microsoft Foundry now get the full Desktop experience — chat, Claude Cowork, and Claude Code, all in one app.
+- `github-trends` [Zackriya-Solutions/meetily](https://github.com/Zackriya-Solutions/meetily) — 一个隐私优先、100% 本地跑的 AI 会议助手。开会时它实时转写（用 Parakeet/Whisper，号称快 4 倍）、区分谁在说话，再用本地 Ollama 生成会议纪要——全程不上云、不需要往会议里塞录制机器人。
+- `github-trends` [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) — 一个自托管的"什么都能收藏"应用。你把链接、笔记、图片、PDF、YouTube 视频丢进去，它自动用 AI（可接 OpenAI 或本地 Ollama）打标签、做全文搜索，还会把网页归档下来防止链接失效。前身是 2023 年发布的 Hoarder，2025 年更名 Karakeep。
+- `github-trends` [huxingyi/autoremesher](https://github.com/huxingyi/autoremesher) — 一个自动"四边形重拓扑"（auto-retopology）工具——把高精度但杂乱的三角网格 3D 模型，自动转换成干净规整的四边形（quad）拓扑，供后续雕刻、动画使用。作者是 Dust3D 的作者。
+- `github-trends` [3b1b/manim](https://github.com/3b1b/manim) — 3Blue1Brown 频道作者写的数学动画引擎——用 Python 代码描述"这个公式怎么变形、这条曲线怎么画出来"，渲染成讲解视频里那种精确的数学动画。
+- `github-trends` [localsend/localsend](https://github.com/localsend/localsend) — AirDrop 的开源跨平台替代品——在同一局域网内的手机、平板、电脑之间直接传文件和消息，不经任何服务器、不需要账号、不上传云端。
+- `github-trends` [basecamp/omarchy](https://github.com/basecamp/omarchy) — 一套"装完就能直接用"的 Linux 桌面环境，由 Ruby on Rails 作者 DHH 和 37signals 团队维护。它建立在 Arch Linux 和平铺式窗口管理器 Hyprland 之上，但用户不需要接触这两者中的任何配置——下载一个 ISO，装完开机，字体、配色、快捷键、状态栏、终端、编辑器、截图工具、剪贴板历史、通知系统全部已经调好并互相协调。定位上它更接近"macOS 的一种替代品"，而不是"一个供你继续折腾的起点"。项目名 Omarchy = Opinionated + Arch。
+- `github-trends` [agalwood/Motrix](https://github.com/agalwood/Motrix) — 一个全能下载管理器，2018 年开源，界面干净、跨平台（macOS/Windows/Linux），支持 HTTP、FTP、BitTorrent、磁力链接，早年因为"长得像 macOS 原生应用的 aria2 前端"在中文社区流传很广。
+- `github-trends` [marceloprates/prettymaps](https://github.com/marceloprates/prettymaps) — 一行 Python 代码把任意地址画成一张海报级城市地图。你给它 "Barcelona" 或一组经纬度，它自动从 OpenStreetMap 拉取建筑轮廓、水系、绿地和街道网络，用 matplotlib 渲染成可打印、可裱框的艺术图。有 Streamlit 在线版（prettymaps.streamlit.app），不写代码的人也能直接用。这是 2021 年建仓的知名长尾项目，今天首次进入本 tracker。
+- `github-trends` [AprilNEA/OpenLogi](https://github.com/AprilNEA/OpenLogi) — 罗技鼠标键盘配置软件的开源替代品。你买了 MX Master 这类高端外设，想给侧键换个功能、改 DPI 档位、关掉那个自动切换的滚轮（SmartShift），官方要你装 Logi Options+ 并注册账号、常驻后台。OpenLogi 直接用 Rust 跟设备说 HID++ 协议，配置写成一个能 diff 的 TOML 文件，不要账号、不发遥测。
+- `github-trends` [mahlernim/google-timeline-visualizer](https://github.com/mahlernim/google-timeline-visualizer) — 把你手机里 Google 地图记录的位置历史，变成一段年度旅行回顾视频。你从 Google Timeline 导出一个 JSON 文件，选年份或具体日期，它在你自己的设备上渲染出方形、竖屏或横屏的 MP4，适合直接发社交媒体。文件不上传。
+- `github-trends` [asciimoo/hister](https://github.com/asciimoo/hister) — 你自己那份互联网的搜索引擎。装上浏览器扩展后，它把你实际访问过的网页正文抓下来，加上本地文件目录、书签、以及你指定爬取的文档站，全部存进一份只属于你的索引。之后你可以从 Web UI、终端 TUI、命令行，或者通过 MCP 让 AI 助手来检索。它还保存清洗后的 HTML 做离线预览。
+- `github-trends` [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) — 一个在浏览器里打开就能用的"间谍卫星模拟器"，但屏幕上的东西是真的。它把一个照片级真实的 3D 地球放在网页里，然后把公开可获取的实时信号叠上去：民航飞机的位置、货轮的航迹、卫星的轨道、地震、火点、路况摄像头。你还能用语音直接问它"这里现在在发生什么"。作者是前 Google AR / 3D 地图产品经理，此前以 YouTube 上的"God's Eye View"系列视频出名（播放量 500 万+），这个仓库就是把那套视频里的可视化开源出来。
+- `github-trends` [averygan/reclip](https://github.com/averygan/reclip) — 一个自己部署在家里服务器或 NAS 上的"视频下载网页版"。打开网页，粘贴 YouTube、TikTok、Instagram、X 的链接，选 MP4 还是 MP3，点一下就下载，可以一次粘贴多条链接并自动去重。整个后端约 150 行 Python + Flask，前端是单个原生 HTML 文件，没有构建步骤。
+- `github-trends` [Stremio/stremio-web](https://github.com/Stremio/stremio-web) — Stremio 是一个免费的"聚合式视频中心"，把电影/剧集元数据、追剧进度和各种来源（官方插件、社区 addon、自建流媒体服务器）汇到一个界面。stremio-web 是它的浏览器版界面，桌面 v5、Android/iOS/TV 端都是同一套 Web UI 套壳，所以它实际上是整个 Stremio 前端的事实源。
+- `github-trends` [MoonTechLab/LunaTV](https://github.com/MoonTechLab/LunaTV) — 一个开箱即用的影视聚合播放器网站。它本身不带任何片源，用户部署后自行填入第三方资源站或订阅链接，就能在一个界面里跨源搜索和播放。前身是 senshinya 的 MoonTV，受 LibreTV 启发但独立开发，2025 年 8 月迁到当前组织名下。GitHub 描述栏只写了一句 CC BY-NC-SA 许可声明，没有功能说明。
+- `github-trends` [viarotel-org/escrcpy](https://github.com/viarotel-org/escrcpy) — 把安卓手机屏幕投到电脑上、用电脑键鼠直接操作手机的图形化工具。底层是命令行工具 scrcpy，Escrcpy 用 Electron 给它套了一个人人会用的界面，跨 Windows/macOS/Linux，Apache-2.0。属于成熟老项目首次进入本 tracker（创建于 2023-09-15），不是新项目。
+- `github-trends` [armory3d/armorpaint](https://github.com/armory3d/armorpaint) — 一个给 3D 模型「上色」的软件。做游戏或影视的 3D 美术拿到一个没有材质的模型后，需要在上面画出金属、划痕、锈迹、布料纹理——这个软件就是干这件事的，商业世界里对应的是 Adobe 的 Substance 3D Painter。
+- `github-trends` [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) — 一个桌面软件，把你硬盘里散落的文档（论文、会议纪要、EPUB 电子书、网页剪藏）喂给它，它用大模型读完、抽出概念、自动建立互相链接的条目，最后生成一个像维基百科那样可以点着看的本地知识库。
+- `github-trends` [nab138/iloader](https://github.com/nab138/iloader) — 桌面端（Windows / macOS / Linux）一键把 SideStore 装进 iPhone 或 iPad 的安装器。插上设备、登录 Apple ID，它自动完成签名证书申请、pairing 文件生成与放置——这几步原本要手动串起好几个命令行工具。
+- `github-trends` [Sonarr/Sonarr](https://github.com/Sonarr/Sonarr) — 自托管的剧集管理器（PVR）。订阅一部剧之后，它自动盯着新剧集发布、按你设定的画质规则抓取、重命名归档到媒体库，是 *arr 系列（Radarr / Lidarr / Prowlarr）里管电视剧的那个。
+- `github-trends` [yuliskov/SmartTube](https://github.com/yuliskov/SmartTube) — Android TV 和电视盒子上的第三方视频客户端，主打无广告播放和自定义播放规则。
+- `github-trends` [tonhowtf/omniget](https://github.com/tonhowtf/omniget) — 一个桌面下载器。核心是把 yt-dlp（命令行下载工具，支持 1,800 多个站点）包了一层图形界面，装好即用、不用配环境——yt-dlp 和 FFmpeg 它自己装。在此之上加了几个原生抓取器：Udemy、Hotmart、Kiwify、Rocketseat 的在线课程，以及 torrent、PDF/EPUB 阅读器、语音转写和闪卡功能。
+- `github-trends` [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) — 抖音内容批量下载工具。支持单条视频、图集、合集、音乐、收藏夹和整个主页批量导出，能去水印，带进度显示、失败重试、SQLite 去重和完整性校验，接口失效时可回退到浏览器方式。
+- `github-trends` [peetzweg/opendisplay](https://github.com/peetzweg/opendisplay) — 把闲置的 iPhone、iPad 或旧 Mac 变成 Mac 的第二块显示器。插上数据线或连到同一个 WiFi，设备就出现在系统的"显示器排列"里，是一块真实的扩展屏而不是投屏画面，还能当触摸板用（点按、拖拽、双指滚动）。
+- `github-trends` [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) — 一个 macOS 上的启动器——按个快捷键弹出搜索框，可以搜应用、翻剪贴板历史、管窗口、跑 Apple 快捷指令、接大模型聊天。定位就是 Raycast 的免费原生替代品。
+- `github-trends` [InfinityLoop1308/PipePipe](https://github.com/InfinityLoop1308/PipePipe) — 一个 Android 上的第三方视频客户端，可以不装 Google 服务、不登录账号、不看广告地看 YouTube，也支持 BiliBili、NicoNico 等站点。它从知名开源客户端 NewPipe 分叉而来，加了更多"好用"的功能。
+- `github-trends` [pablostanley/yoinks](https://github.com/pablostanley/yoinks) — 一个在终端里下载网络视频的小工具。打开后粘贴链接，从列表里选清晰度或只要 MP3 音频，回车就开始下载，界面是全屏的终端菜单而不是一串命令参数。
+- `github-trends` [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) — 一个可以自己部署的影视聚合网站。它本身不存任何视频，而是接入用户填写的第三方影视采集站接口，把多个来源的搜索结果合并展示，提供换源测速、在线播放、缓存和下载单集，也能播放 IPTV 直播列表和 TVBox 订阅。首页推荐取自豆瓣、Bangumi 等榜单。
+- `github-trends` [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) — 一个常驻 Mac 菜单栏的免费工具箱。一个应用里包括按应用分别调音量、系统监控、窗口切换与吸附、Dock 预览、剪贴板历史、文本片段、卸载器、Homebrew 图形管理、端口管理、录屏等功能。
+- `github-trends` [JiaFeiMiao-K-Cat/DiscImageStudio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) — 用普通电脑刻录机，把一张图片"刻"在空白 CD、DVD 或单层 BD-R 的数据面上，刻完肉眼能看到图案。它做的是盘面艺术，不是抓轨或镜像转换。
+- `github-trends` [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) — 一个 Windows 上的视频播放和采集画面增强工具。你可以把本地视频、采集卡画面或 PS5 远程游玩画面接进来，它在 PC 显卡上实时做超分辨率（把低分辨率画面放大变清晰）、画质增强和补帧（在两帧之间插入生成帧，让画面看起来更流畅）。
+- `github-trends` [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) — 一个跨平台的桌面下载器，想用一个软件接住各种下载任务。普通的 HTTP 文件、磁力链接和 BT 种子、FTP、网页视频用的 M3U8 和 MPEG-DASH、eD2k，它都能下；还能解析 YouTube 和 Bilibili 的视频，并给 GitHub 和 HuggingFace 的下载走镜像加速。
+- `github-trends` [flectar/mail](https://github.com/flectar/mail) — 一个开源的桌面邮件客户端，邮件、日历和通讯录放在同一个应用里。它不基于浏览器内核，用 Rust 和 Slint 界面框架写成原生程序，空闲时私有内存约 20 MB，作者拿 Thunderbird 做对比。支持 Gmail、Outlook/Microsoft 365 和标准 IMAP、POP3、SMTP、JMAP、CalDAV、CardDAV。
+
 ### productivity-and-business-apps（15）
 _这个赛道热度在退潮，但结构在变：社区 repo 仍以"自托管替代 SaaS"为主线（后台管理、社交排期、记账、知识库、多模型聊天前端），新冒头的则是"让 AI 替你 24 小时盯着"的个人哨兵类工具，覆盖盯盘、闲鱼捡漏和资讯雷达。官方博客押注另一端，讲的是企业把 Agent 编进团队和日常流程，Asana 的人机协作、ABC Legal 全员搭 Agent、BDR 用一组 Agent 跑一天都属此类。两条线的交汇点已经出现：老牌工具开始暴露 MCP、CLI 和 API 供 Agent 直接操作。生产力应用正从"给人用的界面"转向"给 Agent 调用的能力层"，单纯再造一个开源 SaaS 替代品的吸引力在减弱。_
 
@@ -482,46 +526,6 @@ _编码 agent 赛道的新增讨论热度明显回落（近窗 0、前窗 4）�
 - `github-trends` [backnotprop/plannotator](https://github.com/backnotprop/plannotator) — 一个给 AI 编程 Agent 用的本地审阅界面。Agent 写出计划、HTML 页面或代码改动时，浏览器里自动弹出一个页面，你可以像在文档里批注那样圈出段落、写评论，最后一键把所有意见送回 Agent，让它照着改。它支持 Claude Code、Codex、Copilot CLI、Gemini CLI、OpenCode、Kiro、Amp 等十来种 Agent，后来又加了 GitHub PR / GitLab MR 审查和一个汇总多 Agent 待决事项的 Inbox。
 - `github-trends` [Tencent/LoopForge](https://github.com/Tencent/LoopForge) — 腾讯开源的一个"编码 Agent 调度台"，可以部署在自己的服务器上。你在聊天框里提需求，它开一个 Docker 沙箱、拉取代码仓库，再把活分派给 Claude Code、Codex、CodeBuddy、OpenCode、Cursor CLI 等编码工具，最后提交 PR。也可以把"需求澄清、设计、编码、评审、测试"画成一条固定流水线，中间插入人工审批，谁签字谁放行。
 - `claude-blog` [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) — On the Claude Code team, the vast majority of our code (~90%) is written and [reviewed by Claude](https://claude.dev/blog/solving-code-review-at-anthropic/). At this scale, how we equip our agents to verify their work with evidence becomes extremely important.
-
-### desktop-and-media-apps（34）
-_Show trend fading (0 recent / 2 previous). Cross-source: mostly GitHub, one Claude blog about Desktop on clouds. Lil'Log absent. Themes: local-first/privacy, self-hosted, open alternatives to proprietary apps (AirDrop, Logi Options+, macOS), AI as embedded capability (Ollama, MCP). Official side: Claude Desktop consolidating into all-in-one app for enterprise via cloud. Trajectory: cooling, long-tail old projects resurfacing rather than new.
-
-桌面与媒体应用赛道近窗已无新增（0 vs 前窗 2），热度明显退潮，榜上多是 Motrix、manim、prettymaps 这类长尾老项目回流，而非新一轮集中爆发。社区侧的主线相当一致：本地优先、自托管、免账号免遥测，以开源方式替代 AirDrop、Logi Options+ 乃至 macOS 这类封闭体验，AI 则以本地 Ollama 或 MCP 接口的形式被"嵌入"为默认能力，而非产品卖点本身。官方侧走的是相反方向——Claude 博客押注把 chat、Cowork、Code 收拢进单一桌面应用，并通过三大云平台向企业分发，形成"社区去中心化、本地化 vs 官方一体化、云渠道化"的结构分野；研究博客在该赛道无信号，说明它更多是产品形态层面的演进，而非前沿技术驱动。_
-
-- `github-trends` [andrewrabert/jellium-desktop](https://github.com/andrewrabert/jellium-desktop) — Jellyfin（开源自托管媒体服务器）的一个非官方桌面客户端，用 Rust 编写。
-- `claude-blog` [The full Claude Desktop experience on AWS, Google Cloud, and Microsoft Foundry](https://claude.com/blog/the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry) — Organizations that use Claude Desktop through AWS, Google Cloud, and Microsoft Foundry now get the full Desktop experience — chat, Claude Cowork, and Claude Code, all in one app.
-- `github-trends` [Zackriya-Solutions/meetily](https://github.com/Zackriya-Solutions/meetily) — 一个隐私优先、100% 本地跑的 AI 会议助手。开会时它实时转写（用 Parakeet/Whisper，号称快 4 倍）、区分谁在说话，再用本地 Ollama 生成会议纪要——全程不上云、不需要往会议里塞录制机器人。
-- `github-trends` [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) — 一个自托管的"什么都能收藏"应用。你把链接、笔记、图片、PDF、YouTube 视频丢进去，它自动用 AI（可接 OpenAI 或本地 Ollama）打标签、做全文搜索，还会把网页归档下来防止链接失效。前身是 2023 年发布的 Hoarder，2025 年更名 Karakeep。
-- `github-trends` [huxingyi/autoremesher](https://github.com/huxingyi/autoremesher) — 一个自动"四边形重拓扑"（auto-retopology）工具——把高精度但杂乱的三角网格 3D 模型，自动转换成干净规整的四边形（quad）拓扑，供后续雕刻、动画使用。作者是 Dust3D 的作者。
-- `github-trends` [3b1b/manim](https://github.com/3b1b/manim) — 3Blue1Brown 频道作者写的数学动画引擎——用 Python 代码描述"这个公式怎么变形、这条曲线怎么画出来"，渲染成讲解视频里那种精确的数学动画。
-- `github-trends` [localsend/localsend](https://github.com/localsend/localsend) — AirDrop 的开源跨平台替代品——在同一局域网内的手机、平板、电脑之间直接传文件和消息，不经任何服务器、不需要账号、不上传云端。
-- `github-trends` [basecamp/omarchy](https://github.com/basecamp/omarchy) — 一套"装完就能直接用"的 Linux 桌面环境，由 Ruby on Rails 作者 DHH 和 37signals 团队维护。它建立在 Arch Linux 和平铺式窗口管理器 Hyprland 之上，但用户不需要接触这两者中的任何配置——下载一个 ISO，装完开机，字体、配色、快捷键、状态栏、终端、编辑器、截图工具、剪贴板历史、通知系统全部已经调好并互相协调。定位上它更接近"macOS 的一种替代品"，而不是"一个供你继续折腾的起点"。项目名 Omarchy = Opinionated + Arch。
-- `github-trends` [agalwood/Motrix](https://github.com/agalwood/Motrix) — 一个全能下载管理器，2018 年开源，界面干净、跨平台（macOS/Windows/Linux），支持 HTTP、FTP、BitTorrent、磁力链接，早年因为"长得像 macOS 原生应用的 aria2 前端"在中文社区流传很广。
-- `github-trends` [marceloprates/prettymaps](https://github.com/marceloprates/prettymaps) — 一行 Python 代码把任意地址画成一张海报级城市地图。你给它 "Barcelona" 或一组经纬度，它自动从 OpenStreetMap 拉取建筑轮廓、水系、绿地和街道网络，用 matplotlib 渲染成可打印、可裱框的艺术图。有 Streamlit 在线版（prettymaps.streamlit.app），不写代码的人也能直接用。这是 2021 年建仓的知名长尾项目，今天首次进入本 tracker。
-- `github-trends` [AprilNEA/OpenLogi](https://github.com/AprilNEA/OpenLogi) — 罗技鼠标键盘配置软件的开源替代品。你买了 MX Master 这类高端外设，想给侧键换个功能、改 DPI 档位、关掉那个自动切换的滚轮（SmartShift），官方要你装 Logi Options+ 并注册账号、常驻后台。OpenLogi 直接用 Rust 跟设备说 HID++ 协议，配置写成一个能 diff 的 TOML 文件，不要账号、不发遥测。
-- `github-trends` [mahlernim/google-timeline-visualizer](https://github.com/mahlernim/google-timeline-visualizer) — 把你手机里 Google 地图记录的位置历史，变成一段年度旅行回顾视频。你从 Google Timeline 导出一个 JSON 文件，选年份或具体日期，它在你自己的设备上渲染出方形、竖屏或横屏的 MP4，适合直接发社交媒体。文件不上传。
-- `github-trends` [asciimoo/hister](https://github.com/asciimoo/hister) — 你自己那份互联网的搜索引擎。装上浏览器扩展后，它把你实际访问过的网页正文抓下来，加上本地文件目录、书签、以及你指定爬取的文档站，全部存进一份只属于你的索引。之后你可以从 Web UI、终端 TUI、命令行，或者通过 MCP 让 AI 助手来检索。它还保存清洗后的 HTML 做离线预览。
-- `github-trends` [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) — 一个在浏览器里打开就能用的"间谍卫星模拟器"，但屏幕上的东西是真的。它把一个照片级真实的 3D 地球放在网页里，然后把公开可获取的实时信号叠上去：民航飞机的位置、货轮的航迹、卫星的轨道、地震、火点、路况摄像头。你还能用语音直接问它"这里现在在发生什么"。作者是前 Google AR / 3D 地图产品经理，此前以 YouTube 上的"God's Eye View"系列视频出名（播放量 500 万+），这个仓库就是把那套视频里的可视化开源出来。
-- `github-trends` [averygan/reclip](https://github.com/averygan/reclip) — 一个自己部署在家里服务器或 NAS 上的"视频下载网页版"。打开网页，粘贴 YouTube、TikTok、Instagram、X 的链接，选 MP4 还是 MP3，点一下就下载，可以一次粘贴多条链接并自动去重。整个后端约 150 行 Python + Flask，前端是单个原生 HTML 文件，没有构建步骤。
-- `github-trends` [Stremio/stremio-web](https://github.com/Stremio/stremio-web) — Stremio 是一个免费的"聚合式视频中心"，把电影/剧集元数据、追剧进度和各种来源（官方插件、社区 addon、自建流媒体服务器）汇到一个界面。stremio-web 是它的浏览器版界面，桌面 v5、Android/iOS/TV 端都是同一套 Web UI 套壳，所以它实际上是整个 Stremio 前端的事实源。
-- `github-trends` [MoonTechLab/LunaTV](https://github.com/MoonTechLab/LunaTV) — 一个开箱即用的影视聚合播放器网站。它本身不带任何片源，用户部署后自行填入第三方资源站或订阅链接，就能在一个界面里跨源搜索和播放。前身是 senshinya 的 MoonTV，受 LibreTV 启发但独立开发，2025 年 8 月迁到当前组织名下。GitHub 描述栏只写了一句 CC BY-NC-SA 许可声明，没有功能说明。
-- `github-trends` [viarotel-org/escrcpy](https://github.com/viarotel-org/escrcpy) — 把安卓手机屏幕投到电脑上、用电脑键鼠直接操作手机的图形化工具。底层是命令行工具 scrcpy，Escrcpy 用 Electron 给它套了一个人人会用的界面，跨 Windows/macOS/Linux，Apache-2.0。属于成熟老项目首次进入本 tracker（创建于 2023-09-15），不是新项目。
-- `github-trends` [armory3d/armorpaint](https://github.com/armory3d/armorpaint) — 一个给 3D 模型「上色」的软件。做游戏或影视的 3D 美术拿到一个没有材质的模型后，需要在上面画出金属、划痕、锈迹、布料纹理——这个软件就是干这件事的，商业世界里对应的是 Adobe 的 Substance 3D Painter。
-- `github-trends` [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) — 一个桌面软件，把你硬盘里散落的文档（论文、会议纪要、EPUB 电子书、网页剪藏）喂给它，它用大模型读完、抽出概念、自动建立互相链接的条目，最后生成一个像维基百科那样可以点着看的本地知识库。
-- `github-trends` [nab138/iloader](https://github.com/nab138/iloader) — 桌面端（Windows / macOS / Linux）一键把 SideStore 装进 iPhone 或 iPad 的安装器。插上设备、登录 Apple ID，它自动完成签名证书申请、pairing 文件生成与放置——这几步原本要手动串起好几个命令行工具。
-- `github-trends` [Sonarr/Sonarr](https://github.com/Sonarr/Sonarr) — 自托管的剧集管理器（PVR）。订阅一部剧之后，它自动盯着新剧集发布、按你设定的画质规则抓取、重命名归档到媒体库，是 *arr 系列（Radarr / Lidarr / Prowlarr）里管电视剧的那个。
-- `github-trends` [yuliskov/SmartTube](https://github.com/yuliskov/SmartTube) — Android TV 和电视盒子上的第三方视频客户端，主打无广告播放和自定义播放规则。
-- `github-trends` [tonhowtf/omniget](https://github.com/tonhowtf/omniget) — 一个桌面下载器。核心是把 yt-dlp（命令行下载工具，支持 1,800 多个站点）包了一层图形界面，装好即用、不用配环境——yt-dlp 和 FFmpeg 它自己装。在此之上加了几个原生抓取器：Udemy、Hotmart、Kiwify、Rocketseat 的在线课程，以及 torrent、PDF/EPUB 阅读器、语音转写和闪卡功能。
-- `github-trends` [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) — 抖音内容批量下载工具。支持单条视频、图集、合集、音乐、收藏夹和整个主页批量导出，能去水印，带进度显示、失败重试、SQLite 去重和完整性校验，接口失效时可回退到浏览器方式。
-- `github-trends` [peetzweg/opendisplay](https://github.com/peetzweg/opendisplay) — 把闲置的 iPhone、iPad 或旧 Mac 变成 Mac 的第二块显示器。插上数据线或连到同一个 WiFi，设备就出现在系统的"显示器排列"里，是一块真实的扩展屏而不是投屏画面，还能当触摸板用（点按、拖拽、双指滚动）。
-- `github-trends` [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) — 一个 macOS 上的启动器——按个快捷键弹出搜索框，可以搜应用、翻剪贴板历史、管窗口、跑 Apple 快捷指令、接大模型聊天。定位就是 Raycast 的免费原生替代品。
-- `github-trends` [InfinityLoop1308/PipePipe](https://github.com/InfinityLoop1308/PipePipe) — 一个 Android 上的第三方视频客户端，可以不装 Google 服务、不登录账号、不看广告地看 YouTube，也支持 BiliBili、NicoNico 等站点。它从知名开源客户端 NewPipe 分叉而来，加了更多"好用"的功能。
-- `github-trends` [pablostanley/yoinks](https://github.com/pablostanley/yoinks) — 一个在终端里下载网络视频的小工具。打开后粘贴链接，从列表里选清晰度或只要 MP3 音频，回车就开始下载，界面是全屏的终端菜单而不是一串命令参数。
-- `github-trends` [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) — 一个可以自己部署的影视聚合网站。它本身不存任何视频，而是接入用户填写的第三方影视采集站接口，把多个来源的搜索结果合并展示，提供换源测速、在线播放、缓存和下载单集，也能播放 IPTV 直播列表和 TVBox 订阅。首页推荐取自豆瓣、Bangumi 等榜单。
-- `github-trends` [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) — 一个常驻 Mac 菜单栏的免费工具箱。一个应用里包括按应用分别调音量、系统监控、窗口切换与吸附、Dock 预览、剪贴板历史、文本片段、卸载器、Homebrew 图形管理、端口管理、录屏等功能。
-- `github-trends` [JiaFeiMiao-K-Cat/DiscImageStudio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) — 用普通电脑刻录机，把一张图片"刻"在空白 CD、DVD 或单层 BD-R 的数据面上，刻完肉眼能看到图案。它做的是盘面艺术，不是抓轨或镜像转换。
-- `github-trends` [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) — 一个 Windows 上的视频播放和采集画面增强工具。你可以把本地视频、采集卡画面或 PS5 远程游玩画面接进来，它在 PC 显卡上实时做超分辨率（把低分辨率画面放大变清晰）、画质增强和补帧（在两帧之间插入生成帧，让画面看起来更流畅）。
-- `github-trends` [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) — 一个跨平台的桌面下载器，想用一个软件接住各种下载任务。普通的 HTTP 文件、磁力链接和 BT 种子、FTP、网页视频用的 M3U8 和 MPEG-DASH、eD2k，它都能下；还能解析 YouTube 和 Bilibili 的视频，并给 GitHub 和 HuggingFace 的下载走镜像加速。
 
 ### ai-video-voice-creative（21）
 _该赛道的信号几乎全部来自 GitHub 社区，Claude 官方博客没有任何内容覆盖，Lil'Log 也只有一篇较早的视频扩散综述作为研究背景，是一个"社区自发、官方缺席"的单源赛道，近两个窗口均无新增，热度持稳。结构上的主线很清晰：本地优先、不上传、无订阅，开源项目正系统性地替代付费创作 SaaS。具体表现为剪辑工具对标 CapCut，配音与声音克隆对标按字符计费的云 TTS，听写对标云端转录。语音方向的整合度最高，已从单点的 ASR/TTS 走向"转写、翻译、克隆、合成"的端到端本地流水线，小模型 CPU 可跑也让门槛继续下沉。单图生成 3D 资产与长视频自动切片则代表下一步方向：从"生成素材"转向直接产出可进游戏、渲染或分发平台的成品。_
