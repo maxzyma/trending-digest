@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-08）
+# 跨源主题聚类 — 同类与升温（2026-12-09）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,8 +6,8 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| agent-skills-and-plugins | ↓退潮 | 3 | 6 | 58 | 57 | github+claude | canonical |
-| agent-frameworks-and-platforms | →持稳 | 3 | 3 | 54 | 53 | github+claude+lilian | canonical |
+| agent-skills-and-plugins | ↓退潮 | 3 | 5 | 58 | 57 | github+claude | canonical |
+| agent-frameworks-and-platforms | ↑升温 | 3 | 2 | 54 | 53 | github+claude+lilian | canonical |
 | learning-and-curated-resources | ↑升温 | 2 | 1 | 97 | 97 | github+claude+lilian | canonical |
 | inference-and-serving-runtime | →持稳 | 2 | 2 | 28 | 28 | github+claude+lilian | canonical |
 | dev-infra-and-tooling | ↓退潮 | 1 | 9 | 82 | 79 | github+claude | canonical |
@@ -21,7 +21,7 @@
 | games-and-emulators | →持稳 | 0 | 0 | 11 | 11 | github | canonical |
 | hardware-and-embedded | ↓退潮 | 0 | 1 | 6 | 6 | github | canonical |
 | model-and-weights-releases | →持稳 | 0 | 0 | 1 | 1 | claude | candidate |
-| rag-and-memory | ↓退潮 | 0 | 1 | 1 | 1 | github | candidate |
+| rag-and-memory | →持稳 | 0 | 0 | 1 | 1 | github | candidate |
 | robotics-and-simulation | →持稳 | 0 | 0 | 1 | 1 | github | candidate |
 
 ## 各主题项目清单
