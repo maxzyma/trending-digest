@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-10）
+# 跨源主题聚类 — 同类与升温（2026-12-11）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -8,13 +8,13 @@
 |---|---|---|---|---|---|---|---|
 | agent-frameworks-and-platforms | ↑升温 | 4 | 2 | 55 | 54 | github+claude+lilian | canonical |
 | learning-and-curated-resources | ↑升温 | 3 | 1 | 98 | 98 | github+claude+lilian | canonical |
-| agent-skills-and-plugins | ↓退潮 | 3 | 5 | 58 | 57 | github+claude | canonical |
+| agent-skills-and-plugins | →持稳 | 3 | 3 | 58 | 57 | github+claude | canonical |
 | coding-agents-and-harnesses | ↓退潮 | 2 | 4 | 67 | 64 | github+claude+lilian | canonical |
 | desktop-and-media-apps | →持稳 | 2 | 2 | 37 | 36 | github+claude | canonical |
 | inference-and-serving-runtime | →持稳 | 2 | 2 | 28 | 28 | github+claude+lilian | canonical |
 | productivity-and-business-apps | ↑升温 | 2 | 1 | 16 | 16 | github+claude | canonical |
 | dev-infra-and-tooling | ↓退潮 | 1 | 8 | 82 | 79 | github+claude | canonical |
-| networking-and-security | ↓退潮 | 1 | 2 | 40 | 37 | github+claude+lilian | canonical |
+| networking-and-security | →持稳 | 1 | 1 | 40 | 37 | github+claude+lilian | canonical |
 | ai-video-voice-creative | →持稳 | 0 | 0 | 21 | 21 | github+lilian | canonical |
 | data-and-analytics-infra | →持稳 | 0 | 0 | 18 | 18 | github+claude | canonical |
 | agent-deliverables-and-artifacts | ↓退潮 | 0 | 1 | 12 | 12 | github+claude | canonical |
