@@ -1,0 +1,1366 @@
+{
+  "locale": "zh-CN",
+  "source_revision": "sha256:2b71d19676a881149c8884470d48156cbdafff1df44a821d1b166e8163fe83a6",
+  "engine": "gemini-2.5-flash",
+  "prompt_version": "claude-blog-zh.v1",
+  "title": "别让基础设施拖慢你的智能体构建",
+  "segments": {
+    "b001": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "在我们的"
+            },
+            {
+              "type": "link",
+              "attrs": {
+                "url": "https://claude.com/resources/collections/notes-from-the-field"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "“一线实践笔记”系列"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "中，Anthropic 的前线部署工程师和技术部署负责人将分享来自真实客户部署的最佳实践。"
+            }
+          ]
+        }
+      ]
+    },
+    "b002": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "当一个智能体通过单一受治理的途径访问各系统、记录每次运行的完整记录，并在真实业务数据上取得质量评估结果时，它就具备了投入生产的条件。"
+        }
+      ]
+    },
+    "b003": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "根据我们的经验，拖慢项目进度的很少是智能体本身。延误来自其周围的基础设施，而这些基础设施通常分属多个不同的团队。我们是吃过苦头才明白这一点的：刚开始构建智能体时，我们也遇到了同样的协调问题，同样不知道该提出什么需求。这至今仍是我们最常见到的模式。"
+        }
+      ]
+    },
+    "b004": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "当我们向 15 位前沿部署工程师询问他们最近的部署情况时，有 14 位表示，在工作开始时，智能体所需的基础设施尚未就绪。在一个项目中，打通数据访问耗时约五个月；在另一个项目中，搭建生产环境 MCP 服务器耗时约两个月。"
+        }
+      ]
+    },
+    "b005": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "这个问题同样体现在人们所构建的智能体类型上。今年早些时候，我们"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://www.anthropic.com/research/measuring-agent-autonomy"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "分析了近一百万次工具调用"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "，这些调用均由智能体通过我们的公共 API 发起。其中近一半用于软件工程，而金融、销售和客户服务各自仅占百分之几。"
+        }
+      ]
+    },
+    "b006": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "我们认为，部分原因在于软件团队本身就已具备智能体所需的条件：可供其读取的代码、可供其运行的环境，以及能够检验工作是否正确的测试。而在企业中，大多数团队起初并不具备这些条件。"
+        }
+      ]
+    },
+    "b008": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 1. 尽早请求依赖项可以加快开发生命周期。"
+            }
+          ]
+        }
+      ]
+    },
+    "b009": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "难点在于，每项需求（专家知识、生产数据、内部系统访问权限等）往往都依赖于另一个团队，这会造成组织层面的延误。这些延误不断累积，最终会让智能体投入生产的整体时间增加数月。"
+        }
+      ]
+    },
+    "b010": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在本文中，我们将介绍企业所需的主要基础设施组件，以及团队如何将它们逐一备齐，以免在第一次运行评估时才发现缺了什么。"
+        }
+      ]
+    },
+    "b011": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "示例项目"
+        }
+      ]
+    },
+    "b012": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在本文中，我们将以"
+        },
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "一个协助制造商应付账款团队工作的假想智能体"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "为例贯穿始终。它负责调查发票异常，即与其对应的采购订单或收货记录不匹配的供应商发票。"
+        }
+      ]
+    },
+    "b013": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "对于每一个异常，它会读取全部三份单据，查阅该供应商的合同条款，判定原因（缺少收货单、运费、重复发票），并提出处理方案。"
+        }
+      ]
+    },
+    "b015": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 2. 单次调用可以通过将其输出与预期输出进行比较来测试。工作流沿着代码中设定的路径执行，因此每一步都可以用同样的方式测试。智能体会在多个步骤中对系统执行操作，因此测试需要可供调用的工具、这些工具背后的数据，以及一种检查发生了哪些变化的方法。"
+            }
+          ]
+        }
+      ]
+    },
+    "b016": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "可用于生产环境的技术栈"
+        }
+      ]
+    },
+    "b017": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "一个可用于生产环境的智能体（以及你的评估）依赖于以下几项基础设施。"
+        }
+      ]
+    },
+    "b018": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "后端访问与容量"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "让智能体能够通过 API 调用你的系统，同时又不会使系统过载。"
+        }
+      ]
+    },
+    "b019": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "测试用例模式与数据接入"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "让专家能够立即贡献首批测试用例。随后，真实数据的冻结副本会以相同的模式补充贴近实际的输入和预期输出。"
+        }
+      ]
+    },
+    "b020": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "MCP 网关"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "为智能体提供了一条受治理的统一途径来访问各个系统，并决定一次调用是发往冻结副本还是生产环境。"
+        }
+      ]
+    },
+    "b021": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "智能体运行时"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "以规模化方式运行你的智能体，并且在评估和生产环境中的运行方式完全一致。"
+        }
+      ]
+    },
+    "b022": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "可观测性平台"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "会保存每一份对话记录，并连同生成它的各个版本一起记录下来，让专家能够阅读这些记录并指出问题所在。这既可以在评估期间使用，也可以在生产环境中使用。"
+        }
+      ]
+    },
+    "b023": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "评估框架"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "会让智能体逐一执行每项任务，对结果进行评分，并报告得分。它还可以为每次发布把关，并在影子模式下为智能体评分——在该模式下，智能体与人工流程并行运行，但不做出真实决策。"
+        }
+      ]
+    },
+    "b024": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "智能体发布 CI/CD 流水线"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "会在发布前针对回归评估集运行新打标签的智能体版本，只有达到你认可阈值的智能体才会被推进发布。"
+        }
+      ]
+    },
+    "b026": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "安全、治理和合规方面的要求同样适用。本文不会深入讨论这些内容，因为大多数企业在首次采用 Claude 时就已经解决了这些问题，而不是在构建某个特定智能体时才去处理。"
+        }
+      ]
+    },
+    "b028": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 3. 生产就绪的技术栈。来自冻结副本的已结案案例被加载到测试用例模式中，与专家编写的测试用例并列（1）。评估框架接收测试用例和智能体配置（2），并在运行时中启动试验（3）。智能体的工具调用经由网关发往冻结副本（4）。对话记录存储在可观测性平台中（5），专家在该平台上对其进行审查（6），他们新增的测试用例和规则修正会进入下一轮运行（7）。后端访问权限和容量约束适用于生产路径上的线上系统。"
+            }
+          ]
+        }
+      ]
+    },
+    "b029": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "各组件的作用，以及缺少它们时会发生什么"
+        }
+      ]
+    },
+    "b030": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "1. 后端访问与容量"
+        }
+      ]
+    },
+    "b031": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "如果无法通过 API 访问某个系统，智能体在生产环境中就没有可调用的工具。开放这种访问权限是系统所有者的工作，视组织情况不同，可能需要数月时间。"
+        }
+      ]
+    },
+    "b032": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "根据我们的经验，容量是一个经常被忽视的问题。这是因为大多数内部系统是为人类使用而构建的，并未通过 API 对外开放。这些服务器设有速率限制，因此人类手动点击通常没有问题，但这些限制并不足以支撑多个并发的智能体工具调用。"
+        }
+      ]
+    },
+    "b033": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "2. 测试用例模式与数据接入"
+        }
+      ]
+    },
+    "b034": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在任何生产环境上线之前，你都需要对智能体进行评估。通过在真实数据上运行评测（eval），并使用它在生产环境中将采用的同一网关和运行时，你才能对它建立信心。在迭代智能体规格说明的过程中（这一过程被称为“"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "爬山式优化（hillclimbing）"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "”），评测还为你提供了一组目标结果以及一条可据以构建的基准线。"
+        }
+      ]
+    },
+    "b035": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "我们已在"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+          },
+          "children": [
+            {
+              "type": "emphasis",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Demystifying evals for AI agents"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "中介绍了智能体评估的许多最佳实践和运作机制，因此这里将重点关注其主要依赖项，在本例中即专家判断。"
+        }
+      ]
+    },
+    "b036": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "这里常见的一个难点是，专家很难应要求把多年职业生涯积累的判断力用语言表达出来。以我们的例子来说，如果要求应付账款团队立即把他们所有的应付账款知识整理成文档，他们肯定会感到力不从心。不过，这样的团队能做到的是：查看某个具体的异常情况，读一读智能体得出的结论，然后说：“这不对，这家供应商的小额超支一向都是运费附加费。”"
+        }
+      ]
+    },
+    "b037": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在 AI 应用还比较简单的时候，测试用例很容易编写。"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "Demystifying evals for AI agents"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " 一文指出，从真实失败案例中提炼出 20 到 50 个简单任务，就是一个很好的起点。这一点至今依然成立。"
+        }
+      ]
+    },
+    "b038": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "但随着模型能力的提升，生产环境中的智能体变得越来越复杂，其测试用例也随之变得复杂。如果没有真实的数据作为依据，专家也写不出高质量的测试用例，而这些数据往往难以获得。要汇集一份能代表业务流程的样本并不容易，你的运营团队还得手动为用例打标签。这项工作会与日常业务运营争夺时间，因此常常被推迟，而你构建好的智能体只能一直等待评估。"
+        }
+      ]
+    },
+    "b039": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在收集数据时，你需要与专家就数据模式（schema）达成一致。为最初五个测试用例临时拼凑的模式，往往之后还得推倒重来。接着，为团队提供一个经过认可的渠道，让他们按该格式提交测试用例。确保来自历史数据的测试与专家手写的测试用例都符合同一个连贯的测试集。"
+        }
+      ]
+    },
+    "b040": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "这通常意味着要找到企业现有的、用于记录其输入和输出的流程。例如，在应付账款业务中，一个异常出现后，由一名员工进行调查，而他们选定的处理方案会保存在同一个系统中。每一个已结案的案例都是一个现成的范例，因此测试集可以从几个手写的测试用例逐步扩展为具有代表性的样本，而无需重新设计。"
+        }
+      ]
+    },
+    "b041": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "这在实践中可能很困难，尤其是在数据量庞大且涉及个人身份信息（PII）的情况下。我们建议先只处理你的流程所读写的表，并与数据所有者商定复制这些表的频率以及哪些人可以查看它们。"
+        }
+      ]
+    },
+    "b042": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "通常，你需要与工程团队合作搭建预发布（staging）或 UAT 环境，自动创建带时间戳的后端数据副本，用于构建评测。在一次 FDE 项目中，评测数据包含客户的个人身份信息（PII），因此我们约定只在客户网络内部处理这些数据。"
+        }
+      ]
+    },
+    "b043": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "随后，这些数据会按照预先定义的模式进行标注并转换为评估样例，这一过程通常需要领域专家提供意见和反馈。在这些样例上运行智能体时，要隐藏每个案例的处理结果以及在此之后记录的任何内容，以免智能体直接查到答案。"
+        }
+      ]
+    },
+    "b045": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 4. 每个已结案的案例都已包含一条输入和一项人工决策。一份冻结副本会同时保存这两者，因此在智能体出现之前，基准真值就已存在。没有这样的副本，运营团队就不得不手动重建它。"
+            }
+          ]
+        }
+      ]
+    },
+    "b046": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "3. MCP 网关"
+        }
+      ]
+    },
+    "b047": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "智能体通过 MCP 服务器访问你的系统。如果没有 MCP 网关，每个系统都是一项单独的集成，需要单独审批。随着智能体规模扩大，这可能会拖慢流程。你也没有一个统一的位置来控制智能体可以访问哪些数据，因此，要让它从评估阶段使用的历史数据切换到生产环境中的实时数据，就意味着必须逐一重新配置每个连接。"
+        }
+      ]
+    },
+    "b048": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在这个完整示例中，我们的发票智能体需要调用三个 MCP 服务器："
+        }
+      ]
+    },
+    "b049": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "采购："
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "采购订单和收货单"
+        }
+      ]
+    },
+    "b050": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "发票："
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "发票明细行和付款状态"
+        }
+      ]
+    },
+    "b051": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "供应商主数据："
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "供应商详情和合同条款"
+        }
+      ]
+    },
+    "b053": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "如果直接连接，每一个都需要各自的凭证、各自的安全审查和各自的审计日志。"
+        }
+      ]
+    },
+    "b054": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "网关会在它们前面放置一个统一的、经过身份验证的端点。只需给智能体一个 URL，并为每个环境分别配置一份凭证，然后由网关负责核验身份、对每个工具进行授权、记录每一次调用，并根据该凭证选择路由。将每份凭证保存在公司的密钥保管库中，这样运行时会在启动时获取凭证，凭证永远不会被写入智能体的代码或配置中。"
+        }
+      ]
+    },
+    "b055": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "同一个网关可以服务公司内的所有 AI 工具（例如 Claude.ai），因此这项工作的收益远不止于这一个智能体。有了网关，每一次工具调用都会经过同一个节点，你可以在这里记录每次调用及其响应，并将其加入日志和对话记录中。"
+        }
+      ]
+    },
+    "b057": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 5. 智能体在两种环境中发起相同的工具调用。网关负责路由调用，但决定智能体表现好坏的是其背后的工具。"
+            },
+            {
+              "type": "link",
+              "attrs": {
+                "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "为智能体编写高效的工具"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "一文对此有详细介绍。"
+            }
+          ]
+        }
+      ]
+    },
+    "b058": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "4. 智能体运行时"
+        }
+      ]
+    },
+    "b059": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "智能体的第一个版本通常在工程师的笔记本电脑上运行。这对于演示来说没有问题。但对于发票智能体而言，100 个测试用例、每个运行五次，就已经是 500 次运行了。"
+        }
+      ]
+    },
+    "b060": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "没有共享的运行时，按顺序执行几百次运行会太慢，出错之间的状态难以维护，其他人也无法复现结果。分数的意义也会打折扣，因为你测试的环境并不是你部署的环境。"
+        }
+      ]
+    },
+    "b061": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "运行时允许你固定 harness 版本、将其打包进容器，并设置带有资源限制的网络策略。在大多数企业中，该策略会让运行时的出站流量经过公司的出口代理，而该代理必须放行智能体调用的每一个主机。你的评估智能体和生产智能体都应该在这里运行。如果你不想自己构建，"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "Claude Managed Agents"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " 是一个可选方案。"
+        }
+      ]
+    },
+    "b062": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "5. 可观测性平台"
+        }
+      ]
+    },
+    "b063": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "没有可观测性平台，你就无法解释评估或生产环境中的失败，这也意味着你无法修复它。"
+        }
+      ]
+    },
+    "b064": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "每一次智能体运行都会生成一份执行记录：其中包括智能体发起的每一次工具调用、返回的结果，以及它接下来做出的决策。可观测性平台提供了一套模式（schema），用于在整个业务范围内处理智能体执行记录。每份执行记录都可以写入持久且可检索的存储中，并附带与真实数据相关联的测试用例或 ID，以及生成该记录的所有组件的版本信息。当你发现结果存在分歧时，可以打开对应的执行记录，对其背后的智能体进行调试。"
+        }
+      ]
+    },
+    "b065": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "这里也是专家审阅智能体工作成果的地方。工程师无法判断一个异常是否得到了正确处理，而专家则不会去读原始 JSON。"
+        }
+      ]
+    },
+    "b066": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在我们的许多 FDE 项目中，可观测性平台帮助我们发现了原本可能被遗漏的问题，因为它能让我们以最快的速度深入定位智能体所面临的具体问题。"
+        }
+      ]
+    },
+    "b067": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "在一个项目中，智能体总是处理错案例，而它的总结里只说有些数据无法获取。追踪记录显示，负责获取这些数据的工具每次调用都会失败，原因是某个输入键需要去除首尾空白。我们只改了一行代码就修复了这个问题。"
+        }
+      ]
+    },
+    "b069": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 6. 一个可观测性平台的模拟界面。每次运行都有一个分数。专家打开一次运行，选取一个失败的测试用例，阅读对话记录和智能体的推理过程，一直追溯到出错的那一步，然后给出判定并留下评论。"
+            }
+          ]
+        }
+      ]
+    },
+    "b070": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "对话记录还使自我改进循环成为可能，我们部署的许多智能体都采用了这种循环。具体做法是：由第二个智能体在大量对话记录中寻找常见的失败模式，并将其中最重要的那些转化为评估。随后，它通过调整第一个智能体或其架构，在这些评估上进行爬山式优化。应将部分评估留在这个循环之外作为保留集，这样你就能判断智能体究竟是在改进还是在过拟合。"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "使用 Claude 自动化评估设计与爬山式优化"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "介绍了如何借助 Claude Code 搭建这一流程。"
+        }
+      ]
+    },
+    "b072": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "图 7. 自我改进循环。第二个智能体从可观测性平台读取对话记录，将常见失败转化为评估，并利用这些评估来改进第一个智能体。"
+            }
+          ]
+        }
+      ]
+    },
+    "b073": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "可观测性平台本身也需要经过审批。会话记录包含智能体读取过的所有内容，因此合规部门会希望决定这些记录存储在哪里、谁可以查看，以及保留多长时间。审查页面展示的是同样的记录，因此必须部署在你的内部网络中，配备单点登录，并经过部署审批。"
+        }
+      ]
+    },
+    "b074": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "6. 评估框架"
+        }
+      ]
+    },
+    "b075": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "评估框架（evaluation harness）会针对智能体运行你的测试用例，并以可扩展的方式对结果进行评分。"
+        }
+      ]
+    },
+    "b076": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "没有它，评估就只能靠工程师手动逐个运行任务，再把答案粘贴到电子表格里。这种做法在规模扩大后就行不通了，而且由于每次运行的方式都略有不同，各次运行之间也不再具有可比性。"
+        }
+      ]
+    },
+    "b077": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "评估框架会加载每个测试用例，并在智能体运行时上启动一次试验。智能体完成后，评估框架会运行评分器，并将结果写入可观测性平台。在评估期间，智能体所做的更改会被保存到日志中，而不是写入你的真实系统，评分器则检查该日志。你应该能够用一条命令完成以上所有操作。"
+        }
+      ]
+    },
+    "b078": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "我们建议在开发技术栈其余部分的同时，并行基于合成数据构建评测框架。上线之后，每当你更换模型、提示词或工具时，都可以将其复用为回归测试。"
+        }
+      ]
+    },
+    "b079": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "同样值得对生产环境中的运行进行抽样，并把新出现的失败案例转化为测试用例。这能为你提供新的样本，用以扩充测试集。同样，评测也需要维护，才能提供高质量的信号。当业务流程发生变化时，我们建议刷新冻结副本和测试用例。专家还应定期检查评分器是否仍以正确的方式打分。"
+        }
+      ]
+    },
+    "b080": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "第一周应提出哪些需求"
+        }
+      ]
+    },
+    "b081": {
+      "status": "translated",
+      "inlines": [],
+      "attrs": {
+        "headers": [
+          "请求",
+          "应该提出什么要求",
+          "通常由谁负责",
+          "哪些因素会拖慢它"
+        ],
+        "rows": [
+          [
+            "生产数据访问",
+            "对工作流输入和输出数据源的只读访问权限",
+            "业务部门 IT 团队或中央平台基础设施团队",
+            "获得相关团队的审批与签核"
+          ],
+          [
+            "后端访问与容量",
+            "对智能体将调用的每个线上系统的 API 访问权限、其连接数与速率限制，以及一个副本环境，用于在首次生产运行前以突发流量和重试进行负载测试",
+            "系统负责人",
+            "暴露 API，配置副本"
+          ],
+          [
+            "测试用例模式与数据接入",
+            "一套经各方商定的测试输入与预期答案的 schema，以及由专家编写的 5 个测试用例",
+            "业务发起人、专家、数据治理团队、系统负责人",
+            "专家可用性、数据访问审批"
+          ],
+          [
+            "MCP 网关",
+            "所有系统共用一个端点，评测和生产环境分别使用独立的服务身份和路由",
+            "平台、安全",
+            "设计身份认证，打通通往私有系统的网络路径"
+          ],
+          [
+            "Agent 运行时",
+            "运行智能体的场所（通常是沙箱化容器），以及智能体运行框架（harness）和负责启动与管理运行的基础设施",
+            "平台、安全",
+            "沙箱及其出站网络访问的安全审查"
+          ],
+          [
+            "可观测性平台",
+            "经批准的转录文本存储方案、关于谁可以查看转录文本及其保留期限的政策，以及用于托管该平台的场所",
+            "合规、平台",
+            "判定对话记录的敏感程度，获得部署批准"
+          ],
+          [
+            "评测框架",
+            "一名明确指定的工程师，且有时间搭建运行器和首批评分器",
+            "构建该智能体的团队",
+            "缺乏专门的工程人力"
+          ],
+          [
+            "安全与合规要求",
+            "在设计开始之前，为智能体及其每个组件编写一份书面清单，列明信息安全、隐私和审计要求",
+            "安全、合规、审计",
+            "需求分散在多个团队之间"
+          ]
+        ]
+      }
+    },
+    "b082": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "只需几个问题，就能很快看出你离生产就绪还有多远："
+        }
+      ]
+    },
+    "b083": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "智能体目前能否在不触及生产环境的情况下（在评估环境中）读取真实数据？它能否获取生产数据？"
+        }
+      ]
+    },
+    "b084": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "如果你把同一个测试用例运行两次，中间相隔一周，输入会完全相同吗？"
+        }
+      ]
+    },
+    "b085": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "从评估切换到生产环境，是否需要对智能体本身做任何改动？"
+        }
+      ]
+    },
+    "b086": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "除了智能体的作者之外，其他人能否启动一次完整的评估运行？"
+        }
+      ]
+    },
+    "b087": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "是否有经批准的地点可用于部署该智能体，且其网络策略已经过审查？"
+        }
+      ]
+    },
+    "b088": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "对于上周的某个失败测试用例，你能否打开其对话记录，并指出是哪个版本的智能体产生了它？"
+        }
+      ]
+    },
+    "b089": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "你的专家是否清楚要编写多少个测试用例、采用什么格式、在什么时间之前完成？"
+        }
+      ]
+    },
+    "b090": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "你们是否有书面形式的安全与合规要求？"
+        }
+      ]
+    },
+    "b091": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "你知道每个线上系统能承载多少智能体流量吗？"
+        }
+      ]
+    },
+    "b093": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "就这些成果的归属达成一致会很有帮助。我们建议一种简单的分工：构建智能体的团队负责评估框架和可观测性平台；系统所有者负责其系统前端的 MCP 服务器以及背后的容量；安全与数据治理部门负责访问控制和数据保留；业务方负责测试集，以及投入专家时间来评审结果。"
+        }
+      ]
+    },
+    "b094": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "我们还建议，在开始生产级构建之前，先向信息安全、隐私和审计团队了解他们的要求。"
+        }
+      ]
+    },
+    "b095": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "当你并不需要所有这些时"
+        }
+      ]
+    },
+    "b096": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "上文所述的基础设施并非总是必须搭建。下面举几个例子，说明在哪些情况下你可能不需要一开始就把所有东西都要求到位。"
+        }
+      ]
+    },
+    "b097": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "你仍在判断这个用例是否值得投入。"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "先基于模拟数据构建原型，并尽快展示出来。Claude 非常擅长从原型出发逆向推导，因此我们通常建议在所有情况下都这样做。此外，一个看起来真实可信的现场演示，比任何架构图都更能说服你的团队。"
+        }
+      ]
+    },
+    "b098": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "任务只是一次不带工具的单次模型调用。"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "一张列出输入和预期输出的电子表格，再加一个简短的脚本就足够了。没有需要隔离的环境。"
+        }
+      ]
+    },
+    "b099": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "智能体只读取静态文档。"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "如果智能体处理的是静态数据，我们建议使用我们的智能体产品之一，例如 Claude Code。"
+        }
+      ]
+    },
+    "b100": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "text": "你希望尽早取得成效。"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "借助"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://code.claude.com/docs/en/routines"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "Claude.ai 中的定时任务"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "或其他简单的工作流/智能体，你就能完成很多事情。如果你追求快速见效，且安全与合规风险较低，那么并不需要搭建这一整套基础设施。"
+        }
+      ]
+    },
+    "b102": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "我们建议优先追求价值，而不是构建一个覆盖所有用例的大而全的系统。在最近的一次合作中，一位客户请我们协助搭建智能体平台基础设施。我们与对方商定，先挑选几个真实的智能体用例，再以这些用例来决定和验证平台层面的工作。"
+        }
+      ]
+    },
+    "b103": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "如需进一步了解，我们建议你："
+        }
+      ]
+    },
+    "b104": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "请阅读"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "《揭秘 AI 智能体评估》"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "，了解如何设计任务和评分器。"
+        }
+      ]
+    },
+    "b105": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "阅读"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "使用 Claude 自动化评估设计与爬山式优化"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "，了解如何构建评估，并以此为基准改进你的智能体。"
+        }
+      ]
+    },
+    "b106": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "阅读"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "使用 MCP 构建可接入生产系统的智能体"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "，了解如何将智能体连接到内部系统。"
+        }
+      ]
+    },
+    "b107": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "如果你不想自己运维运行时，请阅读"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://www.anthropic.com/engineering/managed-agents"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "Scaling Managed Agents"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    "b108": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "阅读"
+        },
+        {
+          "type": "link",
+          "attrs": {
+            "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "《Anthropic 的工程师如何将想法转化为 AI 智能体》"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "，了解我们的前沿部署工程师如何将一个智能体从构想推进到生产环境。"
+        }
+      ]
+    },
+    "b110": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "text",
+          "text": "致谢"
+        }
+      ]
+    },
+    "b111": {
+      "status": "translated",
+      "inlines": [
+        {
+          "type": "emphasis",
+          "children": [
+            {
+              "type": "text",
+              "text": "作者：Alexander Bricken。感谢 Alex Paris、Mikaela Grace、Tobias Harrison-Noonan、Michael Segner 和 Willem Pienaar 的贡献。这项工作凝聚了 Anthropic 应用 AI 团队和前沿部署工程团队的集体努力。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
