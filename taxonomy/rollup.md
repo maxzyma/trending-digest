@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-14）
+# 跨源主题聚类 — 同类与升温（2026-12-15）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,19 +6,19 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| agent-skills-and-plugins | ↑升温 | 6 | 2 | 61 | 59 | github+claude | canonical |
-| agent-frameworks-and-platforms | ↑升温 | 5 | 0 | 56 | 55 | github+claude+lilian | canonical |
-| coding-agents-and-harnesses | ↑升温 | 4 | 1 | 69 | 65 | github+claude+lilian | canonical |
-| networking-and-security | ↑升温 | 4 | 1 | 43 | 40 | github+claude+lilian | canonical |
+| agent-skills-and-plugins | ↑升温 | 6 | 1 | 61 | 59 | github+claude | canonical |
+| agent-frameworks-and-platforms | ↑升温 | 6 | 0 | 57 | 56 | github+claude+lilian | canonical |
+| coding-agents-and-harnesses | ↑升温 | 4 | 0 | 69 | 65 | github+claude+lilian | canonical |
+| networking-and-security | ↑升温 | 4 | 0 | 43 | 40 | github+claude+lilian | canonical |
 | learning-and-curated-resources | ↑升温 | 3 | 1 | 98 | 98 | github+claude+lilian | canonical |
 | dev-infra-and-tooling | ↓退潮 | 3 | 8 | 84 | 80 | github+claude | canonical |
 | desktop-and-media-apps | ↑升温 | 3 | 1 | 38 | 37 | github+claude | canonical |
 | productivity-and-business-apps | ↑升温 | 3 | 1 | 17 | 17 | github+claude | canonical |
 | inference-and-serving-runtime | ↑升温 | 2 | 1 | 28 | 28 | github+claude+lilian | canonical |
+| games-and-emulators | ↑升温 | 1 | 0 | 12 | 12 | github | canonical |
 | ai-video-voice-creative | →持稳 | 0 | 0 | 21 | 21 | github+lilian | canonical |
 | data-and-analytics-infra | →持稳 | 0 | 0 | 18 | 18 | github+claude | canonical |
 | agent-deliverables-and-artifacts | ↓退潮 | 0 | 1 | 12 | 12 | github+claude | canonical |
-| games-and-emulators | →持稳 | 0 | 0 | 11 | 11 | github | canonical |
 | hardware-and-embedded | →持稳 | 0 | 0 | 6 | 6 | github | canonical |
 | model-and-weights-releases | →持稳 | 0 | 0 | 1 | 1 | claude | candidate |
 | rag-and-memory | →持稳 | 0 | 0 | 1 | 1 | github | candidate |
@@ -89,7 +89,7 @@ _Agent 扩展正从「接工具」走向「装能力」：社区 repo 集中把�
 - `github-trends` [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) — 中文 AI 博主「数字生命卡兹克」把自己日常用的 AI 技能打包开源。装进 Claude Code、Codex 等编码 Agent 后，Agent 会按这些技能完成写公众号长文、做 PDF 深度研究报告、整理项目文档和记忆、清理磁盘、让多个模型协作并交叉审查等任务。
 - `github-trends` [forcedotcom/sf-skills](https://github.com/forcedotcom/sf-skills) — Salesforce 官方给 AI 编码助手准备的一套平台技能。装上以后，Claude Code、Codex、Cursor 或 Salesforce 自家的 Agentforce Vibes 在写 Salesforce 应用时，会按官方规则生成和部署 Apex 代码、Flow 流程、LWC 前端组件、SOQL 查询和 Agentforce Agent。1.71.0 版共 169 个技能，用 `npx skills add forcedotcom/sf-skills` 安装。
 
-### agent-frameworks-and-platforms（55）
+### agent-frameworks-and-platforms（56）
 _Agent 框架赛道正在从"如何让单个 agent 跑起来"转向"如何让 agent 长期、受控地在组织里干活"：Anthropic 连发三篇 Managed Agents 博文，依次推出托管运行、持久记忆、自托管沙箱与私有 MCP 隧道；社区 repo 同期在押注同一组基础设施，包括云端工作区、跨会话的状态与交接内核、身份/权限/审计治理层，以及预算和审批机制。另一条明显的结构变化是协作单元被重新定义，agent 开始以"员工/成员"身份进入组织架构、团队聊天和代码托管。AutoGPT 从命令行自治 agent 转型为编排平台，正是这次转向的缩影。整体看赛道明显升温，竞争焦点正在从编排框架本身下沉到运行时、记忆、治理和面向真实交付物的评测，官方托管方案与开源自托管替代品正形成并行的两条路线。_
 
 - `github-trends` [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) — 一个集成多个 IM 平台、多种 LLM、插件与 AI 能力的 AI Agent 助手与开发框架，自我定位为可自托管的对话机器人平台。
@@ -147,6 +147,7 @@ _Agent 框架赛道正在从"如何让单个 agent 跑起来"转向"如何让 ag
 - `claude-blog` [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) — *In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments. In this article, we share the process* *we run with customers to take a single agent from an idea to production. Our goal is to enable* *enterprises to run this process* *with their own technical and business teams.*
 - `github-trends` [langbot-app/LangBot](https://github.com/langbot-app/LangBot) — 一个搭聊天机器人的开源平台。你在网页后台选好大模型或已有的 AI 应用（Dify、Coze、n8n 等），它就能把机器人放进 QQ 群、微信、企微、飞书、钉钉、Discord、Telegram、Slack 等聊天软件里。
 - `github-trends` [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) — 一个 Python 多 Agent 框架：你定义几个 AI 角色，让它们分工协作完成调研、写报告等任务，可以接本地模型完全离线运行。12 月仓库描述改为"给高度受监管团队、也给想在自己电脑上跑 AI 的人用的私有 AI Agent"。
+- `claude-blog` [Don't let infrastructure slow down your agent build](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build) — *In our [Notes from the Field series](https://claude.com/resources/collections/notes-from-the-field), Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments.*
 
 ### coding-agents-and-harnesses（65）
 _编码 agent 赛道正在明显升温，重心已从“做一个更聪明的终端助手”转向“围绕 agent 的外壳（harness）工程”：社区 repo 与 Claude 官方博客同时押注多会话并行、hooks/skills/子 agent 等可定制机制，以及“设计循环（loop）而非写提示”的长时自主运行范式。结构上出现两条并行分化：一边是模型厂商与社区纷纷推出自有 CLI 或为特定/廉价模型定制外壳（Kimi、DeepSeek、fork 自 Codex 的重写版），外壳本身正在商品化；另一边是配套层快速补齐——破坏性命令拦截、云端沙箱后台执行、代码图谱检索、AI 审查与共享浏览器环境。整体走向是 agent 从本地交互工具演进为可编排、可异步、可治理的工程基础设施，安全护栏与运行环境将成为下一阶段的竞争焦点。_
@@ -545,6 +546,22 @@ _推理与服务运行时赛道正在升温，并分成两条主线。一条是"
 - `github-trends` [Niko1221/Strata](https://github.com/Niko1221/Strata) — 一键安装的本地大模型推理引擎，附带 Web 界面和终端工具，支持 Intel、AMD、Nvidia 和 Apple 硬件。它主打的场景是在一台普通游戏 PC 上跑 125B 参数级别的混合专家（MoE）模型：常用的专家放显存，全部专家放内存，剩下的计算交给 CPU。跑起来后，它对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。
 - `github-trends` [jesdga95/basalt](https://github.com/jesdga95/basalt) — 一个只为 NVIDIA 最新一代 Blackwell 显卡（RTX 50 系、DGX Spark）做的本地大模型推理引擎。模型打包成单个 `.basalt` 文件放在 Hugging Face，下载后一条命令启动，对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。README 写明它 fork 自 Strata，Strata 作者也是它的第二大贡献者。
 
+### games-and-emulators（12）
+_该赛道目前信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未涉及，热度近窗与前窗都为零，属于纯社区自驱、与 AI 主线基本脱钩的稳态赛道。结构上最明显的变化是从「模拟」转向「翻译/重编译」：PS5 因 x86 架构催生了只模拟 GPU 的翻译层和静态改写方案，N64 反编译后的原生 PC 移植持续出新作，iOS 上也出现了 x86 翻译加兼容层的组合尝试。另外几条线在并行发展：用 Rust、C# 从零重写服务端和模拟器以追求性能与可维护性；mod 工具深入到着色器和渲染进程层面（HDR 色调映射接管、DLL 与 JS 注入）；ROM 库与游戏服务器转向自托管。Unturned 由官方公开源码，也透露出老游戏「开放源码、交给社区续命」的苗头。_
+
+- `github-trends` [k1tbyte/Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer) — 给 WeMod（Wand）游戏修改器桌面端打补丁的第三方增强扩展。核心卖点是 Remote Web Panel——手机扫 QR 在局域网远程启停游戏/控制修改功能，并支持注入自定义 JS 脚本到渲染进程。
+- `github-trends` [par274/sharpemu](https://github.com/par274/sharpemu) — 一个纯 C#/.NET 从零编写的实验性 PlayStation 5 模拟器。因为 PS5 用 Zen2 x86-64 CPU，指令可直跑宿主 CPU，它走「翻译层」路线——只模拟 RDNA2 GPU，与早期 shadPS4 思路一致。
+- `github-trends` [YimMenu/YimMenuV2](https://github.com/YimMenu/YimMenuV2) — 面向《GTA 5: Enhanced》的实验性 mod / 作弊菜单（cheat menu）。玩家把它以 DLL 形式注入游戏，在游戏内弹出一个功能面板，用来改载具、单刷抢劫任务、修改金钱/解锁等。
+- `github-trends` [Pumpkin-MC/Pumpkin](https://github.com/Pumpkin-MC/Pumpkin) — 用 Rust 从零重写的 Minecraft 服务端，目标是让普通人也能低成本托管高性能、省资源的 MC 服务器（对标官方 Java 版和 PaperMC）。
+- `github-trends` [HarbourMasters/Lighthouse](https://github.com/HarbourMasters/Lighthouse) — 1998 年 N64 游戏《Banjo-Kazooie》（班卓熊大冒险）的**原生 PC 移植版**——注意，不是模拟器。社区先把原版游戏反编译成可读的 C 代码，Lighthouse 在此基础上重建出能在 Windows / Linux / macOS 上原生编译运行的程序。HarbourMasters 就是做《塞尔达传说：时之笛》PC 移植（Ship of Harkinian）的那个团队，Lighthouse 是他们在马里奥 64、时之笛、姆吉拉之后的新作。
+- `github-trends` [rommapp/romm](https://github.com/rommapp/romm) — 一个自托管的复古游戏 ROM 管理器 + 播放器。你把自己收藏的 ROM 丢进去，它自动刮削封面/元数据、整理成漂亮的 Web 库，还能通过 EmulatorJS 直接在浏览器里开玩，支持多用户。
+- `github-trends` [SmartlyDressedGames/U3-SDK](https://github.com/SmartlyDressedGames/U3-SDK) — 免费开放世界僵尸生存沙盒游戏 Unturned 的官方源码仓库。开发商 Smartly Dressed Games 于 2026-07-07 把这款日活峰值超过 1 万的老牌游戏源码公开，供玩家和 modder 查看内部实现、提交修复和功能、制作深度 mod 与地图。
+- `github-trends` [clshortfuse/renodx](https://github.com/clshortfuse/renodx) — 给 PC 游戏"修 HDR"的一套开源 mod 引擎。很多游戏在 HDR 显示器上画面发灰发白、亮部细节被压没、UI 又刺眼。RenoDX 不是加一层后期滤镜，而是通过 ReShade 的 add-on 接口直接改写游戏 DX12 的着色器，在游戏把画面压进 SDR 之前接管色调映射，并给用户一套实时滑条——峰值亮度、纸白、对比、饱和、UI 亮度都能单独调。
+- `github-trends` [willfaust/Madeira](https://github.com/willfaust/Madeira) — 一个在没越狱的 iPhone / iPad 上运行 Windows 电脑游戏的研究项目。它把 Windows 兼容层、x86 指令翻译器和图形转换层三样东西塞进一个 iOS App 里。
+- `github-trends` [boykopovar/AnyPS5](https://github.com/boykopovar/AnyPS5) — 一个把 PS5 游戏"搬"到电脑上运行的工具。它不是模拟器，而是把 PS5 的游戏程序直接改写成 Windows 或 Linux 能运行的程序，再自己补上一套 PS5 系统功能和显卡着色器的翻译。
+- `github-trends` [Meloong-Git/PCL](https://github.com/Meloong-Git/PCL) — PCL（Plain Craft Launcher）是一款 Windows 上的 Minecraft 启动器，在国内玩家中使用很广。它负责下载和安装不同版本的游戏、管理 Mod 和整合包、处理登录，然后启动游戏。作者是龙腾猫跃（GitHub 账号 LTCatt）。
+- `github-trends` [horizon-rust/horizon](https://github.com/horizon-rust/horizon) — 一套用 Rust 重新写的 Minecraft Java 版，包含游戏客户端、独立服务器和三大桌面系统的启动器，对应 Minecraft 26.3 版本。项目说它能打开你现有的存档，能连原版服务器，还有自己的 Mod 体系。
+
 ### ai-video-voice-creative（21）
 _这个赛道几乎完全由 GitHub 社区驱动：Claude 官方博客没有相关内容，Lil'Log 只有一篇较早的视频扩散综述作为研究底座，跨源共振很弱，近窗与前窗热度都为零，整体处于持稳的平台期。社区侧的主线已从"模型能不能生成"转向"把付费创作工具本地化、开源化"。剪辑、配音、听写、TTS 都在做无订阅、数据不出机的替代品，小型 TTS 与零样本声音克隆让整条语音链路可以下沉到消费级 CPU/GPU。值得关注的结构变化有两点：一是单图生成 3D 正在作为新的子方向成形；二是工具开始通过 API、MCP 和节点工作流变成可编排的组件，赛道正从单点应用走向可被 Agent 调用的创作管线。_
 
@@ -607,21 +624,6 @@ _「让 agent 直接交付成品」这一赛道已从对话式输出转向可交
 - `github-trends` [dream-num/univer](https://github.com/dream-num/univer) — 一套能嵌进你自己产品里的在线办公套件内核——表格、文档、幻灯片、画布、关系表、PDF 都在一个运行时里。它不是一个你打开就能用的网页版 Excel，而是给开发者嵌入用的 SDK：你的产品需要一块"能算公式、能和 Excel 互转、能多人协同"的表格区域，就把它装进去。它是 2022 年开源的老项目（Luckysheet 团队的后续作品），今天上榜的直接原因是重新定位：9 月 18 日 README 换成 "The Office Harness for AI Agents"，主打"让 AI agent 直接读写办公文档"。
 - `github-trends` [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) — 一个装进 Claude Code、Codex、Cursor 等编程 Agent 里的"设计技能"。你用一句中文描述需求，它产出可以直接交付的网页原型、App 原型、可编辑的 PPT、动画或信息图，会先出 6 个候选再挑 3 个方向做完整稿。
 - `github-trends` [google-research/paper-orchestra](https://github.com/google-research/paper-orchestra) — Google Cloud AI Research 团队发布的论文配套代码，用 5 个 AI 智能体合作写学术论文。你提供想法笔记、实验日志和会议的 LaTeX 模板，它依次写大纲、画统计图和概念图、检索并核对参考文献、分节写正文，最后模拟审稿人提意见并反复修改，输出一份能直接编译的 LaTeX 论文。
-
-### games-and-emulators（11）
-_该赛道目前信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未涉及，热度近窗与前窗都为零，属于纯社区自驱、与 AI 主线基本脱钩的稳态赛道。结构上最明显的变化是从「模拟」转向「翻译/重编译」：PS5 因 x86 架构催生了只模拟 GPU 的翻译层和静态改写方案，N64 反编译后的原生 PC 移植持续出新作，iOS 上也出现了 x86 翻译加兼容层的组合尝试。另外几条线在并行发展：用 Rust、C# 从零重写服务端和模拟器以追求性能与可维护性；mod 工具深入到着色器和渲染进程层面（HDR 色调映射接管、DLL 与 JS 注入）；ROM 库与游戏服务器转向自托管。Unturned 由官方公开源码，也透露出老游戏「开放源码、交给社区续命」的苗头。_
-
-- `github-trends` [k1tbyte/Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer) — 给 WeMod（Wand）游戏修改器桌面端打补丁的第三方增强扩展。核心卖点是 Remote Web Panel——手机扫 QR 在局域网远程启停游戏/控制修改功能，并支持注入自定义 JS 脚本到渲染进程。
-- `github-trends` [par274/sharpemu](https://github.com/par274/sharpemu) — 一个纯 C#/.NET 从零编写的实验性 PlayStation 5 模拟器。因为 PS5 用 Zen2 x86-64 CPU，指令可直跑宿主 CPU，它走「翻译层」路线——只模拟 RDNA2 GPU，与早期 shadPS4 思路一致。
-- `github-trends` [YimMenu/YimMenuV2](https://github.com/YimMenu/YimMenuV2) — 面向《GTA 5: Enhanced》的实验性 mod / 作弊菜单（cheat menu）。玩家把它以 DLL 形式注入游戏，在游戏内弹出一个功能面板，用来改载具、单刷抢劫任务、修改金钱/解锁等。
-- `github-trends` [Pumpkin-MC/Pumpkin](https://github.com/Pumpkin-MC/Pumpkin) — 用 Rust 从零重写的 Minecraft 服务端，目标是让普通人也能低成本托管高性能、省资源的 MC 服务器（对标官方 Java 版和 PaperMC）。
-- `github-trends` [HarbourMasters/Lighthouse](https://github.com/HarbourMasters/Lighthouse) — 1998 年 N64 游戏《Banjo-Kazooie》（班卓熊大冒险）的**原生 PC 移植版**——注意，不是模拟器。社区先把原版游戏反编译成可读的 C 代码，Lighthouse 在此基础上重建出能在 Windows / Linux / macOS 上原生编译运行的程序。HarbourMasters 就是做《塞尔达传说：时之笛》PC 移植（Ship of Harkinian）的那个团队，Lighthouse 是他们在马里奥 64、时之笛、姆吉拉之后的新作。
-- `github-trends` [rommapp/romm](https://github.com/rommapp/romm) — 一个自托管的复古游戏 ROM 管理器 + 播放器。你把自己收藏的 ROM 丢进去，它自动刮削封面/元数据、整理成漂亮的 Web 库，还能通过 EmulatorJS 直接在浏览器里开玩，支持多用户。
-- `github-trends` [SmartlyDressedGames/U3-SDK](https://github.com/SmartlyDressedGames/U3-SDK) — 免费开放世界僵尸生存沙盒游戏 Unturned 的官方源码仓库。开发商 Smartly Dressed Games 于 2026-07-07 把这款日活峰值超过 1 万的老牌游戏源码公开，供玩家和 modder 查看内部实现、提交修复和功能、制作深度 mod 与地图。
-- `github-trends` [clshortfuse/renodx](https://github.com/clshortfuse/renodx) — 给 PC 游戏"修 HDR"的一套开源 mod 引擎。很多游戏在 HDR 显示器上画面发灰发白、亮部细节被压没、UI 又刺眼。RenoDX 不是加一层后期滤镜，而是通过 ReShade 的 add-on 接口直接改写游戏 DX12 的着色器，在游戏把画面压进 SDR 之前接管色调映射，并给用户一套实时滑条——峰值亮度、纸白、对比、饱和、UI 亮度都能单独调。
-- `github-trends` [willfaust/Madeira](https://github.com/willfaust/Madeira) — 一个在没越狱的 iPhone / iPad 上运行 Windows 电脑游戏的研究项目。它把 Windows 兼容层、x86 指令翻译器和图形转换层三样东西塞进一个 iOS App 里。
-- `github-trends` [boykopovar/AnyPS5](https://github.com/boykopovar/AnyPS5) — 一个把 PS5 游戏"搬"到电脑上运行的工具。它不是模拟器，而是把 PS5 的游戏程序直接改写成 Windows 或 Linux 能运行的程序，再自己补上一套 PS5 系统功能和显卡着色器的翻译。
-- `github-trends` [Meloong-Git/PCL](https://github.com/Meloong-Git/PCL) — PCL（Plain Craft Launcher）是一款 Windows 上的 Minecraft 启动器，在国内玩家中使用很广。它负责下载和安装不同版本的游戏、管理 Mod 和整合包、处理登录，然后启动游戏。作者是龙腾猫跃（GitHub 账号 LTCatt）。
 
 ### hardware-and-embedded（6）
 _该赛道目前完全由 GitHub 社区驱动，官方博客与研究博客均无对应信号，近两个窗口热度持平，属于小众但稳定的长尾。主线是“去云、去锁、去门槛”：一类是把设备控制权从厂商云和授权里夺回本地（三星家电绕过 SmartThings、ESP32 替代 Pi-hole、手表解锁专属表盘），另一类是把昂贵硬件的完整设计链开源，相控阵雷达是代表。值得关注的结构性变化是 Hugging Face 旗下 Pollen Robotics 以低价双足机器人配套“仿真训练→ONNX 导出→真机部署”的完整开源链路，把具身 RL 的 sim-to-real 流程下放到消费级 GPU 和桌面硬件。若后续 AI 侧源头开始讨论端侧策略部署，这条线有望成为该赛道与 agent/模型赛道的交汇点。_
