@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-15）
+# 跨源主题聚类 — 同类与升温（2026-12-16）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,19 +6,19 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| agent-skills-and-plugins | ↑升温 | 6 | 1 | 61 | 59 | github+claude | canonical |
+| agent-skills-and-plugins | ↑升温 | 6 | 0 | 61 | 59 | github+claude | canonical |
 | agent-frameworks-and-platforms | ↑升温 | 6 | 0 | 57 | 56 | github+claude+lilian | canonical |
 | coding-agents-and-harnesses | ↑升温 | 4 | 0 | 69 | 65 | github+claude+lilian | canonical |
 | networking-and-security | ↑升温 | 4 | 0 | 43 | 40 | github+claude+lilian | canonical |
-| learning-and-curated-resources | ↑升温 | 3 | 1 | 98 | 98 | github+claude+lilian | canonical |
-| dev-infra-and-tooling | ↓退潮 | 3 | 8 | 84 | 80 | github+claude | canonical |
+| learning-and-curated-resources | ↑升温 | 3 | 0 | 98 | 98 | github+claude+lilian | canonical |
+| dev-infra-and-tooling | ↓退潮 | 3 | 6 | 84 | 80 | github+claude | canonical |
 | desktop-and-media-apps | ↑升温 | 3 | 1 | 38 | 37 | github+claude | canonical |
 | productivity-and-business-apps | ↑升温 | 3 | 1 | 17 | 17 | github+claude | canonical |
 | inference-and-serving-runtime | ↑升温 | 2 | 1 | 28 | 28 | github+claude+lilian | canonical |
 | games-and-emulators | ↑升温 | 1 | 0 | 12 | 12 | github | canonical |
 | ai-video-voice-creative | →持稳 | 0 | 0 | 21 | 21 | github+lilian | canonical |
 | data-and-analytics-infra | →持稳 | 0 | 0 | 18 | 18 | github+claude | canonical |
-| agent-deliverables-and-artifacts | ↓退潮 | 0 | 1 | 12 | 12 | github+claude | canonical |
+| agent-deliverables-and-artifacts | →持稳 | 0 | 0 | 12 | 12 | github+claude | canonical |
 | hardware-and-embedded | →持稳 | 0 | 0 | 6 | 6 | github | canonical |
 | model-and-weights-releases | →持稳 | 0 | 0 | 1 | 1 | claude | candidate |
 | rag-and-memory | →持稳 | 0 | 0 | 1 | 1 | github | candidate |
