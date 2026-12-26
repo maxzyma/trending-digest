@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-25）
+# 跨源主题聚类 — 同类与升温（2026-12-26）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,13 +6,13 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| dev-infra-and-tooling | ↑升温 | 12 | 1 | 94 | 90 | github+claude | canonical |
-| networking-and-security | ↑升温 | 10 | 1 | 50 | 47 | github+claude+lilian | canonical |
-| agent-skills-and-plugins | ↑升温 | 9 | 3 | 67 | 65 | github+claude | canonical |
-| coding-agents-and-harnesses | ↑升温 | 5 | 2 | 72 | 68 | github+claude+lilian | canonical |
+| dev-infra-and-tooling | ↑升温 | 11 | 2 | 94 | 90 | github+claude | canonical |
+| networking-and-security | ↑升温 | 10 | 2 | 51 | 48 | github+claude+lilian | canonical |
+| agent-skills-and-plugins | ↑升温 | 9 | 4 | 68 | 66 | github+claude | canonical |
+| coding-agents-and-harnesses | ↑升温 | 6 | 3 | 74 | 70 | github+claude+lilian | canonical |
 | data-and-analytics-infra | ↑升温 | 5 | 0 | 23 | 23 | github+claude | canonical |
+| hardware-and-embedded | ↑升温 | 4 | 0 | 10 | 10 | github | canonical |
 | agent-frameworks-and-platforms | ↓退潮 | 3 | 4 | 58 | 57 | github+claude+lilian | canonical |
-| hardware-and-embedded | ↑升温 | 3 | 0 | 9 | 9 | github | canonical |
 | desktop-and-media-apps | →持稳 | 2 | 2 | 39 | 38 | github+claude | canonical |
 | productivity-and-business-apps | →持稳 | 2 | 2 | 18 | 18 | github+claude | canonical |
 | learning-and-curated-resources | ↓退潮 | 1 | 3 | 99 | 99 | github+claude+lilian | canonical |
@@ -120,7 +120,7 @@ _该赛道近窗明显升温，但信号目前全部来自 GitHub 社区，官�
 - `github-trends` [evanw/esbuild](https://github.com/evanw/esbuild) — 网页代码的「打包机」。它把许多 JavaScript、TypeScript 和 CSS 文件合并压缩成浏览器能直接加载的少数几个文件，以速度快著称。
 - `github-trends` [pydantic/monty](https://github.com/pydantic/monty) — 专门用来跑 AI 所写 Python 代码的「小房间」。代码在里面默认看不到你的文件、网络和环境变量，只能调用你递进去的函数和目录。
 
-### networking-and-security（47）
+### networking-and-security（48）
 _网络与安全赛道明显升温（近窗 7 / 前窗 1），且重心正在从传统的"连通与隐私"向"AI agent 的身份与治理"迁移。社区侧仍以自托管 VPN、代理客户端、离线蓝牙 mesh 通信、开源 IdP 为主，体现出对去中心化、自主掌控流量与身份的持续需求。Claude 官方博客则密集押注 agent 身份、OIDC/WIF 联邦认证、通过 IdP 集中授权 MCP 连接器以及 CISO 视角的 agentic 治理；uber/ADR 把 EDR 思路搬到 agent 因果链监控上，与之形成社区与官方的同向呼应。结合 Lil'Log 对 LLM 对抗攻击的研究积累，可以判断该赛道正在结构性地吸收"AI 既是攻击面也是攻防工具"这一新命题，身份基础设施与 agent 可观测性有望成为下一阶段的主战场。_
 
 - `github-trends` [chen08209/FlClash](https://github.com/chen08209/FlClash) — 基于 ClashMeta 内核的跨平台代理客户端（Flutter/Dart 写，覆盖 Windows/macOS/Linux/Android），主打简单易用、开源无广告。
@@ -170,8 +170,9 @@ _网络与安全赛道明显升温（近窗 7 / 前窗 1），且重心正在从
 - `github-trends` [NVIDIA/garak](https://github.com/NVIDIA/garak) — 给大语言模型做「安全体检」的命令行工具。你指定一个模型或一个 LLM 应用的接口，garak 自动发出成批的攻击性提问，检查模型会不会被越狱、被提示注入带偏、泄露训练数据或编造不存在的软件包名，最后输出一份报告。思路类似网络安全里的漏洞扫描器 nmap，只是扫描对象换成了模型。
 - `github-trends` [keycloak/keycloak](https://github.com/keycloak/keycloak) — 可以自己部署的「统一登录中心」。公司里的多个系统都交给它验证身份，员工登录一次就能进入所有系统，也能接入 Google、Entra ID 等外部账号。
 - `github-trends` [anthropics/sandbox-runtime](https://github.com/anthropics/sandbox-runtime) — 给电脑上的程序加「围栏」的小工具。在命令前写上 `srt`，操作系统就会限制它能改哪些文件、能访问哪些网站。Anthropic 为 Claude Code 开发了它，也开放给其他程序使用。
+- `github-trends` [armanlife/arman-vpn-client](https://github.com/armanlife/arman-vpn-client) — Firefox 内置 VPN 的非官方客户端。用 Mozilla 账号登录后，整台手机或电脑都能走这条线路，不必打开 Firefox。项目与 Mozilla 无关。
 
-### agent-skills-and-plugins（65）
+### agent-skills-and-plugins（66）
 _Agent 技能与插件赛道明显升温（近窗 7 / 前窗 1）。社区 repo 正围绕 SKILL.md 与 MCP 两套标准快速分化出几条主线：针对 AI 生成 UI「千篇一律」的设计约束类技能，以「代码知识图谱」压缩大仓上下文 token 的导航类工具，以及把书籍、地域文化、个人目标乃至安全分析流程封装成可按需加载的领域技能包。官方侧同步押注：Claude 博客一边把 connectors 从工作工具扩展到日常消费应用，一边将 MCP 推进到无状态核心并加固授权，与社区「一条 npx 装上即用、跨 Claude Code/Cursor/Codex 通用」的分发形态形成合流。赛道重心正从「能不能接上工具」转向「怎样约束输出质量、管理上下文与记忆」。Composio 等厂商以 awesome list 捆绑自家连接层抢占入口，生态开始出现结构化的平台化竞争。_
 
 - `github-trends` [Nutlope/hallmark](https://github.com/Nutlope/hallmark) — 一个「反 AI-slop」的设计 skill，供 Claude Code、Cursor、Codex 使用。目标是让 AI 生成的网站摆脱千篇一律的 hero→3 特性→CTA→footer 同一节奏，追求「结构多样性」。作者 Hassan El Mghari（Nutlope）是高影响力 KOL。
@@ -239,8 +240,9 @@ _Agent 技能与插件赛道明显升温（近窗 7 / 前窗 1）。社区 repo 
 - `github-trends` [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — 给 AI 编程助手用的「设计资料库」。里面整理了界面风格、配色、字体搭配和用户体验准则。你让 Claude Code 或 Cursor 做页面时，助手先去库里查适合这个行业的方案，再写代码。
 - `github-trends` [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) — 一套现成的网页过渡动效，比如弹窗出现、菜单展开、数字滚动。你可以复制代码，也可以装成技能，让编程助手在合适的地方套用。它还带一个扫描工具，给项目里现有的动效打分并提出修改建议。
 - `github-trends` [google-gemini/demolab](https://github.com/google-gemini/demolab) — Gemini 团队公开的 4 份「工作说明书」，写给 AI 编程助手看。装上以后，助手会按里面的方法做深度调研、设计网页、制作视差滚动网站，或给调研报告配图。
+- `github-trends` [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) — 教 AI 编程助手画 2D 游戏素材的一组技能。你说想要什么角色，它会画出形象、做走路和攻击动画，再切成游戏能用的图片。12-24 的 1.0 版还能生成可在浏览器里玩的小游戏。
 
-### coding-agents-and-harnesses（68）
+### coding-agents-and-harnesses（70）
 _编码 agent 赛道本窗从零跃升至 7 条信号，明显升温，且重心正从“谁的模型写代码更强”转向“外壳（harness）工程”：社区 repo 与 Claude 官方博客同时押注 hooks、skills、循环（loops）等可编排机制，把 agent 当作可定制、可长时自主运行的执行系统来设计。形态上出现两条并行的外扩路径：一是从本地终端走向云端沙箱、后台异步与多会话并行（官方桌面端重做也直指 parallel agents）；二是模型厂商与社区纷纷为 Kimi、DeepSeek、本地/廉价模型自建或 fork 专属 CLI，harness 层正在去单一厂商化、趋于同质的开放底座。与之配套，安全护栏（破坏性命令拦截）、代码审查、代码图谱检索、共享浏览器等周边基础设施快速补齐，说明赛道正从“能用”迈向“可托管、可治理”的工程化阶段。_
 
 - `github-trends` [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) — 给 AI 编码 agent（Claude Code / Codex / Gemini CLI / Cursor / Aider 等）用的「破坏性命令拦截器」（简称 dcg）。作为 agent 执行命令前的 pre-execution hook，拦截 `git reset --hard`、`rm -rf`、`DROP TABLE` 这类会造成不可逆损失的操作。
@@ -311,6 +313,8 @@ _编码 agent 赛道本窗从零跃升至 7 条信号，明显升温，且重心
 - `claude-blog` [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) — Our best practices for Claude Code have shifted a lot this year. They used to be about [the prompt](https://claude.com/resources/articles/best-practices-for-prompt-engineering); you wanted to make sure that you were prompting the model in the right way, and giving it enough context to work with.
 - `claude-blog` [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) — The most popular article on Claude.com, the [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), lays out a comprehensive and practical blueprint for what an enterprise software development lifecycle looks like when each stage (plan, design, build, test, deploy, maintain) is fully enabled by AI. The goal is to ensure acceleration at one stage isn't bottlene
 - `github-trends` [google-research/harness2](https://github.com/google-research/harness2) — 一个让 AI Agent「自己改进自己的工作方式」的研究框架。它不重新训练模型，而是反复修改模型外面那层配置：系统提示、护栏、记忆、工具说明、子代理、skills、脚本和插件。项目名 Harness² 指两层递归：单个任务里先提出改动、试跑、再按几次运行的差异合成新配置；跨任务时把有效的改动沉淀成一套可复用的「改进器」。论文为 arXiv 2610.14224。
+- `github-trends` [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) — 装在手机上的 AI Agent 客户端。你可以在手机里和 Agent 对话、让它写代码或操作手机应用，也可以用它遥控家里或公司的电脑。它是社区作品，README 写明与 DeepSeek 没有隶属关系。
+- `github-trends` [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) — DeepSeek Harness 的终端界面，和 dsh-Go 出自同一位作者。装上以后，你可以在命令行窗口里用鼠标和快捷键与 Agent 对话。
 
 ### data-and-analytics-infra（23）
 _数据基础设施正被重新塑形为"给 AI agent 用的数据层"：社区 repo 集中押注语义/上下文层（指标口径标准化、知识图谱、GenBI 的治理上下文）与面向 LLM 的数据摄取（网页抓取、PDF/扫描件解析），而 Claude 官方博客同步展示了在 Slack 里用 Claude 做自助式即席分析的内部实践，社区与官方在"自然语言直达可信数据"这一方向上形成呼应。赛道从前窗空白转为近窗升温，结构上的变化在于重心从传统编排与查询工具，转向"语义一致性 + 可溯源"，以解决 agent 取数"各算各的"和结论不可信的问题；连本地行情库这类小工具也开始默认提供 MCP 接口。另一个值得关注的信号是，底层组件本身也开始由 AI 编码代理大规模重写（如 Rust 版 Postgres），数据基础设施与 AI 的关系正从"被调用"走向"被重构"。_
@@ -338,6 +342,20 @@ _数据基础设施正被重新塑形为"给 AI agent 用的数据层"：社区 
 - `github-trends` [apache/kafka](https://github.com/apache/kafka) — 系统之间的「消息传送带」。一个系统把订单、点击、日志等事件放上去，其他系统按自己的速度取用，事件还能保留下来重复读取。
 - `github-trends` [dmlc/xgboost](https://github.com/dmlc/xgboost) — 一个擅长表格数据的预测工具。它把许多简单的决策树叠在一起，常用于信用评分、销量预测和反欺诈。
 - `github-trends` [mongodb/mongo](https://github.com/mongodb/mongo) — 一种按「文档」存数据的数据库。每条记录像一份 JSON，字段可以不同，不必先设计固定的表格。这个仓库是数据库服务端的源码。
+
+### hardware-and-embedded（10）
+_硬件与嵌入式赛道本窗口从零起步、明显升温，但信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未涉及，属于纯草根驱动的升温，尚无跨源共振。主线有两条：一是"去云化、去厂商锁定"，用几美元的 ESP32 类芯片或本地插件绕开 SmartThings、Apple 生态等封闭体系，把控制权收回局域网和个人手中；二是 AI 开始向实体硬件下沉，以 Hugging Face 旗下机器人为代表的"仿真训练 → ONNX 导出 → 端侧实时推理"链路，正把强化学习从论文带进消费级机器人的开源工具链。与此同时，相控阵雷达这类过去昂贵的专业设备也在被完整开源，显示开源硬件正从玩具级向高门槛射频领域延伸。后续值得观察的是，具身智能这条线能否引来官方与研究博客的跟进，从社区热点升级为跨源共识。_
+
+- `github-trends` [NawfalMotii79/PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) — 一个人把一整套 10.5 GHz 雷达的设计资料全部开源了——电路原理图、PCB 布线、FPGA 代码、单片机固件、上位机界面，一样不留。项目代号 AERIS-10，目标是让大学实验室、无人机团队和业余射频爱好者能自己造一台以往要几十万美元的相控阵雷达。作者是摩洛哥卡萨布兰卡的一位电子工程师，为这个项目还新注册了公司。
+- `github-trends` [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) — 教一只机器鸭子走路的训练代码。Microduck 是 Hugging Face 旗下 Pollen Robotics 卖的 25 厘米、800 克、$399 的双足鸭子机器人；这个仓库让你在自己电脑的 GPU 上用仿真让虚拟鸭子反复练习走路、摔倒爬起、踢球、前滚翻，练好后把模型导出成 ONNX 刷进真机。
+- `github-trends` [M-Abozaid/esp32-c3-adblock](https://github.com/M-Abozaid/esp32-c3-adblock) — 一块约 2 美元的小芯片做成的家庭广告拦截器。插上电、设成家里网络的 DNS，它就会把广告和跟踪域名的请求挡掉，效果类似常见的 Pi-hole，但不需要树莓派。
+- `github-trends` [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) — 一只约 25 厘米高、不到 800 克的双足“小鸭”机器人的控制软件。机器人能走路、坐下、摔倒后自己爬起来、用嘴叼东西、踢球。出品方 Pollen Robotics 属于 Hugging Face，由 Seeed 代工，8-27 开放预订，售价 399 美元。这个仓库是它的“大脑”：一组 Rust 程序跑在机器人的 RK3566 主板上，每秒 50 次运行神经网络策略，驱动 15 个舵机。策略在姊妹仓 `microduck_rl`（8-31、9-01 曾在榜，现约 2,600 星）里用仿真训练后导出。
+- `github-trends` [mbillow/localthings](https://github.com/mbillow/localthings) — 一个 Home Assistant 插件。装上后，家里的三星洗衣机、烘干机、冰箱、空调、烤箱和扫地机可以在局域网内直接接受控制和上报状态，不再经过三星的 SmartThings 云和账号。
+- `github-trends` [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) — 一个让普通 Apple Watch 用上 Hermès 版专属表盘的小工具，不用越狱。它由一个手表 App 和一个 iPhone 伴侣 App 组成，装好后在 App 里打开开关，手表就会把自己当成 Hermès 版；新版本还能解锁 Ultra 专属表盘。
+- `github-trends` [seemoo-lab/openhaystack](https://github.com/seemoo-lab/openhaystack) — 自己动手做「AirTag」的工具。把 ESP32、nRF51/52 或 micro:bit 这类几美元的蓝牙小板刷上它的固件，小板就会冒充 Apple 的追踪器，路过的 iPhone 会通过「查找」网络帮你回报它的位置，不需要 SIM 卡、GPS 芯片或月费。它是德国达姆施塔特工业大学 SEEMOO 实验室 2021 年的安全研究成果。
+- `github-trends` [HuskerMinion/techo5](https://github.com/HuskerMinion/techo5) — 一套给亚马逊 Echo Show 5（一代和二代）用的开源固件。刷上之后，设备不再运行安卓和 Alexa，改跑 Alpine Linux，变成 Home Assistant 的本地语音助手，带触摸屏、本机唤醒词、SSH 登录和 A/B 分区的无线升级。
+- `github-trends` [x119/OpenIHU](https://github.com/x119/OpenIHU) — 沃尔沃车主和开发者的非商业社区项目，给使用旧款 Sensus 车机的车型开发新软件。现有内容包括一套开发工具包，以及把 CarPlay 从小窗改成全屏的指南。
+- `github-trends` [Gamer92000/echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) — 给旧亚马逊 Echo 音箱换「大脑」的工具。装好以后，音箱不再连接 Alexa，改由你家里的 Home Assistant（开源智能家居系统）听指令、放音乐。
 
 ### agent-frameworks-and-platforms（57）
 _Agent 框架赛道正在升温，重心从"怎么写一个 agent"转向"怎么让 agent 在组织里长期、可控地干活"。社区与官方在同一方向上下注：GitHub 上涌现的是持久状态内核、云端工作区、权限审批与审计、"AI 员工"编排面板这类控制面与治理层，Claude 官方博客则密集推进 Managed Agents，接连补上托管运行、记忆、自托管沙箱和私有 MCP 隧道。结构上，赛道正分化为两层：底层是托管化的 agent 运行时，上层是把人和 agent 当同事管理的协作与治理平台。AutoGPT 从自主 agent 转型为编排平台，也印证了这一走向；Lil'Log 这一研究侧暂无对应信号，说明当前的推力主要来自工程落地。_
@@ -399,19 +417,6 @@ _Agent 框架赛道正在升温，重心从"怎么写一个 agent"转向"怎么�
 - `github-trends` [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) — 一个 Python 多 Agent 框架：你定义几个 AI 角色，让它们分工协作完成调研、写报告等任务，可以接本地模型完全离线运行。12 月仓库描述改为"给高度受监管团队、也给想在自己电脑上跑 AI 的人用的私有 AI Agent"。
 - `claude-blog` [Don't let infrastructure slow down your agent build](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build) — *In our [Notes from the Field series](https://claude.com/resources/collections/notes-from-the-field), Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments.*
 - `github-trends` [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) — 一套让 AI 像人一样操作电脑的研究工具。你交代一个任务，Agent 会在另一台机器上看屏幕、点鼠标、敲键盘、开浏览器、运行命令。NVIDIA 把它定位为实验性工具包，面向研究「怎样让这类 Agent 安全运行」的人。它不自带模型，需要接入现成的大模型。
-
-### hardware-and-embedded（9）
-_硬件与嵌入式赛道本窗口从零起步、明显升温，但信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未涉及，属于纯草根驱动的升温，尚无跨源共振。主线有两条：一是"去云化、去厂商锁定"，用几美元的 ESP32 类芯片或本地插件绕开 SmartThings、Apple 生态等封闭体系，把控制权收回局域网和个人手中；二是 AI 开始向实体硬件下沉，以 Hugging Face 旗下机器人为代表的"仿真训练 → ONNX 导出 → 端侧实时推理"链路，正把强化学习从论文带进消费级机器人的开源工具链。与此同时，相控阵雷达这类过去昂贵的专业设备也在被完整开源，显示开源硬件正从玩具级向高门槛射频领域延伸。后续值得观察的是，具身智能这条线能否引来官方与研究博客的跟进，从社区热点升级为跨源共识。_
-
-- `github-trends` [NawfalMotii79/PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) — 一个人把一整套 10.5 GHz 雷达的设计资料全部开源了——电路原理图、PCB 布线、FPGA 代码、单片机固件、上位机界面，一样不留。项目代号 AERIS-10，目标是让大学实验室、无人机团队和业余射频爱好者能自己造一台以往要几十万美元的相控阵雷达。作者是摩洛哥卡萨布兰卡的一位电子工程师，为这个项目还新注册了公司。
-- `github-trends` [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) — 教一只机器鸭子走路的训练代码。Microduck 是 Hugging Face 旗下 Pollen Robotics 卖的 25 厘米、800 克、$399 的双足鸭子机器人；这个仓库让你在自己电脑的 GPU 上用仿真让虚拟鸭子反复练习走路、摔倒爬起、踢球、前滚翻，练好后把模型导出成 ONNX 刷进真机。
-- `github-trends` [M-Abozaid/esp32-c3-adblock](https://github.com/M-Abozaid/esp32-c3-adblock) — 一块约 2 美元的小芯片做成的家庭广告拦截器。插上电、设成家里网络的 DNS，它就会把广告和跟踪域名的请求挡掉，效果类似常见的 Pi-hole，但不需要树莓派。
-- `github-trends` [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) — 一只约 25 厘米高、不到 800 克的双足“小鸭”机器人的控制软件。机器人能走路、坐下、摔倒后自己爬起来、用嘴叼东西、踢球。出品方 Pollen Robotics 属于 Hugging Face，由 Seeed 代工，8-27 开放预订，售价 399 美元。这个仓库是它的“大脑”：一组 Rust 程序跑在机器人的 RK3566 主板上，每秒 50 次运行神经网络策略，驱动 15 个舵机。策略在姊妹仓 `microduck_rl`（8-31、9-01 曾在榜，现约 2,600 星）里用仿真训练后导出。
-- `github-trends` [mbillow/localthings](https://github.com/mbillow/localthings) — 一个 Home Assistant 插件。装上后，家里的三星洗衣机、烘干机、冰箱、空调、烤箱和扫地机可以在局域网内直接接受控制和上报状态，不再经过三星的 SmartThings 云和账号。
-- `github-trends` [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) — 一个让普通 Apple Watch 用上 Hermès 版专属表盘的小工具，不用越狱。它由一个手表 App 和一个 iPhone 伴侣 App 组成，装好后在 App 里打开开关，手表就会把自己当成 Hermès 版；新版本还能解锁 Ultra 专属表盘。
-- `github-trends` [seemoo-lab/openhaystack](https://github.com/seemoo-lab/openhaystack) — 自己动手做「AirTag」的工具。把 ESP32、nRF51/52 或 micro:bit 这类几美元的蓝牙小板刷上它的固件，小板就会冒充 Apple 的追踪器，路过的 iPhone 会通过「查找」网络帮你回报它的位置，不需要 SIM 卡、GPS 芯片或月费。它是德国达姆施塔特工业大学 SEEMOO 实验室 2021 年的安全研究成果。
-- `github-trends` [HuskerMinion/techo5](https://github.com/HuskerMinion/techo5) — 一套给亚马逊 Echo Show 5（一代和二代）用的开源固件。刷上之后，设备不再运行安卓和 Alexa，改跑 Alpine Linux，变成 Home Assistant 的本地语音助手，带触摸屏、本机唤醒词、SSH 登录和 A/B 分区的无线升级。
-- `github-trends` [x119/OpenIHU](https://github.com/x119/OpenIHU) — 沃尔沃车主和开发者的非商业社区项目，给使用旧款 Sensus 车机的车型开发新软件。现有内容包括一套开发工具包，以及把 CarPlay 从小窗改成全屏的指南。
 
 ### desktop-and-media-apps（38）
 _桌面与媒体应用赛道近期明显升温（近窗 4 / 前窗 0），社区侧的主线很清楚：本地优先、自托管、免账号、不上云。从会议转写、全量收藏、个人搜索索引，到文件互传、外设配置，开源项目正在逐个替换"需要注册、常驻后台、上传数据"的厂商软件，而且越来越多地内置本地 Ollama 或 MCP，把 AI 能力收进用户自己的设备。官方侧，Claude 博客同期把 Desktop 做成 chat、Cowork、Code 三合一的统一入口，并铺开到 AWS、Google Cloud 和 Microsoft Foundry。两边的共同判断是桌面端正在重新成为 AI 的主战场，分歧在于由谁掌控数据：社区押注完全本地，官方押注企业云托管下的一体化体验。Lil'Log 暂无对应信号，说明这一轮更多是产品与工程层面的迁移，研究层面尚未跟进；同时 Motrix、manim、prettymaps 等老项目回流榜单，也提示部分热度来自长尾项目被重新发现，而不全是新项目涌现。_
