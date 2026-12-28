@@ -1,25 +1,25 @@
-# 跨源主题聚类 — 同类与升温（2026-12-27）
+# 跨源主题聚类 — 同类与升温（2026-12-28）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
-> **本周生态**：抬 to output only the lede text.本周整个生态的重心正从"模型能做什么"转向"agent 如何在真实环境里长期、可控地交付成果"：社区与官方同时押注技能/MCP 标准、harness 编排、托管运行时与身份治理，把 AI 从回答问题的工具变成可委托、可审计、能直接产出可编辑成品的工作流参与者。与之并行的是一股强劲的"本地优先、自托管、去厂商锁定"暗流，从推理、桌面、音视频到硬件，社区正把数据与运行栈的控制权收回用户手中，而官方则更多押注企业云托管下的一体化体验。
+> **本周生态**：本周生态的重心正从"让 agent 能干活"转向"让 agent 长期、受控、可验收地干活"：生成能力与通用外壳快速同质化，价值向上下文与语义层、身份权限、评审验收等配套层沉淀，通用编排与通用品类则面临模型厂商原生能力的挤压。与之并行的是 GitHub 社区自下而上的"控制权回收"，从语音、开发工具到网络和硬件都在走向本地优先、可自托管，但官方与研究侧对此少有呼应，两条线能否经由 MCP 与身份层交汇，将是下一步的看点。
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
 | dev-infra-and-tooling | ↑升温 | 11 | 3 | 95 | 91 | github+claude | canonical |
-| networking-and-security | ↑升温 | 10 | 2 | 51 | 48 | github+claude+lilian | canonical |
+| networking-and-security | ↑升温 | 10 | 3 | 52 | 49 | github+claude+lilian | canonical |
 | agent-skills-and-plugins | ↑升温 | 8 | 6 | 69 | 67 | github+claude | canonical |
 | coding-agents-and-harnesses | ↑升温 | 6 | 4 | 75 | 71 | github+claude+lilian | canonical |
 | data-and-analytics-infra | ↑升温 | 5 | 0 | 23 | 23 | github+claude | canonical |
+| agent-frameworks-and-platforms | ↓退潮 | 4 | 5 | 60 | 59 | github+claude+lilian | canonical |
 | hardware-and-embedded | ↑升温 | 4 | 0 | 10 | 10 | github | canonical |
-| agent-frameworks-and-platforms | ↓退潮 | 3 | 5 | 59 | 58 | github+claude+lilian | canonical |
+| productivity-and-business-apps | ↑升温 | 3 | 2 | 19 | 19 | github+claude | canonical |
 | learning-and-curated-resources | ↓退潮 | 2 | 3 | 100 | 100 | github+claude+lilian | canonical |
-| desktop-and-media-apps | →持稳 | 2 | 2 | 39 | 38 | github+claude | canonical |
-| productivity-and-business-apps | →持稳 | 2 | 2 | 18 | 18 | github+claude | canonical |
+| robotics-and-simulation | ↑升温 | 2 | 0 | 3 | 3 | github | canonical |
+| desktop-and-media-apps | ↓退潮 | 1 | 3 | 39 | 38 | github+claude | canonical |
 | ai-video-voice-creative | ↑升温 | 1 | 0 | 22 | 22 | github+lilian | canonical |
 | games-and-emulators | ↑升温 | 1 | 0 | 12 | 12 | github | canonical |
 | rag-and-memory | ↑升温 | 1 | 0 | 2 | 2 | github | candidate |
-| robotics-and-simulation | ↑升温 | 1 | 0 | 2 | 2 | github | candidate |
 | inference-and-serving-runtime | ↓退潮 | 0 | 2 | 28 | 28 | github+claude+lilian | canonical |
 | agent-deliverables-and-artifacts | →持稳 | 0 | 0 | 12 | 12 | github+claude | canonical |
 | model-and-weights-releases | →持稳 | 0 | 0 | 1 | 1 | claude | candidate |
@@ -27,7 +27,7 @@
 ## 各主题项目清单
 
 ### dev-infra-and-tooling（91）
-_该赛道近窗明显升温，但信号目前全部来自 GitHub 社区，官方博客与研究博客均未跟进，属于社区自发的单源热度，尚未形成跨源共识。结构上最值得注意的是"终端回归"与"AI 产出后的审查瓶颈"两条线的交汇：从图形化终端文件管理到终端内 PR 审查、官方的堆叠 PR 工具，开发者正在为 agent 批量改代码后的 diff 审阅与拆分重建工作流。与此同时，离线/自托管替代品（本地语法检查、自建项目管理与资产台账）持续获得关注，隐私与可控性正成为工具选型的显性诉求。Node、Deno、Jenkins、Angular 等基础设施的上榜更多是常驻背景噪声，真正的增量在于贴近 agent 工作流的轻量终端工具层。_
+_赛道明显升温（近窗 11 / 前窗 3），但热度全部来自 GitHub 社区侧，Claude 官方博客与 Lil'Log 暂无同题呼应，更像开发者自下而上的工具换代，而非跨源共识。结构上有两股力量并行：Node.js、Jenkins、Angular 等成熟底座重回视野，新增活力则集中在终端原生、本地优先、可自托管的轻量工具上，开发者正把审查、文件管理、项目协作从 SaaS 和网页端收回到自己可控的环境。更值得关注的是瓶颈转移：AI agent 推高代码产量后，压力从“写”移到“审与合”，终端 diff 审查与 GitHub 官方的堆叠式 PR 同时出现，预示下一步竞争点将是面向人机协作的评审与变更管理。不过成员构成仍较分散，升温能否沉淀为稳定主线，要看这条评审链路能否持续获得官方平台跟进。_
 
 - `github-trends` [microsoft/terminal](https://github.com/microsoft/terminal) — 微软官方的 Windows Terminal 与原始 Windows 控制台宿主（console host）同仓项目，是 Windows 上的现代化多标签终端。
 - `github-trends` [Automattic/harper](https://github.com/Automattic/harper) — 完全离线、隐私优先的英语语法/拼写检查器，作为 Grammarly / LanguageTool 的开源本地替代品，以语言服务器（LSP）形态嵌入各类编辑器。
@@ -121,8 +121,8 @@ _该赛道近窗明显升温，但信号目前全部来自 GitHub 社区，官�
 - `github-trends` [pydantic/monty](https://github.com/pydantic/monty) — 专门用来跑 AI 所写 Python 代码的「小房间」。代码在里面默认看不到你的文件、网络和环境变量，只能调用你递进去的函数和目录。
 - `github-trends` [google/or-tools](https://github.com/google/or-tools) — Google 开源的「排计划」工具箱，2015 年就在 GitHub 上。你写下条件和目标，例如谁哪天能上班、货车最多装多少，它来找出可行或最省的安排。它是知名老项目，今天首次进入本追踪。
 
-### networking-and-security（48）
-_网络与安全赛道明显升温（近窗 7 / 前窗 1），且重心正在从传统的"连通与隐私"向"AI agent 的身份与治理"迁移。社区侧仍以自托管 VPN、代理客户端、离线蓝牙 mesh 通信、开源 IdP 为主，体现出对去中心化、自主掌控流量与身份的持续需求。Claude 官方博客则密集押注 agent 身份、OIDC/WIF 联邦认证、通过 IdP 集中授权 MCP 连接器以及 CISO 视角的 agentic 治理；uber/ADR 把 EDR 思路搬到 agent 因果链监控上，与之形成社区与官方的同向呼应。结合 Lil'Log 对 LLM 对抗攻击的研究积累，可以判断该赛道正在结构性地吸收"AI 既是攻击面也是攻防工具"这一新命题，身份基础设施与 agent 可观测性有望成为下一阶段的主战场。_
+### networking-and-security（49）
+_赛道明显升温（近窗 10 / 前窗 3），重心正从保护网络与设备，扩展到治理会自主行动的 AI agent：社区侧出现面向 agent 的检测与响应，Claude 官方博客则密集押注工作负载身份联合、MCP 集中授权和 agent 身份模型，两源在"agent 须有身份、可授权、可审计"上形成共振。研究侧较早关注的对抗攻击多围绕模型本身，如今议题已外延到权限边界、行为因果链与企业安全流程，AI 加速进攻也在倒逼防守方提速。与此并行的是 GitHub 上另一条相对独立的主线：自建 VPN、代理客户端、蓝牙 mesh 通信和自托管身份认证持续走热，反映用户想从中心化服务手中拿回网络与身份的控制权，但这一诉求在官方博客中几乎没有呼应。往后看，身份层最可能成为两条线的交汇点，agent 安全也有望从零散工具走向企业标配的基础设施。_
 
 - `github-trends` [chen08209/FlClash](https://github.com/chen08209/FlClash) — 基于 ClashMeta 内核的跨平台代理客户端（Flutter/Dart 写，覆盖 Windows/macOS/Linux/Android），主打简单易用、开源无广告。
 - `github-trends` [permissionlesstech/bitchat](https://github.com/permissionlesstech/bitchat) — 一个完全不需要互联网的聊天 App。手机之间直接用蓝牙互相连接、并且能多跳中继（最多 7 跳），所以在断网、关网、没有信号的地方，一群人依然可以互相发消息。由 Jack Dorsey（Twitter 联合创始人）做出原型，现在由社区组织 permissionlesstech 维护，风格上刻意做成"IRC 味"。
@@ -172,9 +172,10 @@ _网络与安全赛道明显升温（近窗 7 / 前窗 1），且重心正在从
 - `github-trends` [keycloak/keycloak](https://github.com/keycloak/keycloak) — 可以自己部署的「统一登录中心」。公司里的多个系统都交给它验证身份，员工登录一次就能进入所有系统，也能接入 Google、Entra ID 等外部账号。
 - `github-trends` [anthropics/sandbox-runtime](https://github.com/anthropics/sandbox-runtime) — 给电脑上的程序加「围栏」的小工具。在命令前写上 `srt`，操作系统就会限制它能改哪些文件、能访问哪些网站。Anthropic 为 Claude Code 开发了它，也开放给其他程序使用。
 - `github-trends` [armanlife/arman-vpn-client](https://github.com/armanlife/arman-vpn-client) — Firefox 内置 VPN 的非官方客户端。用 Mozilla 账号登录后，整台手机或电脑都能走这条线路，不必打开 Firefox。项目与 Mozilla 无关。
+- `github-trends` [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) — 一款改造过的 Chromium 浏览器。它能开很多个互相隔离的窗口，每个窗口有自己的登录状态、代理和设备特征，网站看上去像是不同的电脑。你可以手动用，也可以让 Claude Code 或 Codex 操作。
 
 ### agent-skills-and-plugins（67）
-_Agent 技能与插件赛道明显升温（近窗 7 / 前窗 1）。社区 repo 正围绕 SKILL.md 与 MCP 两套标准快速分化出几条主线：针对 AI 生成 UI「千篇一律」的设计约束类技能，以「代码知识图谱」压缩大仓上下文 token 的导航类工具，以及把书籍、地域文化、个人目标乃至安全分析流程封装成可按需加载的领域技能包。官方侧同步押注：Claude 博客一边把 connectors 从工作工具扩展到日常消费应用，一边将 MCP 推进到无状态核心并加固授权，与社区「一条 npx 装上即用、跨 Claude Code/Cursor/Codex 通用」的分发形态形成合流。赛道重心正从「能不能接上工具」转向「怎样约束输出质量、管理上下文与记忆」。Composio 等厂商以 awesome list 捆绑自家连接层抢占入口，生态开始出现结构化的平台化竞争。_
+_Agent 技能与插件赛道仍在温和升温，重心正从"给模型多接几个工具"转向"把领域经验、审美约束和工作流打包成可安装、可跨客户端复用的 SKILL.md"，技能正在成为 Claude Code、Codex、Cursor 之间事实上的通用分发单元。社区与官方在连接层同时押注但分工渐明：Claude 官方博客一边推动 MCP 走向无状态核心、强化授权，一边把连接器从办公工具扩展到日常消费应用；社区则在其上补齐代码图谱、持久化计划、按需加载等能力，集中解决上下文成本与长任务失忆。结构上，供给已从单点技能扩张到大型合集、精选清单乃至"个人操作系统"式的整合层，同质化随之加剧，下一步的竞争点可能从数量转向路由、质量约束与安全授权。需要留意的是，本期信号主要来自 GitHub 社区和官方博客，研究侧尚未出现呼应，不少省 token 之类的收益也仍停留在项目自述阶段。_
 
 - `github-trends` [Nutlope/hallmark](https://github.com/Nutlope/hallmark) — 一个「反 AI-slop」的设计 skill，供 Claude Code、Cursor、Codex 使用。目标是让 AI 生成的网站摆脱千篇一律的 hero→3 特性→CTA→footer 同一节奏，追求「结构多样性」。作者 Hassan El Mghari（Nutlope）是高影响力 KOL。
 - `github-trends` [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) — 一个给 AI 编码助手用的「知识图谱 skill」。它把一整个代码文件夹（含 SQL schema、脚本、文档甚至图片视频）解析成可查询的知识图谱，让 Claude Code、Codex、Cursor 等在检索代码前先查图谱来导航，宣称能在大型仓库里省下大量 token。
@@ -245,7 +246,7 @@ _Agent 技能与插件赛道明显升温（近窗 7 / 前窗 1）。社区 repo 
 - `github-trends` [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) — 帮你写 LinkedIn 内容的 12 个 AI 技能，装在 Claude Code 或 Codex 里用。它按你的口吻起草帖子、评论和回复，默认只给草稿，由你自己粘贴发布。
 
 ### coding-agents-and-harnesses（71）
-_编码 agent 赛道本窗从零跃升至 7 条信号，明显升温，且重心正从“谁的模型写代码更强”转向“外壳（harness）工程”：社区 repo 与 Claude 官方博客同时押注 hooks、skills、循环（loops）等可编排机制，把 agent 当作可定制、可长时自主运行的执行系统来设计。形态上出现两条并行的外扩路径：一是从本地终端走向云端沙箱、后台异步与多会话并行（官方桌面端重做也直指 parallel agents）；二是模型厂商与社区纷纷为 Kimi、DeepSeek、本地/廉价模型自建或 fork 专属 CLI，harness 层正在去单一厂商化、趋于同质的开放底座。与之配套，安全护栏（破坏性命令拦截）、代码审查、代码图谱检索、共享浏览器等周边基础设施快速补齐，说明赛道正从“能用”迈向“可托管、可治理”的工程化阶段。_
+_编码 agent 赛道仍在升温，但竞争焦点正从"模型会不会写代码"转向"外壳怎么设计"：社区与模型厂商纷纷推出自家终端 harness，有的为特定模型深度定制，有的专攻榨出便宜或本地模型的能力，终端 agent 本身正快速同质化。跨源信号高度一致，Claude 官方博客集中讲并行会话、loops 以及 hooks/skills/subagents 等可控性机制，GitHub 社区则同步押注云端后台执行、长时自改进循环和多会话界面，共同指向从"人盯着单次对话"到"异步、并行、长时自主运行"的结构变化。随着自主性提高，破坏性命令拦截、自动代码审查、代码图谱、隔离浏览器等配套层正从外壳中分化出来，下一阶段的差异化更可能落在安全护栏、上下文供给与编排能力上，而非又一个 CLI。_
 
 - `github-trends` [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) — 给 AI 编码 agent（Claude Code / Codex / Gemini CLI / Cursor / Aider 等）用的「破坏性命令拦截器」（简称 dcg）。作为 agent 执行命令前的 pre-execution hook，拦截 `git reset --hard`、`rm -rf`、`DROP TABLE` 这类会造成不可逆损失的操作。
 - `github-trends` [ColeMurray/background-agents](https://github.com/ColeMurray/background-agents) — 一个开源的「后台编码 agent」系统——把编码 agent 的会话从本地 localhost 搬到云端沙箱运行，通过 Slack / GitHub PR / Linear / webhook / cron 触发 agent 异步改代码、开 PR。
@@ -320,7 +321,7 @@ _编码 agent 赛道本窗从零跃升至 7 条信号，明显升温，且重心
 - `github-trends` [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) — Anthropic 官方的 GitHub 自动化组件。装好以后，你在 PR 或 issue 里写一句 @claude，它就会回答问题、审查代码，或者直接提交修改。
 
 ### data-and-analytics-infra（23）
-_数据基础设施正被重新塑形为"给 AI agent 用的数据层"：社区 repo 集中押注语义/上下文层（指标口径标准化、知识图谱、GenBI 的治理上下文）与面向 LLM 的数据摄取（网页抓取、PDF/扫描件解析），而 Claude 官方博客同步展示了在 Slack 里用 Claude 做自助式即席分析的内部实践，社区与官方在"自然语言直达可信数据"这一方向上形成呼应。赛道从前窗空白转为近窗升温，结构上的变化在于重心从传统编排与查询工具，转向"语义一致性 + 可溯源"，以解决 agent 取数"各算各的"和结论不可信的问题；连本地行情库这类小工具也开始默认提供 MCP 接口。另一个值得关注的信号是，底层组件本身也开始由 AI 编码代理大规模重写（如 Rust 版 Postgres），数据基础设施与 AI 的关系正从"被调用"走向"被重构"。_
+_数据基础设施正从“给人看的报表与管道”转向“给 agent 用的可信上下文”：竞争焦点不再是自然语言生成 SQL 本身，而是指标口径统一、语义层、治理与结论溯源。社区一侧密集涌现开放语义规范、生成式 BI 和知识图谱底座，Claude 官方博客则以自家在 Slack 中落地自助分析的实践相呼应，两源共同指向“对话即分析入口”，不过官方信号目前仅一篇，热度仍主要由开源社区推动。赛道近窗由 0 升至 5，明显升温，并向两端延伸：上游的网页抓取、PDF 解析与 OCR 正成为 agent 数据管线的标准前置层，下游则出现行情、地理等本地化、轻量化的垂直数据工具。传统编排与数据库内核并未退场，而是在被重新定位乃至用 AI 编码代理重写，下一步的分水岭很可能是谁能成为跨平台语义与治理的事实标准。_
 
 - `github-trends` [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) — 老牌 Python 工作流编排框架，用装饰器把普通 Python 函数变成可调度、可重试、可观测的数据管道任务。常与 Airflow、Dagster 并列作为数据编排选型。
 - `github-trends` [apache/ossie](https://github.com/apache/ossie) — 一套让不同数据平台"对同一个指标说同一种话"的开放规范。今天你在 BI 工具里定义的"月活跃用户"，到了 AI 助手、数据仓库、报表工具里往往各算各的口径；Ossie 想用一份厂商中立的 JSON/YAML 规范，把指标、维度、关系这些"语义元数据"标准化，作为跨平台的单一事实源。
@@ -346,22 +347,8 @@ _数据基础设施正被重新塑形为"给 AI agent 用的数据层"：社区 
 - `github-trends` [dmlc/xgboost](https://github.com/dmlc/xgboost) — 一个擅长表格数据的预测工具。它把许多简单的决策树叠在一起，常用于信用评分、销量预测和反欺诈。
 - `github-trends` [mongodb/mongo](https://github.com/mongodb/mongo) — 一种按「文档」存数据的数据库。每条记录像一份 JSON，字段可以不同，不必先设计固定的表格。这个仓库是数据库服务端的源码。
 
-### hardware-and-embedded（10）
-_硬件与嵌入式赛道本窗口从零起步、明显升温，但信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未涉及，属于纯草根驱动的升温，尚无跨源共振。主线有两条：一是"去云化、去厂商锁定"，用几美元的 ESP32 类芯片或本地插件绕开 SmartThings、Apple 生态等封闭体系，把控制权收回局域网和个人手中；二是 AI 开始向实体硬件下沉，以 Hugging Face 旗下机器人为代表的"仿真训练 → ONNX 导出 → 端侧实时推理"链路，正把强化学习从论文带进消费级机器人的开源工具链。与此同时，相控阵雷达这类过去昂贵的专业设备也在被完整开源，显示开源硬件正从玩具级向高门槛射频领域延伸。后续值得观察的是，具身智能这条线能否引来官方与研究博客的跟进，从社区热点升级为跨源共识。_
-
-- `github-trends` [NawfalMotii79/PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) — 一个人把一整套 10.5 GHz 雷达的设计资料全部开源了——电路原理图、PCB 布线、FPGA 代码、单片机固件、上位机界面，一样不留。项目代号 AERIS-10，目标是让大学实验室、无人机团队和业余射频爱好者能自己造一台以往要几十万美元的相控阵雷达。作者是摩洛哥卡萨布兰卡的一位电子工程师，为这个项目还新注册了公司。
-- `github-trends` [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) — 教一只机器鸭子走路的训练代码。Microduck 是 Hugging Face 旗下 Pollen Robotics 卖的 25 厘米、800 克、$399 的双足鸭子机器人；这个仓库让你在自己电脑的 GPU 上用仿真让虚拟鸭子反复练习走路、摔倒爬起、踢球、前滚翻，练好后把模型导出成 ONNX 刷进真机。
-- `github-trends` [M-Abozaid/esp32-c3-adblock](https://github.com/M-Abozaid/esp32-c3-adblock) — 一块约 2 美元的小芯片做成的家庭广告拦截器。插上电、设成家里网络的 DNS，它就会把广告和跟踪域名的请求挡掉，效果类似常见的 Pi-hole，但不需要树莓派。
-- `github-trends` [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) — 一只约 25 厘米高、不到 800 克的双足“小鸭”机器人的控制软件。机器人能走路、坐下、摔倒后自己爬起来、用嘴叼东西、踢球。出品方 Pollen Robotics 属于 Hugging Face，由 Seeed 代工，8-27 开放预订，售价 399 美元。这个仓库是它的“大脑”：一组 Rust 程序跑在机器人的 RK3566 主板上，每秒 50 次运行神经网络策略，驱动 15 个舵机。策略在姊妹仓 `microduck_rl`（8-31、9-01 曾在榜，现约 2,600 星）里用仿真训练后导出。
-- `github-trends` [mbillow/localthings](https://github.com/mbillow/localthings) — 一个 Home Assistant 插件。装上后，家里的三星洗衣机、烘干机、冰箱、空调、烤箱和扫地机可以在局域网内直接接受控制和上报状态，不再经过三星的 SmartThings 云和账号。
-- `github-trends` [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) — 一个让普通 Apple Watch 用上 Hermès 版专属表盘的小工具，不用越狱。它由一个手表 App 和一个 iPhone 伴侣 App 组成，装好后在 App 里打开开关，手表就会把自己当成 Hermès 版；新版本还能解锁 Ultra 专属表盘。
-- `github-trends` [seemoo-lab/openhaystack](https://github.com/seemoo-lab/openhaystack) — 自己动手做「AirTag」的工具。把 ESP32、nRF51/52 或 micro:bit 这类几美元的蓝牙小板刷上它的固件，小板就会冒充 Apple 的追踪器，路过的 iPhone 会通过「查找」网络帮你回报它的位置，不需要 SIM 卡、GPS 芯片或月费。它是德国达姆施塔特工业大学 SEEMOO 实验室 2021 年的安全研究成果。
-- `github-trends` [HuskerMinion/techo5](https://github.com/HuskerMinion/techo5) — 一套给亚马逊 Echo Show 5（一代和二代）用的开源固件。刷上之后，设备不再运行安卓和 Alexa，改跑 Alpine Linux，变成 Home Assistant 的本地语音助手，带触摸屏、本机唤醒词、SSH 登录和 A/B 分区的无线升级。
-- `github-trends` [x119/OpenIHU](https://github.com/x119/OpenIHU) — 沃尔沃车主和开发者的非商业社区项目，给使用旧款 Sensus 车机的车型开发新软件。现有内容包括一套开发工具包，以及把 CarPlay 从小窗改成全屏的指南。
-- `github-trends` [Gamer92000/echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) — 给旧亚马逊 Echo 音箱换「大脑」的工具。装好以后，音箱不再连接 Alexa，改由你家里的 Home Assistant（开源智能家居系统）听指令、放音乐。
-
-### agent-frameworks-and-platforms（58）
-_Agent 框架赛道正在升温，重心从"怎么写一个 agent"转向"怎么让 agent 在组织里长期、可控地干活"。社区与官方在同一方向上下注：GitHub 上涌现的是持久状态内核、云端工作区、权限审批与审计、"AI 员工"编排面板这类控制面与治理层，Claude 官方博客则密集推进 Managed Agents，接连补上托管运行、记忆、自托管沙箱和私有 MCP 隧道。结构上，赛道正分化为两层：底层是托管化的 agent 运行时，上层是把人和 agent 当同事管理的协作与治理平台。AutoGPT 从自主 agent 转型为编排平台，也印证了这一走向；Lil'Log 这一研究侧暂无对应信号，说明当前的推力主要来自工程落地。_
+### agent-frameworks-and-platforms（59）
+_赛道重心正从"怎么搭一个 agent"转向"怎么让一群 agent 长期、受控地干活"：持久状态、沙箱执行、权限审批与审计、多 agent 分工协作成为新的竞争点，而 AutoGPT 从自主命令行 agent 转型为编排托管平台，正是这一结构变化的缩影。社区与官方在此同向押注：开源侧密集补齐治理、运行环境和跨会话连续性，Claude 官方博客则以 Managed Agents 接连推出云端托管、内置记忆、自托管沙箱与 MCP 隧道，把同一批能力收进平台；Lil'Log 暂无对应信号，说明这轮推动来自工程落地而非研究突破。热度近窗略有回落（5→4），幅度很小，更像是通用框架叙事降温、价值向运行时与控制面沉淀，而非需求消退。往后看，通用编排层可能继续被模型厂商的托管服务挤压，开源项目的空间更多在自托管、跨 agent 工具的中立管控，以及语音、法律等垂直场景。_
 
 - `github-trends` [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) — 一个集成多个 IM 平台、多种 LLM、插件与 AI 能力的 AI Agent 助手与开发框架，自我定位为可自托管的对话机器人平台。
 - `github-trends` [block/buzz](https://github.com/block/buzz) — Block（Jack Dorsey 旗下、Square/Cash App 母公司）开源的团队协作平台，把团队聊天、Git 代码托管和 AI Agent 装进同一套身份体系里——人和 Agent 都被当作"平等成员"参与协作。可以理解为"为 Agent 时代重做的 Slack + GitHub"。
@@ -421,9 +408,47 @@ _Agent 框架赛道正在升温，重心从"怎么写一个 agent"转向"怎么�
 - `claude-blog` [Don't let infrastructure slow down your agent build](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build) — *In our [Notes from the Field series](https://claude.com/resources/collections/notes-from-the-field), Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments.*
 - `github-trends` [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) — 一套让 AI 像人一样操作电脑的研究工具。你交代一个任务，Agent 会在另一台机器上看屏幕、点鼠标、敲键盘、开浏览器、运行命令。NVIDIA 把它定位为实验性工具包，面向研究「怎样让这类 Agent 安全运行」的人。它不自带模型，需要接入现成的大模型。
 - `github-trends` [future-agi/future-agi](https://github.com/future-agi/future-agi) — 给 AI 应用做质检的平台。它记录 AI 每一步做了什么，给回答打分，还能模拟用户来提前找出问题。可以用官方云端，也可以装在自己的服务器上。
+- `github-trends` [lusor-ai/lusor](https://github.com/lusor-ai/lusor) — 让 AI 替你操作手机 App 的工具。AI 能看到屏幕内容，再去点按、滑动和输入。可以连自己的手机，也可以租云手机。
+
+### hardware-and-embedded（10）
+_硬件与嵌入式赛道正从前窗的沉寂中快速升温，主线是"把设备控制权拿回本地"：社区集中给音箱、家电、车机等封闭消费硬件换固件、绕开厂商云，Home Assistant 逐渐成为这些设备共同的落脚点。另一条线是专业级硬件的平民化，从相控阵雷达到双足机器人，开源范围已从单一代码扩展到电路、固件、仿真训练与真机部署的整条链路，"仿真训练、端侧推理"也让 AI 开始真正落到低价硬件上。不过目前信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未出现呼应，更像是自下而上的极客与创客热潮，而非各方同时押注的共识方向。后续走势要看具身智能这条线能否引来官方与研究侧跟进，以及改机类项目能否在厂商封锁和维护压力下持续下去。_
+
+- `github-trends` [NawfalMotii79/PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) — 一个人把一整套 10.5 GHz 雷达的设计资料全部开源了——电路原理图、PCB 布线、FPGA 代码、单片机固件、上位机界面，一样不留。项目代号 AERIS-10，目标是让大学实验室、无人机团队和业余射频爱好者能自己造一台以往要几十万美元的相控阵雷达。作者是摩洛哥卡萨布兰卡的一位电子工程师，为这个项目还新注册了公司。
+- `github-trends` [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) — 教一只机器鸭子走路的训练代码。Microduck 是 Hugging Face 旗下 Pollen Robotics 卖的 25 厘米、800 克、$399 的双足鸭子机器人；这个仓库让你在自己电脑的 GPU 上用仿真让虚拟鸭子反复练习走路、摔倒爬起、踢球、前滚翻，练好后把模型导出成 ONNX 刷进真机。
+- `github-trends` [M-Abozaid/esp32-c3-adblock](https://github.com/M-Abozaid/esp32-c3-adblock) — 一块约 2 美元的小芯片做成的家庭广告拦截器。插上电、设成家里网络的 DNS，它就会把广告和跟踪域名的请求挡掉，效果类似常见的 Pi-hole，但不需要树莓派。
+- `github-trends` [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) — 一只约 25 厘米高、不到 800 克的双足“小鸭”机器人的控制软件。机器人能走路、坐下、摔倒后自己爬起来、用嘴叼东西、踢球。出品方 Pollen Robotics 属于 Hugging Face，由 Seeed 代工，8-27 开放预订，售价 399 美元。这个仓库是它的“大脑”：一组 Rust 程序跑在机器人的 RK3566 主板上，每秒 50 次运行神经网络策略，驱动 15 个舵机。策略在姊妹仓 `microduck_rl`（8-31、9-01 曾在榜，现约 2,600 星）里用仿真训练后导出。
+- `github-trends` [mbillow/localthings](https://github.com/mbillow/localthings) — 一个 Home Assistant 插件。装上后，家里的三星洗衣机、烘干机、冰箱、空调、烤箱和扫地机可以在局域网内直接接受控制和上报状态，不再经过三星的 SmartThings 云和账号。
+- `github-trends` [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) — 一个让普通 Apple Watch 用上 Hermès 版专属表盘的小工具，不用越狱。它由一个手表 App 和一个 iPhone 伴侣 App 组成，装好后在 App 里打开开关，手表就会把自己当成 Hermès 版；新版本还能解锁 Ultra 专属表盘。
+- `github-trends` [seemoo-lab/openhaystack](https://github.com/seemoo-lab/openhaystack) — 自己动手做「AirTag」的工具。把 ESP32、nRF51/52 或 micro:bit 这类几美元的蓝牙小板刷上它的固件，小板就会冒充 Apple 的追踪器，路过的 iPhone 会通过「查找」网络帮你回报它的位置，不需要 SIM 卡、GPS 芯片或月费。它是德国达姆施塔特工业大学 SEEMOO 实验室 2021 年的安全研究成果。
+- `github-trends` [HuskerMinion/techo5](https://github.com/HuskerMinion/techo5) — 一套给亚马逊 Echo Show 5（一代和二代）用的开源固件。刷上之后，设备不再运行安卓和 Alexa，改跑 Alpine Linux，变成 Home Assistant 的本地语音助手，带触摸屏、本机唤醒词、SSH 登录和 A/B 分区的无线升级。
+- `github-trends` [x119/OpenIHU](https://github.com/x119/OpenIHU) — 沃尔沃车主和开发者的非商业社区项目，给使用旧款 Sensus 车机的车型开发新软件。现有内容包括一套开发工具包，以及把 CarPlay 从小窗改成全屏的指南。
+- `github-trends` [Gamer92000/echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) — 给旧亚马逊 Echo 音箱换「大脑」的工具。装好以后，音箱不再连接 Alexa，改由你家里的 Home Assistant（开源智能家居系统）听指令、放音乐。
+
+### productivity-and-business-apps（19）
+_这个赛道正在小幅升温，社区与官方从两端推进同一件事：GitHub 侧以"自托管 + 数据自主"为主线，用开源方案替代按人头收费的 SaaS，覆盖面从企业后台、协作知识库一路延伸到记账、健身、求职等个人场景；Claude 官方博客则集中展示企业把 agent 编入日常团队、让普通员工自建工作流的落地案例。两股信号的交汇点是 AI 从附加功能变成执行者：社区里盯盘、盯二手货、筛资讯这类"替你值守、判断后再推送"的常驻助手成批出现，排期等传统工具也开始通过 MCP、CLI 向 agent 开放操作入口。结构上，竞争重心正从"功能齐全的开源平替"转向"能否被 agent 调用、能否持续代人干活"，不过 Lil'Log 研究侧暂无呼应，目前仍是应用层驱动的升温，而非底层方法突破。_
+
+- `github-trends` [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) — 一套自己装在自己服务器上的公司后台管理系统。一个软件里同时装了客户管理（CRM）、人事（HRM）、招聘（ATS）、项目管理和进销存（ERP），还自带员工计时器和桌面端。定位是中小企业不想按人头买 SaaS、又想把数据留在自己机器上时的替代品。
+- `github-trends` [danny-avila/LibreChat](https://github.com/danny-avila/LibreChat) — 一个可自托管的多模型聊天前端。你自己部署一份，把 OpenAI、Anthropic、Google、Mistral、OpenRouter、Bedrock、本地模型的 key 都接进去，在同一个界面里随时切换模型、共用同一套对话历史和搜索。多用户、带鉴权，团队可以共用一个实例。
+- `github-trends` [ankitects/anki](https://github.com/ankitects/anki) — 间隔重复记忆卡片软件，2012 年建仓，语言学习和医学考试圈的事实标准。这是它第一次进入本 tracker。
+- `github-trends` [TNT-Likely/PanWatch](https://github.com/TNT-Likely/PanWatch) — "盯盘侠"，一个装在自己电脑或服务器上的 AI 盯盘助手。它盯着你持有或关注的 A 股、港股、美股，价格异动时提醒你，并调用多个 AI agent 协作给出分析意见，再把结果推到 Telegram、飞书、钉钉或微信。
+- `claude-blog` [Agents you can coach: how Asana builds human-agent teams with Claude](https://claude.com/blog/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude) — *This is the third post in our series on building human-agent teams. The *[first](https://claude.com/blog/building-effective-human-agent-teams)* shared what we’ve learned working with multiplayer AI at Anthropic. The *[second](https://claude.com/blog/turning-conversation-into-knowledge-how-slack-builds-human-agent-teams)* shared how Slack turns workplace conversation into the context agents need. 
+- `github-trends` [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) — 一个装在自己服务器上的健身记录 App。可以排每周训练计划、跟着引导做训练（自动休息计时、识别个人纪录、超级组、有氧），并直观显示哪些肌群练过、正在疲劳、或很久没练。
+- `claude-blog` [How ABC Legal turned every employee into a builder with Claude Managed Agents](https://claude.com/blog/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents) — When Brandon Fuller, CTO of ABC Legal, a U.S.-based legal document delivery company, rolled out [Claude Enterprise](https://claude.com/solutions/enterprise) to the company's 1,100 employees earlier this year, something clicked immediately. Teams across the company (service of process, eFiling, and appearance counsel operations, plus marketing, compliance, finance, and more) started building automa
+- `claude-blog` [How an Anthropic Japan BDR runs his day with a fleet of Claude agents](https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day) — As a business development representative on Anthropic's Japan team, my job is to show Japanese companies how Claude can simplify and automate their workflows, but until earlier this year, most of mine were still manual. I was spending a couple of hours each morning routing and qualifying leads, then writing emails in Japanese or English. In the time I had left, I was updating our CRM, often a day 
+- `github-trends` [strelov1/freehire](https://github.com/strelov1/freehire) — 一个专门给 IT 求职者用的职位搜索引擎，有现成的网站 freehire.me，也可以自己部署。它不从招聘中介或转载网站拿职位，而是直接去各公司自己的招聘页面抓取，把同一个职位的重复发布合并成一条，再让用户按地区、远程或坐班、职级、技能、薪资筛选。搜索之外，它还带简历生成、简历和职位匹配打分、投递进度看板、职位提醒，以及浏览器自动填表扩展。
+- `github-trends` [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app) — 一个可以自己部署的社交媒体排期工具，相当于开源版的 Buffer 或 Hootsuite。把要发到 X、LinkedIn、Instagram 等平台的内容排好时间，到点自动发；现在也可以让 AI Agent 通过 MCP、CLI 或 API 直接帮你写和发。
+- `github-trends` [Usagi-org/ai-goofish-monitor](https://github.com/Usagi-org/ai-goofish-monitor) — 一个替你盯闲鱼的机器人。你用一句话说想买什么，它 24 小时刷新闲鱼上新，让 AI 看图片、描述和卖家信用，判断是不是真个人闲置、价格是否合适，符合条件就推送到手机。
+- `github-trends` [Thysrael/Horizon](https://github.com/Thysrael/Horizon) — 一个自己部署的"AI 新闻雷达"。它每天从 Hacker News、Reddit、RSS、Telegram、GitHub 等来源抓内容，让 AI 给每条打分、去重，补上背景和评论区摘要，生成中英双语日报，发到网页、邮件、飞书、钉钉或 Slack。
+- `github-trends` [we-promise/sure](https://github.com/we-promise/sure) — 一个自己部署的个人记账和资产管理应用。你把银行账户、信用卡、券商持仓接进来，它汇总成净值曲线、收支分类和预算。README 写明它是已归档的 Maybe Finance 项目的社区 fork，由社区继续维护。
+- `github-trends` [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE) — 一个开源的知识库和协作工具，把文档、白板和数据表放在同一个工作区里，定位是 Notion 加 Miro 的替代品。数据默认存在本地，也可以自己部署服务端来同步。
+- `github-trends` [ArnasDon/wacrm](https://github.com/ArnasDon/wacrm) — 一个可以自己部署的 WhatsApp 客户管理系统模板。小团队用它把 WhatsApp 商业号的聊天集中到共享收件箱，多人一起回复；还能管理联系人、跟踪销售阶段、做群发和无代码自动回复。可接 OpenAI、Anthropic 或 OpenRouter 生成 AI 回复，另带一个 MCP 服务。项目定位是模板：fork 之后换上自己的品牌再部署。
+- `github-trends` [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird) — 一个自己部署的销售外联工具。它帮你找目标公司和决策人、验证邮箱、写个性化的陌生开发邮件，用你自己的 Gmail、Microsoft 365 或 SMTP 邮箱发出去，再处理对方的回复。
+- `github-trends` [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) — 一个可以装在自己服务器上的客服工单系统。客户发来的邮件和网站聊天消息进入同一个收件箱，客服团队在里面分配、回复和跟踪处理时限。整个程序是一个单文件，配合 Postgres 和 Redis 运行。
+- `github-trends` [fastrepl/anarlog](https://github.com/fastrepl/anarlog) — 一个开源的会议记录 App。它不往会议里拉机器人，而是直接录电脑的麦克风和系统声音，转写后生成会议笔记，数据存在本机。可以在本地用 Whisper 转写，也可以自带大模型 API key 或用官方云。定位是 Granola 的开源替代。
+- `github-trends` [HeyPuter/everything](https://github.com/HeyPuter/everything) — 约 50 个网页版软件的合集，想用开源方式重做 Excel、Slack、Photoshop、AutoCAD 这类常用软件。可以在线试用，也可以下载代码在本机运行。
 
 ### learning-and-curated-resources（100）
-_学习与精选资源赛道正在升温（近窗 3 / 前窗 1），社区 repo 与 Claude 官方博客同时在做“教人用 AI”的内容：GitHub 侧集中出现 Agent/RAG 可运行示例集和配套代码的开源技术书，官方博客则以 Claude Code / Cowork 实践指南、hackathon 获奖案例和团队落地故事输出“最佳实践”。结构上，精选资源正从“链接清单”转向“可克隆、可运行、可被 Agent 调用”的形态，比如附带 MCP server 的知识库教材，学习材料本身开始成为 AI 工具链的一部分。与此同时，经典 CS 自学路线仍保持长青，量化交易、OSINT、DevOps 面试等垂直清单也在长尾扩张；官方内容的受众则明显外溢到非技术用户。Lil'Log 在本窗口没有出现对应信号，说明这一轮升温主要由工程实践和社区驱动，而不是研究前沿。_
+_学习与资源合集赛道正从"链接清单"转向"可执行的知识"：社区侧的增量集中在能克隆即跑的 Agent 示例、正文与代码配套的开源书，以及可经 MCP 直接供编码 Agent 调用的教材，而传统 awesome 清单、自学路线图和面试题库更多靠存量口碑回流上榜。官方博客也在同一方向加码，以黑客松获奖案例、使用指南和 Cowork 团队实践输出"怎么用好 Agent"的方法论，并把受众从开发者扩展到营销等非技术岗位，与社区形成"社区供代码、官方供范式"的分工。不过赛道整体热度小幅回落（近窗 2 / 前窗 3），样本量小，更像是缺少新爆点的常青型内容在降温，而非需求消失。往后看，纯导航型合集的价值可能继续被 AI 检索与问答稀释，能留住关注的将是可运行、持续更新、同时面向人和 Agent 的知识库。_
 
 - `github-trends` [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) — 一个「能真正跑起来」的 AI Agent 与 RAG 应用合集——100+ 个可克隆、可定制、可上线的示例项目，覆盖多 agent、RAG、记忆、语音等常见形态。
 - `github-trends` [HenryNdubuaku/maths-cs-ai-compendium](https://github.com/HenryNdubuaku/maths-cs-ai-compendium) — 一份面向「想进顶级 AI Lab」的数学/CS/AI 学习合集，作者把从线性代数到量子 ML、从 SIMD/CUDA/Triton 底层到面试 roadmap 的内容做成 intuition-first（先建直觉）的教材，并附带一个 MCP server 可当 Claude Code/Cursor 的知识库调用。
@@ -526,8 +551,15 @@ _学习与精选资源赛道正在升温（近窗 3 / 前窗 1），社区 repo 
 - `claude-blog` [How to evaluate new models: four best practices from six teams](https://claude.com/resources/articles/how-teams-evaluate-new-models) — Public benchmarks are a useful starting place for understanding model capabilities. But as we noted when introducing [Claude Opus 5.5 (opens in new tab)](https://www.anthropic.com/claude-opus-5-5), at today’s capability levels, benchmark margins alone can’t tell the whole story. Advanced models are starting to saturate many benchmarks. On a subset of SWE-bench Pro, for example, [Claude Opus 5.5 so
 - `github-trends` [RxinnotRstar/Rxinns-video-museum](https://github.com/RxinnotRstar/Rxinns-video-museum) — 个人维护的中文网络老梗视频存档，收录在其他平台难以找到的视频，附带网页播放器。它是内容合集，不是开发工具。
 
+### robotics-and-simulation（3）
+_机器人与仿真赛道正从零星露面转为升温（近窗 2、前窗 0），热度集中在底层基础设施而非机器人应用本身：物理引擎、GPU 加速的仿真编程工具与神经网络替代模型同时受到关注。结构上，仿真正从"离线验证工具"变成"训练数据与控制策略的生产环境"，并沿两条路线推进，一条用 GPU 并行把传统求解做快，另一条用学习模型直接近似求解结果。上榜的多是 NVIDIA、DeepMind 等大厂主导的成熟开源项目，说明这更像是既有基建被重新重视，而非新玩家涌入。不过目前信号只来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未呼应，跨源共振尚未形成，升温能否持续仍需观察。_
+
+- `github-trends` [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco) — 一个物理仿真引擎。研究者用它在电脑里搭出机械臂、四足机器人或人体肌肉模型，让它们在模拟的重力、碰撞和摩擦中运动，再用这些模拟去训练控制算法。
+- `github-trends` [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) — NVIDIA 出的开源框架，用来训练物理仿真的「替代模型」。比如算一辆车的风阻，传统流体仿真要跑几小时，先用仿真数据训练一个神经网络，之后换个车型几秒就能得到近似结果。前身是 NVIDIA Modulus。
+- `github-trends` [NVIDIA/warp](https://github.com/NVIDIA/warp) — NVIDIA 开源的计算工具，让你用 Python 写出能在显卡上飞快运行的程序，主要用于物理仿真、机器人和图形计算。它是 2022 年建仓的老项目，今天首次进入本追踪。
+
 ### desktop-and-media-apps（38）
-_桌面与媒体应用赛道近期明显升温（近窗 4 / 前窗 0），社区侧的主线很清楚：本地优先、自托管、免账号、不上云。从会议转写、全量收藏、个人搜索索引，到文件互传、外设配置，开源项目正在逐个替换"需要注册、常驻后台、上传数据"的厂商软件，而且越来越多地内置本地 Ollama 或 MCP，把 AI 能力收进用户自己的设备。官方侧，Claude 博客同期把 Desktop 做成 chat、Cowork、Code 三合一的统一入口，并铺开到 AWS、Google Cloud 和 Microsoft Foundry。两边的共同判断是桌面端正在重新成为 AI 的主战场，分歧在于由谁掌控数据：社区押注完全本地，官方押注企业云托管下的一体化体验。Lil'Log 暂无对应信号，说明这一轮更多是产品与工程层面的迁移，研究层面尚未跟进；同时 Motrix、manim、prettymaps 等老项目回流榜单，也提示部分热度来自长尾项目被重新发现，而不全是新项目涌现。_
+_桌面与媒体应用赛道的热度正在回落（近窗 1、前窗 3），上榜的多是老牌长尾项目翻红与零散的单点工具，缺少能带动整个赛道的新主线。社区侧的共识仍然清晰：本地优先、免账号、不上云，用开源方案替代官方或商业软件，AI 则退居为转写、打标签、检索这类可接本地模型的内嵌能力。官方博客的方向与之形成对照，Claude Desktop 把聊天、Cowork 与 Claude Code 收进同一个应用，并经三大云平台推向企业，说明两边都看重桌面入口，但一边押数据自主，一边押统一的智能体工作台。往后看，独立桌面工具的声量可能继续走弱，更值得关注的是个人数据与本地索引能否通过 MCP 等接口接入 AI 助手，让桌面从应用集合转向智能体的上下文来源。_
 
 - `github-trends` [andrewrabert/jellium-desktop](https://github.com/andrewrabert/jellium-desktop) — Jellyfin（开源自托管媒体服务器）的一个非官方桌面客户端，用 Rust 编写。
 - `claude-blog` [The full Claude Desktop experience on AWS, Google Cloud, and Microsoft Foundry](https://claude.com/blog/the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry) — Organizations that use Claude Desktop through AWS, Google Cloud, and Microsoft Foundry now get the full Desktop experience — chat, Claude Cowork, and Claude Code, all in one app.
@@ -568,30 +600,8 @@ _桌面与媒体应用赛道近期明显升温（近窗 4 / 前窗 0），社区
 - `github-trends` [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) — 一个面向成人内容的多端聚合阅读和播放客户端。它自己不存内容，靠"站点插件"对接第三方网站，把搜索、订阅追更、离线下载和导出放进一个应用里，提供 Android、iOS、macOS、Windows 安装包。
 - `github-trends` [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) — 一个第三方写的 Microsoft Teams 桌面客户端，用 Rust 实现，不基于浏览器内核。用工作账号登录后，可以收发聊天、参加 1:1 和群组通话，还能在 Activity 里看未接来电。Windows、Linux、macOS 都有安装包。
 
-### productivity-and-business-apps（18）
-_生产力与业务应用赛道正在升温（近窗 3 / 前窗 1），社区侧的主线是"自托管替代 SaaS"：从 CRM/ERP、记账、知识库到社媒排期，开源项目都在把按人头订阅的工具搬回自己的服务器，并且普遍接入多模型和 MCP/API，让 AI 成为可调度的一层，而不只是附加功能。另一股更新的结构性变化是"常驻 AI 盯梢 + 推送到 IM"：盯盘、盯闲鱼、新闻雷达这类个人代理把持续监控和判断交给 agent，再推到飞书、钉钉、Telegram。Claude 官方博客同期集中讲 Asana、ABC Legal 和内部 BDR 的人机协作团队与托管 agent 舰队，说明官方在企业侧、社区在个人和中小团队侧，同时押注"agent 嵌入日常业务流"。整体走向是从"好用的工具"转向"可委托的工作流"，数据主权与 agent 编排将成为这条赛道的两条主轴。_
-
-- `github-trends` [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) — 一套自己装在自己服务器上的公司后台管理系统。一个软件里同时装了客户管理（CRM）、人事（HRM）、招聘（ATS）、项目管理和进销存（ERP），还自带员工计时器和桌面端。定位是中小企业不想按人头买 SaaS、又想把数据留在自己机器上时的替代品。
-- `github-trends` [danny-avila/LibreChat](https://github.com/danny-avila/LibreChat) — 一个可自托管的多模型聊天前端。你自己部署一份，把 OpenAI、Anthropic、Google、Mistral、OpenRouter、Bedrock、本地模型的 key 都接进去，在同一个界面里随时切换模型、共用同一套对话历史和搜索。多用户、带鉴权，团队可以共用一个实例。
-- `github-trends` [ankitects/anki](https://github.com/ankitects/anki) — 间隔重复记忆卡片软件，2012 年建仓，语言学习和医学考试圈的事实标准。这是它第一次进入本 tracker。
-- `github-trends` [TNT-Likely/PanWatch](https://github.com/TNT-Likely/PanWatch) — "盯盘侠"，一个装在自己电脑或服务器上的 AI 盯盘助手。它盯着你持有或关注的 A 股、港股、美股，价格异动时提醒你，并调用多个 AI agent 协作给出分析意见，再把结果推到 Telegram、飞书、钉钉或微信。
-- `claude-blog` [Agents you can coach: how Asana builds human-agent teams with Claude](https://claude.com/blog/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude) — *This is the third post in our series on building human-agent teams. The *[first](https://claude.com/blog/building-effective-human-agent-teams)* shared what we’ve learned working with multiplayer AI at Anthropic. The *[second](https://claude.com/blog/turning-conversation-into-knowledge-how-slack-builds-human-agent-teams)* shared how Slack turns workplace conversation into the context agents need. 
-- `github-trends` [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) — 一个装在自己服务器上的健身记录 App。可以排每周训练计划、跟着引导做训练（自动休息计时、识别个人纪录、超级组、有氧），并直观显示哪些肌群练过、正在疲劳、或很久没练。
-- `claude-blog` [How ABC Legal turned every employee into a builder with Claude Managed Agents](https://claude.com/blog/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents) — When Brandon Fuller, CTO of ABC Legal, a U.S.-based legal document delivery company, rolled out [Claude Enterprise](https://claude.com/solutions/enterprise) to the company's 1,100 employees earlier this year, something clicked immediately. Teams across the company (service of process, eFiling, and appearance counsel operations, plus marketing, compliance, finance, and more) started building automa
-- `claude-blog` [How an Anthropic Japan BDR runs his day with a fleet of Claude agents](https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day) — As a business development representative on Anthropic's Japan team, my job is to show Japanese companies how Claude can simplify and automate their workflows, but until earlier this year, most of mine were still manual. I was spending a couple of hours each morning routing and qualifying leads, then writing emails in Japanese or English. In the time I had left, I was updating our CRM, often a day 
-- `github-trends` [strelov1/freehire](https://github.com/strelov1/freehire) — 一个专门给 IT 求职者用的职位搜索引擎，有现成的网站 freehire.me，也可以自己部署。它不从招聘中介或转载网站拿职位，而是直接去各公司自己的招聘页面抓取，把同一个职位的重复发布合并成一条，再让用户按地区、远程或坐班、职级、技能、薪资筛选。搜索之外，它还带简历生成、简历和职位匹配打分、投递进度看板、职位提醒，以及浏览器自动填表扩展。
-- `github-trends` [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app) — 一个可以自己部署的社交媒体排期工具，相当于开源版的 Buffer 或 Hootsuite。把要发到 X、LinkedIn、Instagram 等平台的内容排好时间，到点自动发；现在也可以让 AI Agent 通过 MCP、CLI 或 API 直接帮你写和发。
-- `github-trends` [Usagi-org/ai-goofish-monitor](https://github.com/Usagi-org/ai-goofish-monitor) — 一个替你盯闲鱼的机器人。你用一句话说想买什么，它 24 小时刷新闲鱼上新，让 AI 看图片、描述和卖家信用，判断是不是真个人闲置、价格是否合适，符合条件就推送到手机。
-- `github-trends` [Thysrael/Horizon](https://github.com/Thysrael/Horizon) — 一个自己部署的"AI 新闻雷达"。它每天从 Hacker News、Reddit、RSS、Telegram、GitHub 等来源抓内容，让 AI 给每条打分、去重，补上背景和评论区摘要，生成中英双语日报，发到网页、邮件、飞书、钉钉或 Slack。
-- `github-trends` [we-promise/sure](https://github.com/we-promise/sure) — 一个自己部署的个人记账和资产管理应用。你把银行账户、信用卡、券商持仓接进来，它汇总成净值曲线、收支分类和预算。README 写明它是已归档的 Maybe Finance 项目的社区 fork，由社区继续维护。
-- `github-trends` [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE) — 一个开源的知识库和协作工具，把文档、白板和数据表放在同一个工作区里，定位是 Notion 加 Miro 的替代品。数据默认存在本地，也可以自己部署服务端来同步。
-- `github-trends` [ArnasDon/wacrm](https://github.com/ArnasDon/wacrm) — 一个可以自己部署的 WhatsApp 客户管理系统模板。小团队用它把 WhatsApp 商业号的聊天集中到共享收件箱，多人一起回复；还能管理联系人、跟踪销售阶段、做群发和无代码自动回复。可接 OpenAI、Anthropic 或 OpenRouter 生成 AI 回复，另带一个 MCP 服务。项目定位是模板：fork 之后换上自己的品牌再部署。
-- `github-trends` [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird) — 一个自己部署的销售外联工具。它帮你找目标公司和决策人、验证邮箱、写个性化的陌生开发邮件，用你自己的 Gmail、Microsoft 365 或 SMTP 邮箱发出去，再处理对方的回复。
-- `github-trends` [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) — 一个可以装在自己服务器上的客服工单系统。客户发来的邮件和网站聊天消息进入同一个收件箱，客服团队在里面分配、回复和跟踪处理时限。整个程序是一个单文件，配合 Postgres 和 Redis 运行。
-- `github-trends` [fastrepl/anarlog](https://github.com/fastrepl/anarlog) — 一个开源的会议记录 App。它不往会议里拉机器人，而是直接录电脑的麦克风和系统声音，转写后生成会议笔记，数据存在本机。可以在本地用 Whisper 转写，也可以自带大模型 API key 或用官方云。定位是 Granola 的开源替代。
-
 ### ai-video-voice-creative（22）
-_AI 音视频创作赛道正在升温，主线是"本地优先 + 开源替代付费 SaaS"：剪辑器（对标 CapCut）、配音与声音克隆、听写转录、长视频切片乃至单图转 3D，都在被打包成不上传、不订阅、能在消费级 CPU/显卡上跑的桌面或网页工具。语音链路尤为密集，从小体量 TTS、零样本克隆到"语音进—大模型—语音出"的完整对话管线，正从单点模型走向可组装的端到端工作台，并开始通过 MCP/API 接入 Agent 生态。跨源来看，这一轮几乎完全由 GitHub 社区与大厂开源仓库驱动，Lil'Log 的视频扩散综述更多提供研究底座，而 Claude 官方博客尚未直接下注，说明该赛道目前仍是开源应用层先行、主流模型厂商叙事滞后的格局。_
+_音视频与 3D 创作正从云端订阅服务转向本地化、开源化：剪辑、配音、听写、图生 3D 等环节都出现了主打"不上传、无订阅"的替代品，竞争焦点也从单纯比拼模型效果，转向把成熟模型封装成普通人能直接上手的完整工作流。语音是其中走得最快的一支，小模型已能在普通 CPU 上运行，声音克隆只需数秒到十几秒样本，转写、翻译、配音正被串成一条本机流水线。跨源看，热度几乎全部来自 GitHub 社区，Lil'Log 仅以视频扩散模型综述提供早期理论铺垫，Claude 官方博客则未见布局，说明这是一轮由社区和开源实验室推动的应用层升温，而非多方同时押注。近窗信号仅从 0 增至 1，升温尚属初步，后续更可能走向端到端整合与 Agent 可调用（CLI/MCP），而声音克隆与换脸的滥用风险也会随门槛降低而放大。_
 
 - `github-trends` [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut) — 一个完全开源、在浏览器里就能用的视频剪辑器，定位是「CapCut 的开源替代」。你打开网页就能剪片，不用注册、不用下载客户端，素材也不上传到别人的服务器。
 - `github-trends` [AIEraDev/Clypra](https://github.com/AIEraDev/Clypra) — 一个用 Tauri + React + TypeScript 写的桌面视频剪辑器，定位「免费的 CapCut 替代品」——把付费剪辑软件的常用能力（多轨时间线、剪切、导出）做成本地原生、无水印、无订阅的开源工具。
@@ -617,7 +627,7 @@ _AI 音视频创作赛道正在升温，主线是"本地优先 + 开源替代付
 - `github-trends` [google/GNM](https://github.com/google/GNM) — Google 开源的 3D 人头模型。给它一组数字，它就生成一个逼真的 3D 人头：脸型、表情、头部朝向各用一组参数控制，眼球、牙齿、舌头也能单独动。12-17 新发布的 GNM Prediction 能反过来做：给一张照片或一段视频，算出这个人对应的 3D 头部。
 
 ### games-and-emulators（12）
-_该赛道本窗信号全部来自 GitHub 社区，官方博客与研究博客均无呼应，属于纯社区驱动的升温。主线是"去模拟化"的结构转向：PS5 游戏走静态重编译或只翻译 GPU，N64 经典靠反编译做原生移植，iOS 上跑 Windows 游戏也改用兼容层加指令翻译的组合，社区正从"模拟整台主机"转向"翻译或重建游戏本体"。与此同时，Rust 从零重写 Minecraft 服务端乃至客户端、厂商直接开源老游戏、自托管 ROM 库这几股力量叠加，说明玩家对游戏运行环境的掌控欲在上升，主战场也在从修改器、作弊菜单这类外挂式改装，转向重写和重建整套运行栈。_
+_社区正从"模拟整机"转向"原生重建"：反编译移植、静态重编译、翻译层直跑和 Rust 重写并行推进，目标平台也从复古主机延伸到 PS5，以及未越狱的 iOS 设备。另一条主线是玩家对已有游戏的控制权，修改器、HDR 渲染改造、自托管 ROM 库与启动器持续活跃，也有厂商主动公开源码、把改造空间交给社区。不过信号目前全部来自 GitHub Trending，Claude 官方博客与 Lil'Log 均无呼应，近窗也仅 1 条（前窗 0），所谓"升温"更像社区自发的零星抬头，尚不足以视为跨源共振。短期看点在于 PS5 与移动端兼容层能否从实验走向可玩，而作弊注入和主机破解类项目始终面临版权与合规风险。_
 
 - `github-trends` [k1tbyte/Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer) — 给 WeMod（Wand）游戏修改器桌面端打补丁的第三方增强扩展。核心卖点是 Remote Web Panel——手机扫 QR 在局域网远程启停游戏/控制修改功能，并支持注入自定义 JS 脚本到渲染进程。
 - `github-trends` [par274/sharpemu](https://github.com/par274/sharpemu) — 一个纯 C#/.NET 从零编写的实验性 PlayStation 5 模拟器。因为 PS5 用 Zen2 x86-64 CPU，指令可直跑宿主 CPU，它走「翻译层」路线——只模拟 RDNA2 GPU，与早期 shadPS4 思路一致。
@@ -636,12 +646,8 @@ _该赛道本窗信号全部来自 GitHub 社区，官方博客与研究博客�
 - `github-trends` [garrytan/gbrain](https://github.com/garrytan/gbrain) — 一个给 AI Agent 用的"第二大脑"。你把会议记录、邮件、推文、通话等资料不断喂进去，它整理成人物、公司、事件页面，并标明每条信息的出处。你的 Agent（Claude Code、Codex、OpenClaw、Hermes 等）问问题时，它直接给出带引用的综合答案，而不是一串搜索结果。
 - `github-trends` [HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core) — 让 AI Agent 之间「传递知识」的工具。一个 Agent 把资料打包成一个文件（Knowledge Image），并用内容指纹（digest）标记版本；另一个 Agent 通过 MCP 在本地加载这个文件，先核对指纹再查询。每次查询会留下一张回执，事后能查到用了哪份知识。
 
-### robotics-and-simulation（2）
-- `github-trends` [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco) — 一个物理仿真引擎。研究者用它在电脑里搭出机械臂、四足机器人或人体肌肉模型，让它们在模拟的重力、碰撞和摩擦中运动，再用这些模拟去训练控制算法。
-- `github-trends` [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) — NVIDIA 出的开源框架，用来训练物理仿真的「替代模型」。比如算一辆车的风阻，传统流体仿真要跑几小时，先用仿真数据训练一个神经网络，之后换个车型几秒就能得到近似结果。前身是 NVIDIA Modulus。
-
 ### inference-and-serving-runtime（28）
-_推理赛道整体持稳，但重心正在向两端分化。一端是"单机跑超大模型"的本地化浪潮：极低比特量化、异构卸载、SSD 流式加载权重和针对单一模型手写的推理引擎，正把数百 B 参数的 MoE 推向高配笔记本乃至手机。底层专用内核与跨厂商算子栈（如 Qualcomm 收购 Modular）也在松动 CUDA 的独占地位，Lil'Log 早年梳理的量化、蒸馏、稀疏化等优化路线正被社区工程化落地。另一端是协议兼容网关的爆发：社区 repo 大量围绕 OpenAI/Anthropic 接口做路由、协议互译和账号/额度池化，与 Claude 官方入驻 Azure Foundry 的托管分发形成对照，说明"模型接入层"正在从官方云渠道和灰色聚合两条路线同时成为新的竞争焦点。_
+_推理与服务运行时正从"通用框架比拼"分化为两端：底层走向极限压缩、异构卸载和针对特定模型与芯片的手写内核，力求让百亿乃至千亿参数模型在个人设备上跑起来；上层则涌现大量协议互译与额度聚合网关，把订阅、免费额度和自建端点统一成一个兼容接口，其中部分依赖逆向会话或账号共享，合规性与可持续性存疑。跨源看，各方押注的方向并不一致：社区追逐本地化与低成本接入，Claude 官方博客强调的是经 Azure 托管、带认证计费与治理的企业级交付，而 Lil'Log 早在 2023 年就系统梳理过推理优化，说明量化、蒸馏等底层思路已趋成熟，当下的增量主要在工程落地。热度上，该赛道近窗已无新增（前窗为 2），新项目潮暂时退去，更像是能力沉淀为基础设施、并向芯片厂商和云平台整合（如 Modular 被 Qualcomm 收购），后续看点在于硬件协同与多模型路由，而非再造一个通用推理引擎。_
 
 - `github-trends` [chenyme/grok2api](https://github.com/chenyme/grok2api) — 一个面向 Grok（Grok Web / Grok Build / Grok Console）的多账号 API 网关。它把逆向得到的 Grok 网页会话，用多个账号的 SSO Token 组成「号池」，再以 OpenAI/Anthropic 兼容的 API 形式统一对外暴露。
 - `github-trends` [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) — PrismML 官方发布的"把大模型塞进手机/笔记本"的本地推理 demo。它把 Qwen3.6-27B 这样的 27B 参数模型压到 1-bit（约 3.9GB，能在 iPhone 上跑）或 ternary/1.58-bit（约 5.9GB，能在笔记本跑），并附带在 Mac(Metal)/Linux/Windows(CUDA/Vulkan/ROCm)/CPU 上的下载与运行脚本。仓库语言标成 Shell，只是因为它本质是围绕 llama.cpp/MLX 的 setup/下载脚本包装器。
@@ -673,7 +679,7 @@ _推理赛道整体持稳，但重心正在向两端分化。一端是"单机跑
 - `github-trends` [jesdga95/basalt](https://github.com/jesdga95/basalt) — 一个只为 NVIDIA 最新一代 Blackwell 显卡（RTX 50 系、DGX Spark）做的本地大模型推理引擎。模型打包成单个 `.basalt` 文件放在 Hugging Face，下载后一条命令启动，对外提供兼容 OpenAI 和 Anthropic 接口的本地 API。README 写明它 fork 自 Strata，Strata 作者也是它的第二大贡献者。
 
 ### agent-deliverables-and-artifacts（12）
-_这个赛道的重心正从"让模型回答"转向"让 agent 直接交付可用成品"：社区 repo 大量以技能包或插件形式挂进 Claude Code/Codex/Cursor，产出可编辑的 .pptx、单文件 HTML/SVG 架构图、CAD/URDF、可编译的 LaTeX 论文。官方博客也在押注同一方向，Claude Code artifacts 与 Claude Design 把交付物做成实时可分享、遵循设计系统的页面，形成社区与官方的同步信号。结构上的变化是交付物越来越受约束、可编辑：组件目录约束的生成式 UI、原生 Office 格式、老牌办公内核改定位为 "Office Harness for AI Agents"，说明竞争点正从"能生成"转到"能落进现有工作流和格式"。近窗与前窗计数都为 0，热度持稳，研究侧（Lil'Log）暂无对应信号，目前仍是工程和产品层驱动的赛道。_
+_编码 agent 的产出正从代码和聊天文本，扩展到可直接交付的成品：图表、PPT、论文、设计稿乃至 CAD 模型。社区多以装进 Claude Code / Codex 的"技能包"切入，官方则用 Claude Code artifacts 和 Claude Design 把可分享、可在画布上编辑的产物做成原生能力，两端押注同一方向；Lil'Log 暂无对应内容，信号更偏产品与工程而非研究。竞争焦点也在从"能生成"转向"能编辑、守规范、可验收"：一条路线追求原生可编辑格式与单文件 HTML，另一条用组件目录、设计系统和办公套件内核为 agent 划定可控的产出边界。近窗与前窗均无新增，热度只能算持稳；架构图、PPT 等通用品类已显拥挤，且面临官方能力的挤压，后续空间更可能在 CAD、学术论文等专业格式和可嵌入的底层运行时。_
 
 - `github-trends` [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) — 一套给 AI 编码 agent（Claude Code / Codex）用的"技能包"，让 agent 能用自然语言或图片直接生成、检查、切片和交付 CAD 模型、机器人描述文件（URDF/SDF）和硬件设计产物，基于 Build123d + OpenCASCADE，配套网站 cadskills.xyz。
 - `claude-blog` [Claude Design now stays on brand for daily work](https://claude.com/blog/claude-design-stays-on-brand-for-daily-work) — Claude Design now sticks to your design system across projects, works fluidly with Claude Code, lets you edit directly on the canvas, and connects to more tools you already use. It has a new home in the sidebar on the Claude desktop app; you can also find it at [claude.ai/design](https://claude.ai/design).
