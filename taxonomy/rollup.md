@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2026-12-30）
+# 跨源主题聚类 — 同类与升温（2026-12-31）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -9,16 +9,16 @@
 | dev-infra-and-tooling | ↑升温 | 11 | 3 | 95 | 91 | github+claude | canonical |
 | agent-skills-and-plugins | ↑升温 | 9 | 6 | 70 | 68 | github+claude | canonical |
 | networking-and-security | ↑升温 | 9 | 4 | 52 | 49 | github+claude+lilian | canonical |
-| coding-agents-and-harnesses | ↑升温 | 6 | 4 | 75 | 71 | github+claude+lilian | canonical |
+| coding-agents-and-harnesses | →持稳 | 5 | 5 | 75 | 71 | github+claude+lilian | canonical |
 | data-and-analytics-infra | ↑升温 | 5 | 0 | 23 | 23 | github+claude | canonical |
-| hardware-and-embedded | ↑升温 | 4 | 0 | 10 | 10 | github | canonical |
+| hardware-and-embedded | ↑升温 | 5 | 0 | 11 | 11 | github | canonical |
 | agent-frameworks-and-platforms | ↓退潮 | 3 | 6 | 60 | 59 | github+claude+lilian | canonical |
 | learning-and-curated-resources | ↓退潮 | 2 | 3 | 100 | 100 | github+claude+lilian | canonical |
 | ai-video-voice-creative | ↑升温 | 2 | 0 | 23 | 23 | github+lilian | canonical |
 | productivity-and-business-apps | ↓退潮 | 2 | 3 | 19 | 19 | github+claude | canonical |
 | robotics-and-simulation | ↑升温 | 2 | 0 | 3 | 3 | github | canonical |
-| desktop-and-media-apps | ↓退潮 | 1 | 3 | 39 | 38 | github+claude | canonical |
 | rag-and-memory | ↑升温 | 1 | 0 | 2 | 2 | github | candidate |
+| desktop-and-media-apps | ↓退潮 | 0 | 4 | 39 | 38 | github+claude | canonical |
 | inference-and-serving-runtime | ↓退潮 | 0 | 2 | 28 | 28 | github+claude+lilian | canonical |
 | agent-deliverables-and-artifacts | →持稳 | 0 | 0 | 12 | 12 | github+claude | canonical |
 | games-and-emulators | ↓退潮 | 0 | 1 | 12 | 12 | github | canonical |
@@ -348,7 +348,7 @@ _数据基础设施正从“给人看的报表与管道”转向“给 agent 用
 - `github-trends` [dmlc/xgboost](https://github.com/dmlc/xgboost) — 一个擅长表格数据的预测工具。它把许多简单的决策树叠在一起，常用于信用评分、销量预测和反欺诈。
 - `github-trends` [mongodb/mongo](https://github.com/mongodb/mongo) — 一种按「文档」存数据的数据库。每条记录像一份 JSON，字段可以不同，不必先设计固定的表格。这个仓库是数据库服务端的源码。
 
-### hardware-and-embedded（10）
+### hardware-and-embedded（11）
 _硬件与嵌入式赛道正从前窗的沉寂中快速升温，主线是"把设备控制权拿回本地"：社区集中给音箱、家电、车机等封闭消费硬件换固件、绕开厂商云，Home Assistant 逐渐成为这些设备共同的落脚点。另一条线是专业级硬件的平民化，从相控阵雷达到双足机器人，开源范围已从单一代码扩展到电路、固件、仿真训练与真机部署的整条链路，"仿真训练、端侧推理"也让 AI 开始真正落到低价硬件上。不过目前信号全部来自 GitHub 社区，Claude 官方博客与 Lil'Log 均未出现呼应，更像是自下而上的极客与创客热潮，而非各方同时押注的共识方向。后续走势要看具身智能这条线能否引来官方与研究侧跟进，以及改机类项目能否在厂商封锁和维护压力下持续下去。_
 
 - `github-trends` [NawfalMotii79/PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) — 一个人把一整套 10.5 GHz 雷达的设计资料全部开源了——电路原理图、PCB 布线、FPGA 代码、单片机固件、上位机界面，一样不留。项目代号 AERIS-10，目标是让大学实验室、无人机团队和业余射频爱好者能自己造一台以往要几十万美元的相控阵雷达。作者是摩洛哥卡萨布兰卡的一位电子工程师，为这个项目还新注册了公司。
@@ -361,6 +361,7 @@ _硬件与嵌入式赛道正从前窗的沉寂中快速升温，主线是"把设
 - `github-trends` [HuskerMinion/techo5](https://github.com/HuskerMinion/techo5) — 一套给亚马逊 Echo Show 5（一代和二代）用的开源固件。刷上之后，设备不再运行安卓和 Alexa，改跑 Alpine Linux，变成 Home Assistant 的本地语音助手，带触摸屏、本机唤醒词、SSH 登录和 A/B 分区的无线升级。
 - `github-trends` [x119/OpenIHU](https://github.com/x119/OpenIHU) — 沃尔沃车主和开发者的非商业社区项目，给使用旧款 Sensus 车机的车型开发新软件。现有内容包括一套开发工具包，以及把 CarPlay 从小窗改成全屏的指南。
 - `github-trends` [Gamer92000/echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) — 给旧亚马逊 Echo 音箱换「大脑」的工具。装好以后，音箱不再连接 Alexa，改由你家里的 Home Assistant（开源智能家居系统）听指令、放音乐。
+- `github-trends` [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) — 一个从 U 盘启动的小工具，用来解除 NVIDIA 游戏显卡的 AI 算力限制。它在 Windows 或 Linux 启动之前改写显卡里的设置，不刷显卡固件，完全断电后恢复原状。
 
 ### agent-frameworks-and-platforms（59）
 _赛道重心正从"怎么搭一个 agent"转向"怎么让一群 agent 长期、受控地干活"：持久状态、沙箱执行、权限审批与审计、多 agent 分工协作成为新的竞争点，而 AutoGPT 从自主命令行 agent 转型为编排托管平台，正是这一结构变化的缩影。社区与官方在此同向押注：开源侧密集补齐治理、运行环境和跨会话连续性，Claude 官方博客则以 Managed Agents 接连推出云端托管、内置记忆、自托管沙箱与 MCP 隧道，把同一批能力收进平台；Lil'Log 暂无对应信号，说明这轮推动来自工程落地而非研究突破。热度近窗略有回落（5→4），幅度很小，更像是通用框架叙事降温、价值向运行时与控制面沉淀，而非需求消退。往后看，通用编排层可能继续被模型厂商的托管服务挤压，开源项目的空间更多在自托管、跨 agent 工具的中立管控，以及语音、法律等垂直场景。_
@@ -586,6 +587,10 @@ _机器人与仿真赛道正从零星露面转为升温（近窗 2、前窗 0）
 - `github-trends` [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) — NVIDIA 出的开源框架，用来训练物理仿真的「替代模型」。比如算一辆车的风阻，传统流体仿真要跑几小时，先用仿真数据训练一个神经网络，之后换个车型几秒就能得到近似结果。前身是 NVIDIA Modulus。
 - `github-trends` [NVIDIA/warp](https://github.com/NVIDIA/warp) — NVIDIA 开源的计算工具，让你用 Python 写出能在显卡上飞快运行的程序，主要用于物理仿真、机器人和图形计算。它是 2022 年建仓的老项目，今天首次进入本追踪。
 
+### rag-and-memory（2）
+- `github-trends` [garrytan/gbrain](https://github.com/garrytan/gbrain) — 一个给 AI Agent 用的"第二大脑"。你把会议记录、邮件、推文、通话等资料不断喂进去，它整理成人物、公司、事件页面，并标明每条信息的出处。你的 Agent（Claude Code、Codex、OpenClaw、Hermes 等）问问题时，它直接给出带引用的综合答案，而不是一串搜索结果。
+- `github-trends` [HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core) — 让 AI Agent 之间「传递知识」的工具。一个 Agent 把资料打包成一个文件（Knowledge Image），并用内容指纹（digest）标记版本；另一个 Agent 通过 MCP 在本地加载这个文件，先核对指纹再查询。每次查询会留下一张回执，事后能查到用了哪份知识。
+
 ### desktop-and-media-apps（38）
 _桌面与媒体应用赛道的热度正在回落（近窗 1、前窗 3），上榜的多是老牌长尾项目翻红与零散的单点工具，缺少能带动整个赛道的新主线。社区侧的共识仍然清晰：本地优先、免账号、不上云，用开源方案替代官方或商业软件，AI 则退居为转写、打标签、检索这类可接本地模型的内嵌能力。官方博客的方向与之形成对照，Claude Desktop 把聊天、Cowork 与 Claude Code 收进同一个应用，并经三大云平台推向企业，说明两边都看重桌面入口，但一边押数据自主，一边押统一的智能体工作台。往后看，独立桌面工具的声量可能继续走弱，更值得关注的是个人数据与本地索引能否通过 MCP 等接口接入 AI 助手，让桌面从应用集合转向智能体的上下文来源。_
 
@@ -627,10 +632,6 @@ _桌面与媒体应用赛道的热度正在回落（近窗 1、前窗 3），上
 - `github-trends` [PurpleDoubleD/locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored) — 一个装在桌面上的"本地 AI 工作室"。打开一个窗口就能聊天、生成图片和视频、让编码 Agent 写代码，模型全在自己电脑上跑，不用 Docker，也不用开终端。
 - `github-trends` [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) — 一个面向成人内容的多端聚合阅读和播放客户端。它自己不存内容，靠"站点插件"对接第三方网站，把搜索、订阅追更、离线下载和导出放进一个应用里，提供 Android、iOS、macOS、Windows 安装包。
 - `github-trends` [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) — 一个第三方写的 Microsoft Teams 桌面客户端，用 Rust 实现，不基于浏览器内核。用工作账号登录后，可以收发聊天、参加 1:1 和群组通话，还能在 Activity 里看未接来电。Windows、Linux、macOS 都有安装包。
-
-### rag-and-memory（2）
-- `github-trends` [garrytan/gbrain](https://github.com/garrytan/gbrain) — 一个给 AI Agent 用的"第二大脑"。你把会议记录、邮件、推文、通话等资料不断喂进去，它整理成人物、公司、事件页面，并标明每条信息的出处。你的 Agent（Claude Code、Codex、OpenClaw、Hermes 等）问问题时，它直接给出带引用的综合答案，而不是一串搜索结果。
-- `github-trends` [HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core) — 让 AI Agent 之间「传递知识」的工具。一个 Agent 把资料打包成一个文件（Knowledge Image），并用内容指纹（digest）标记版本；另一个 Agent 通过 MCP 在本地加载这个文件，先核对指纹再查询。每次查询会留下一张回执，事后能查到用了哪份知识。
 
 ### inference-and-serving-runtime（28）
 _推理与服务运行时正从"通用框架比拼"分化为两端：底层走向极限压缩、异构卸载和针对特定模型与芯片的手写内核，力求让百亿乃至千亿参数模型在个人设备上跑起来；上层则涌现大量协议互译与额度聚合网关，把订阅、免费额度和自建端点统一成一个兼容接口，其中部分依赖逆向会话或账号共享，合规性与可持续性存疑。跨源看，各方押注的方向并不一致：社区追逐本地化与低成本接入，Claude 官方博客强调的是经 Azure 托管、带认证计费与治理的企业级交付，而 Lil'Log 早在 2023 年就系统梳理过推理优化，说明量化、蒸馏等底层思路已趋成熟，当下的增量主要在工程落地。热度上，该赛道近窗已无新增（前窗为 2），新项目潮暂时退去，更像是能力沉淀为基础设施、并向芯片厂商和云平台整合（如 Modular 被 Qualcomm 收购），后续看点在于硬件协同与多模型路由，而非再造一个通用推理引擎。_
