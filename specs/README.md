@@ -1,21 +1,12 @@
-# specs/ — 设计与契约
+# 归档规格与旧版门户资料
 
-本仓的设计事实源。改门户结构、路由规则或站点校验脚本前先读这里。
+维护文章及来源数据时，先读[归档规格](overview.md)和[生产者契约](../docs/producer-contract.md)。待补齐的检查见[归档待办](../TODO.md)。
 
-| 文档 | 内容 |
-|------|------|
-| [overview.md](overview.md) | 产品定位、职责边界、内容模型、跨功能不变量与质量底线 |
-| [decisions.md](decisions.md) | ADR-001~004：单域多仓聚合、小源同仓 vs 大站独立仓、裸 `/` 归属、baseurl 铁律 |
-| [lessons.md](lessons.md) | 门户上线的实测教训（平台默认行为、Worker 递归、校验盲区） |
-| [portal/](portal/README.md) | 聚合门户的边界、不变量、路由/实体/算法契约与行为规格 |
-| [editorial-redesign.md](editorial-redesign.md) | 待做的三站编辑重设计：目标、复用信源、范围与工作项 |
+## 旧版 GitHub Pages 站点
 
-相关但不在此处：
+以下资料保留旧地址、构建方法和当时的设计取舍。复核旧站时，请同时查看 Git 历史中的对应实现。当前归档检查只验证数据。
 
-- 运维切换步骤 → [../docs/cutover-runbook.md](../docs/cutover-runbook.md)
-- 内容生产者契约 → [../docs/producer-contract.md](../docs/producer-contract.md)
-- 待办 → [../TODO.md](../TODO.md)
-
-## SC 编号怎么读
-
-`portal/behaviors/*.gherkin` 是 SC-01~27 的定义源，`scripts/verify-build.sh` 与 `scripts/validate-site.rb` 的断言按 SC 编号标注，[portal/verification-matrix.md](portal/verification-matrix.md) 给出 SC ↔ 测试用例的映射。改行为规格时同步这三处。
+- [门户设计决策](decisions.md)说明多来源如何共用一个域名。
+- [门户契约](portal/README.md)与[验证矩阵](portal/verification-matrix.md)记录路由、页面和旧版测试编号。
+- [上线经验](lessons.md)与[切换记录](../docs/cutover-runbook.md)说明当时的运行条件。
+- [编辑版式方案](editorial-redesign.md)保留旧站的设计讨论。

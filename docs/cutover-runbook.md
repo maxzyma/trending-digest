@@ -1,9 +1,6 @@
-# 聚合门户：生产 cutover runbook
+# 旧版门户切换记录
 
-> 生产域 `trending.theuntold.ai` 从「直连 github-trending-digest Pages」切到「trending-diggest 门户 + CF Worker 反代 github-trending」。
-> **原子顺序 MUST**：先让新 origin + Worker 就绪并验证，最后切域，防 `/github-trending/*` 断服。
-> 本操作在代码 merge 到各仓 main 之后执行。
-> 首次切换已于 2026-07 完成；本文档保留为回滚与再次切换的依据。
+> 这份记录对应 2026 年 7 月的 GitHub Pages 部署。下列步骤只用于追溯当时的域名和路由配置，不能用于当前发布或回滚。
 
 ## 现状（cutover 前）
 

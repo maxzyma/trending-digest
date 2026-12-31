@@ -1,4 +1,6 @@
-# 聚合门户
+# 旧版聚合门户
+
+下文及本目录各项契约记录旧版 GitHub Pages 站点。维护公开数据请使用[归档规格](../overview.md)。
 
 > 路由契约 [routing-contract.md](routing-contract.md) · 实体 [entities.md](entities.md) · 算法 [algorithms.md](algorithms.md) · 行为规格 [behaviors/](behaviors/README.md) · 验证矩阵 [verification-matrix.md](verification-matrix.md)
 

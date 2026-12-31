@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# 构建前物化 Jekyll collection：内容源在 sources/<source>/posts/（流水线写入契约），
-# collection 目录须 _ 前缀且为真实文件（GitHub Pages Actions 构建可能忽略 symlink）。
-# 故构建期物化到 _claude_blog/、_manus_blog/、_talks/（gitignored 构建产物）。pages.yml 与本地构建共用本脚本。
+# Recreate the legacy Markdown collections and taxonomy page for local use.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
