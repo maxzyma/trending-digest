@@ -1,4 +1,4 @@
-# 跨源主题聚类 — 同类与升温（2027-01-01）
+# 跨源主题聚类 — 同类与升温（2027-01-02）
 
 近 14 天窗口对比前一等长窗口。来源:GitHub Trending + Claude Blog + Lil'Log。
 
@@ -6,9 +6,9 @@
 
 | 主题 | 趋势 | 近窗 | 前窗 | 累计 | 项目数 | 覆盖源 | 状态 |
 |---|---|---|---|---|---|---|---|
-| dev-infra-and-tooling | ↑升温 | 11 | 4 | 96 | 92 | github+claude | canonical |
-| agent-skills-and-plugins | ↑升温 | 9 | 6 | 70 | 68 | github+claude | canonical |
-| networking-and-security | ↑升温 | 9 | 4 | 52 | 49 | github+claude+lilian | canonical |
+| dev-infra-and-tooling | ↑升温 | 13 | 4 | 98 | 94 | github+claude | canonical |
+| agent-skills-and-plugins | ↑升温 | 8 | 7 | 70 | 68 | github+claude | canonical |
+| networking-and-security | ↑升温 | 8 | 5 | 52 | 49 | github+claude+lilian | canonical |
 | data-and-analytics-infra | ↑升温 | 5 | 0 | 23 | 23 | github+claude | canonical |
 | hardware-and-embedded | ↑升温 | 5 | 0 | 11 | 11 | github | canonical |
 | coding-agents-and-harnesses | ↓退潮 | 4 | 6 | 75 | 71 | github+claude+lilian | canonical |
@@ -26,7 +26,7 @@
 
 ## 各主题项目清单
 
-### dev-infra-and-tooling（92）
+### dev-infra-and-tooling（94）
 _赛道明显升温（近窗 11 / 前窗 3），但热度全部来自 GitHub 社区侧，Claude 官方博客与 Lil'Log 暂无同题呼应，更像开发者自下而上的工具换代，而非跨源共识。结构上有两股力量并行：Node.js、Jenkins、Angular 等成熟底座重回视野，新增活力则集中在终端原生、本地优先、可自托管的轻量工具上，开发者正把审查、文件管理、项目协作从 SaaS 和网页端收回到自己可控的环境。更值得关注的是瓶颈转移：AI agent 推高代码产量后，压力从“写”移到“审与合”，终端 diff 审查与 GitHub 官方的堆叠式 PR 同时出现，预示下一步竞争点将是面向人机协作的评审与变更管理。不过成员构成仍较分散，升温能否沉淀为稳定主线，要看这条评审链路能否持续获得官方平台跟进。_
 
 - `github-trends` [microsoft/terminal](https://github.com/microsoft/terminal) — 微软官方的 Windows Terminal 与原始 Windows 控制台宿主（console host）同仓项目，是 Windows 上的现代化多标签终端。
@@ -121,6 +121,8 @@ _赛道明显升温（近窗 11 / 前窗 3），但热度全部来自 GitHub 社
 - `github-trends` [pydantic/monty](https://github.com/pydantic/monty) — 专门用来跑 AI 所写 Python 代码的「小房间」。代码在里面默认看不到你的文件、网络和环境变量，只能调用你递进去的函数和目录。
 - `github-trends` [google/or-tools](https://github.com/google/or-tools) — Google 开源的「排计划」工具箱，2015 年就在 GitHub 上。你写下条件和目标，例如谁哪天能上班、货车最多装多少，它来找出可行或最省的安排。它是知名老项目，今天首次进入本追踪。
 - `github-trends` [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) — 一个后台任务调度平台。网站或 AI 应用把耗时的活交给它，比如批量处理文件、跑一个要几小时的 Agent，它负责排队、分配机器、失败重试，并在网页上显示每个任务的进度。
+- `github-trends` [t8y2/motty](https://github.com/t8y2/motty) — 一个管理远程服务器的桌面软件。登录服务器、传文件、看远程桌面、转发端口，都在同一个窗口里完成，旁边还有一个能读终端内容的 AI 助手。支持 macOS、Windows 和 Linux，也可以用 Docker 部署成网页版。
+- `github-trends` [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) — 一套现成的网页动画效果，有 220 多个，包括会动的文字、按钮、卡片和背景。挑中一个，把代码复制进自己的 React 网站就能改。它 2024 年 8 月就有了，今天第一次进入本榜。
 
 ### agent-skills-and-plugins（68）
 _Agent 技能与插件赛道仍在温和升温，重心正从"给模型多接几个工具"转向"把领域经验、审美约束和工作流打包成可安装、可跨客户端复用的 SKILL.md"，技能正在成为 Claude Code、Codex、Cursor 之间事实上的通用分发单元。社区与官方在连接层同时押注但分工渐明：Claude 官方博客一边推动 MCP 走向无状态核心、强化授权，一边把连接器从办公工具扩展到日常消费应用；社区则在其上补齐代码图谱、持久化计划、按需加载等能力，集中解决上下文成本与长任务失忆。结构上，供给已从单点技能扩张到大型合集、精选清单乃至"个人操作系统"式的整合层，同质化随之加剧，下一步的竞争点可能从数量转向路由、质量约束与安全授权。需要留意的是，本期信号主要来自 GitHub 社区和官方博客，研究侧尚未出现呼应，不少省 token 之类的收益也仍停留在项目自述阶段。_
